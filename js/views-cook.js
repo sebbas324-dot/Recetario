@@ -131,7 +131,17 @@ function renderCookTab() {
   }
 
   const recipe = getRecipeById(draft.recipeId);
-  const { favCount, activeProf } = getCookCarouselVisibleRecipes();
+  const { countByRec, activeProf } = getCookCarouselVisibleRecipes();
+  // Últimas 4 recetas distintas cocinadas (para acceso relámpago en 1 toque)
+  const recentQuickIds = [];
+  cookHistory.forEach((l) => {
+    if (l.recipeId && !recentQuickIds.includes(l.recipeId) && recipes.some((r) => r.id === l.recipeId)) {
+      if (recentQuickIds.length < 4) recentQuickIds.push(l.recipeId);
+    }
+  });
+  const recentQuickRecipes = recentQuickIds.length > 0
+    ? recentQuickIds.map((id) => getRecipeById(id))
+    : recipes.slice(0, 4);
   const hasCoverPhoto = hasPhotoRef(recipe.coverPhoto);
   const totalMin = getRecipeTotalMin(recipe);
   const durationOpts = [10, 15, 20, 30, 45, 60];
@@ -159,18 +169,17 @@ function renderCookTab() {
   }
 
   container.innerHTML = `
-    <!-- Carrusel de Recetas -->
-    <div class="space-y-2 anim-in">
+    <!-- Selector Compacto de Receta (Opción A) -->
+    <div class="space-y-2.5 anim-in">
       <div class="flex items-center justify-between gap-2 px-0.5">
         <div class="flex items-center gap-2">
-          <h2 class="font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-inkMuted dark:text-white/55">Elige la receta</h2>
+          <h2 class="font-display text-[11px] font-extrabold uppercase tracking-[0.12em] text-inkMuted dark:text-white/55">Receta seleccionada</h2>
           <span class="px-1.5 py-0.5 rounded-md bg-black/[0.045] dark:bg-white/[0.08] text-[10px] font-extrabold text-inkMuted dark:text-white/60 tabular-nums">${recipes.length}</span>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" data-action="toggle-cook-search"
-            class="btn-tap inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${uiState.cookSearchOpen || uiState.cookRecipeSearch ? 'bg-pine dark:bg-terracotta text-white border-transparent' : 'card-pro text-inkMuted dark:text-white/70'}">
-            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <span>Buscar</span>
+          <button type="button" data-action="open-kitchen-tools-tab" data-tab="picker"
+            class="btn-tap px-2.5 py-1 rounded-full text-[11px] font-bold border border-amber-500/35 bg-amber-500/12 text-amber-800 dark:text-amber-300">
+            ¿Qué cocino?
           </button>
           <button type="button" data-action="open-add-recipe" class="btn-tap text-xs font-bold text-terracotta dark:text-terracotta hover:underline">
             + Nueva
@@ -178,37 +187,43 @@ function renderCookTab() {
         </div>
       </div>
 
-      <div class="scroll-strip no-scrollbar">
-        <button type="button" data-action="set-cook-recipe-mode" data-val="recent"
-          class="btn-tap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border ${uiState.cookRecipeMode === 'recent' ? 'bg-pine dark:bg-terracotta text-white border-transparent shadow-2xs' : 'pill-chip text-inkMuted dark:text-white/70'}">
-          Recientes
-        </button>
-        ${favCount > 0 ? `
-          <button type="button" data-action="set-cook-recipe-mode" data-val="favorites"
-            class="btn-tap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border ${uiState.cookRecipeMode === 'favorites' ? 'bg-goldBrand text-white border-transparent shadow-2xs' : 'pill-chip text-inkMuted dark:text-white/70'}">
-            ★ Favoritas (${favCount})
-          </button>
-        ` : ''}
-        <button type="button" data-action="set-cook-recipe-mode" data-val="all"
-          class="btn-tap shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold border ${uiState.cookRecipeMode === 'all' ? 'bg-pine dark:bg-terracotta text-white border-transparent shadow-2xs' : 'pill-chip text-inkMuted dark:text-white/70'}">
-          Todas
-        </button>
-        <button type="button" data-action="open-kitchen-tools-tab" data-tab="picker"
-          class="btn-tap shrink-0 ml-auto px-2.5 py-1 rounded-full text-[11px] font-bold border border-amber-500/35 bg-amber-500/12 text-amber-800 dark:text-amber-300 inline-flex items-center gap-1">
-          <span>¿Qué cocino hoy?</span>
-        </button>
-      </div>
-
-      ${uiState.cookSearchOpen || uiState.cookRecipeSearch ? `
-        <div class="relative">
-          <svg class="w-3.5 h-3.5 text-inkMuted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="cook-recipe-search-input" type="search" value="${esc(uiState.cookRecipeSearch)}" placeholder="Filtrar entre tus ${recipes.length} recetas..."
-            class="w-full h-9 pl-9 pr-3 card-pro focus:border-terracotta rounded-xl text-xs font-semibold text-ink dark:text-white outline-none" />
+      <!-- Botón principal para abrir el selector vertical -->
+      <button type="button" data-action="open-cook-recipe-picker"
+        class="btn-tap card-pro w-full p-3 rounded-[22px] hover:border-terracotta flex items-center justify-between gap-3 text-left">
+        <div class="flex items-center gap-3 min-w-0">
+          ${hasCoverPhoto
+            ? `<img ${renderPhotoImgAttrs(recipe.coverPhoto, 'recipe-thumb-sm')} alt="${esc(recipe.name)}" />`
+            : `<span class="w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 shadow-xs" style="background: linear-gradient(135deg, ${recipe.color}, ${recipe.color2 || recipe.color});">${recipeIconSvg(recipe.icon, 'w-5 h-5')}</span>`}
+          <div class="min-w-0">
+            <div class="font-display text-sm font-extrabold text-ink dark:text-white truncate">${esc(recipe.name)}</div>
+            <div class="text-[11px] text-inkMuted dark:text-white/55 truncate tabular-nums mt-0.5">
+              ${esc(recipe.category || 'Receta')} · ${totalMin} min${recipe.difficulty ? ` · ${esc(recipe.difficulty)}` : ''}${countByRec[recipe.id] ? ` · ${countByRec[recipe.id]}×` : ''}
+            </div>
+          </div>
         </div>
-      ` : ''}
+        <span class="shrink-0 px-3 py-1.5 rounded-xl bg-pine dark:bg-terracotta text-white text-xs font-extrabold inline-flex items-center gap-1 shadow-xs">
+          <span>Cambiar</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
 
-      <div id="cook-recipe-carousel" class="scroll-strip-cards no-scrollbar">
-        ${buildCookCarouselPillsHtml()}
+      <!-- Acceso rápido: últimas 4 recetas -->
+      <div class="flex items-center gap-1.5 flex-wrap px-0.5">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/45 mr-0.5">Recientes:</span>
+        ${recentQuickRecipes.map((rr) => {
+          const isCur = rr.id === recipe.id;
+          return `
+            <button type="button" data-action="select-cook-recipe" data-recipe-id="${esc(rr.id)}"
+              class="btn-tap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition-all ${
+                isCur
+                  ? 'bg-pine dark:bg-terracotta text-white border-transparent shadow-2xs'
+                  : 'pill-chip text-ink dark:text-white/80 hover:border-terracotta/45'
+              }">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${isCur ? '#FDE68A' : rr.color};"></span>
+              <span class="truncate max-w-[130px]">${esc(getCompactRecipeName(rr))}</span>
+            </button>
+          `;
+        }).join('')}
       </div>
     </div>
 
@@ -968,4 +983,236 @@ function repeatCookLog(logId) {
   saveDraftLocal();
   if (typeof switchTab === 'function') switchTab('cook', { resetScroll: true });
   showToast(`Listo para repetir: ${r.name}`, 'success');
+}
+
+
+// =========================================================================
+// SELECTOR VERTICAL DE RECETAS EN MODAL (OPCIÓN A)
+// =========================================================================
+function openCookRecipePickerModal() {
+  const activeProf = getActiveShelfProfile();
+  let searchQ = '';
+  let catFilter = 'all'; // 'all' | 'recent' | 'favorites' | <RECIPE_CATEGORIES>
+  let quickOnly = false;
+  let diffFilter = 'all';
+
+  const countByRec = {};
+  const lastStamp = {};
+  cookHistory.forEach((l) => {
+    countByRec[l.recipeId] = (countByRec[l.recipeId] || 0) + 1;
+    const st = cookChronoKey(l);
+    if (!lastStamp[l.recipeId] || st > lastStamp[l.recipeId]) lastStamp[l.recipeId] = st;
+  });
+
+  const favTotal = recipes.filter((r) => isRecipeFavoriteFor(r, activeProf.key) || isRecipeFavoriteByAny(r)).length;
+  const quickTotal = recipes.filter((r) => getRecipeTotalMin(r) <= 15).length;
+
+  const getFilteredList = () => {
+    const q = searchQ.trim().toLowerCase();
+    let list = recipes.filter((r) => {
+      if (quickOnly && getRecipeTotalMin(r) > 15) return false;
+      if (diffFilter !== 'all' && (r.difficulty || 'Fácil') !== diffFilter) return false;
+      if (catFilter === 'favorites') {
+        if (!isRecipeFavoriteFor(r, activeProf.key) && !isRecipeFavoriteByAny(r)) return false;
+      } else if (catFilter !== 'all' && catFilter !== 'recent') {
+        if (r.category !== catFilter) return false;
+      }
+      if (!q) return true;
+      const ingBlob = (r.ingredients || []).map((i) => (typeof i === 'string' ? i : i.item)).join(' ');
+      const blob = `${r.name} ${r.category || ''} ${r.tagline || ''} ${(r.methods || []).join(' ')} ${ingBlob}`.toLowerCase();
+      return blob.includes(q);
+    });
+
+    if (catFilter === 'recent') {
+      list = [...list].sort((a, b) => {
+        const sA = lastStamp[a.id] || '';
+        const sB = lastStamp[b.id] || '';
+        if (sA && sB) return sB.localeCompare(sA);
+        if (sA) return -1;
+        if (sB) return 1;
+        return a.name.localeCompare(b.name, 'es');
+      });
+    } else {
+      list = [...list].sort((a, b) => {
+        if (a.id === draft.recipeId) return -1;
+        if (b.id === draft.recipeId) return 1;
+        return ((countByRec[b.id] || 0) - (countByRec[a.id] || 0)) || a.name.localeCompare(b.name, 'es');
+      });
+    }
+    return list;
+  };
+
+  const buildListHtml = () => {
+    const list = getFilteredList();
+    if (list.length === 0) {
+      return `
+        <div class="p-6 rounded-2xl bg-white dark:bg-surfaceDarkAlt border border-dashed border-[#DFD8CB] dark:border-white/15 text-center space-y-2">
+          <div class="text-xs font-bold text-inkMuted dark:text-white/60">No hay recetas que coincidan con estos filtros</div>
+          <button type="button" data-cp="reset" class="btn-tap px-3 py-1.5 rounded-xl bg-pine dark:bg-terracotta text-white text-xs font-extrabold">Limpiar filtros</button>
+        </div>
+      `;
+    }
+    return list.map((r) => {
+      const isSel = r.id === draft.recipeId;
+      const hasPhoto = hasPhotoRef(r.coverPhoto);
+      const tMin = getRecipeTotalMin(r);
+      const avgInfo = getRecipeAverageRating(r);
+      const cooks = countByRec[r.id] || 0;
+      return `
+        <button type="button" data-cp="pick" data-recipe-id="${esc(r.id)}"
+          class="btn-tap w-full p-2.5 rounded-2xl border flex items-center justify-between gap-2.5 text-left transition-all ${
+            isSel
+              ? 'bg-terracotta/10 border-terracotta ring-1'
+              : 'bg-white dark:bg-surfaceDarkAlt border-black/[0.06] dark:border-white/10 hover:border-terracotta/45'
+          }">
+          <div class="flex items-center gap-2.5 min-w-0">
+            ${hasPhoto
+              ? `<img ${renderPhotoImgAttrs(r.coverPhoto, 'recipe-thumb-sm')} alt="${esc(r.name)}" />`
+              : `<span class="w-10 h-10 rounded-xl text-white flex items-center justify-center shrink-0 shadow-xs" style="background: linear-gradient(135deg, ${r.color}, ${r.color2 || r.color});">${recipeIconSvg(r.icon, 'w-5 h-5')}</span>`}
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display text-xs sm:text-sm font-extrabold text-ink dark:text-white truncate">${esc(r.name)}</span>
+                ${tMin <= 15 ? `<span class="text-[10px] text-goldBrand shrink-0" title="Receta rápida">⚡</span>` : ''}
+              </div>
+              <div class="text-[10.5px] text-inkMuted dark:text-white/55 truncate tabular-nums mt-0.5">
+                ${esc(r.category || 'Receta')} · ${tMin} min${r.difficulty ? ` · ${esc(r.difficulty)}` : ''}${cooks > 0 ? ` · ${cooks}×` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${avgInfo.count > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-amber-500/14 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold tabular-nums">★${formatAverageRating(avgInfo.avg)}</span>` : ''}
+            ${isSel ? `<span class="px-2 py-0.5 rounded-lg bg-terracotta text-white text-[10px] font-extrabold">Actual</span>` : ''}
+          </div>
+        </button>
+      `;
+    }).join('');
+  };
+
+  const renderPickerModal = () => {
+    const bodyHtml = `
+      <div class="space-y-3">
+        <!-- Buscador instantáneo -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="cp-search-input" type="search" value="${esc(searchQ)}" placeholder="Buscar receta o ingrediente..."
+            class="w-full h-10 pl-10 pr-3 input-pro rounded-2xl text-xs sm:text-sm font-semibold text-ink dark:text-white outline-none" />
+        </div>
+
+        <!-- Categorías -->
+        <div class="scroll-strip no-scrollbar">
+          <button type="button" data-cp="cat" data-val="all"
+            class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold inline-flex items-center ${catFilter === 'all' ? 'bg-pine dark:bg-terracotta text-white' : 'pill-chip text-inkMuted dark:text-white/75'}">
+            Todas (${recipes.length})
+          </button>
+          <button type="button" data-cp="cat" data-val="recent"
+            class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold inline-flex items-center ${catFilter === 'recent' ? 'bg-pine dark:bg-terracotta text-white' : 'pill-chip text-inkMuted dark:text-white/75'}">
+            Recientes
+          </button>
+          ${favTotal > 0 ? `
+            <button type="button" data-cp="cat" data-val="favorites"
+              class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold inline-flex items-center ${catFilter === 'favorites' ? 'bg-goldBrand text-white' : 'pill-chip text-inkMuted dark:text-white/75'}">
+              ★ Favoritas (${favTotal})
+            </button>
+          ` : ''}
+          ${RECIPE_CATEGORIES.map((c) => `
+            <button type="button" data-cp="cat" data-val="${esc(c)}"
+              class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold inline-flex items-center ${catFilter === c ? 'bg-pine dark:bg-terracotta text-white' : 'pill-chip text-inkMuted dark:text-white/75'}">
+              ${esc(c)}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Filtros rápidos: ⚡ Rápidas + Dificultad -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-cp="toggle-quick"
+            class="btn-tap px-2.5 py-1 rounded-xl text-[11px] font-extrabold border ${
+              quickOnly ? 'bg-goldBrand text-white border-transparent shadow-xs' : 'bg-amber-500/12 border-amber-500/30 text-amber-800 dark:text-amber-300'
+            }">
+            ⚡ Rápidas ≤15m (${quickTotal})
+          </button>
+          ${DIFFICULTY_LEVELS.map((d) => `
+            <button type="button" data-cp="diff" data-val="${esc(d)}"
+              class="btn-tap px-2.5 py-1 rounded-xl text-[11px] font-bold border ${
+                diffFilter === d ? 'bg-pine dark:bg-terracotta text-white border-transparent' : 'bg-white dark:bg-surfaceDarkAlt text-inkMuted dark:text-white/70 border-black/[0.07] dark:border-white/10'
+              }">
+              ${esc(d)}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Lista vertical -->
+        <div id="cp-results-list" class="space-y-2">
+          ${buildListHtml()}
+        </div>
+      </div>
+    `;
+
+    openModal({
+      title: 'Elegir receta',
+      subtitle: 'Busca por nombre, ingrediente, categoría o tiempo',
+      bodyHtml,
+      actions: [
+        {
+          label: '+ Nueva receta',
+          keepOpen: true,
+          onClick: () => {
+            pushCurrentModalToStack(() => openCookRecipePickerModal());
+            openRecipeFormModal(null);
+          },
+        },
+        { label: 'Cerrar' },
+      ],
+    });
+
+    const bodyEl = document.getElementById('modal-body');
+    const searchInp = document.getElementById('cp-search-input');
+    if (searchInp) {
+      searchInp.addEventListener('input', (ev) => {
+        searchQ = ev.target.value;
+        const listEl = document.getElementById('cp-results-list');
+        if (listEl) {
+          listEl.innerHTML = buildListHtml();
+          if (typeof hydratePhotoElements === 'function') hydratePhotoElements(listEl);
+        }
+      });
+    }
+
+    bodyEl.onclick = (e) => {
+      const btn = e.target.closest('[data-cp]');
+      if (!btn) return;
+      const act = btn.dataset.cp;
+      if (act === 'cat') {
+        catFilter = btn.dataset.val || 'all';
+        renderPickerModal();
+      } else if (act === 'toggle-quick') {
+        quickOnly = !quickOnly;
+        renderPickerModal();
+      } else if (act === 'diff') {
+        const v = btn.dataset.val;
+        diffFilter = diffFilter === v ? 'all' : v;
+        renderPickerModal();
+      } else if (act === 'reset') {
+        searchQ = '';
+        catFilter = 'all';
+        quickOnly = false;
+        diffFilter = 'all';
+        renderPickerModal();
+      } else if (act === 'pick') {
+        const r = getRecipeById(btn.dataset.recipeId);
+        if (draft.recipeId !== r.id) {
+          draft.recipeId = r.id;
+          draft.duration = getRecipeTotalMin(r);
+          draft.servingsMade = Number(r.servings) || 2;
+          draft.methodUsed = Array.isArray(r.methods) && r.methods.length > 0 ? r.methods[0] : 'Air fryer';
+          draft.batchRating = 0;
+          draft.syncRecipeRating = getRecipeRatingFor(r, getActiveShelfProfile().key) === 0;
+        }
+        saveDraftLocal();
+        closeModal();
+        renderCookTab();
+      }
+    };
+  };
+
+  renderPickerModal();
 }

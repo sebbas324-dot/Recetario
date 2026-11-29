@@ -409,6 +409,16 @@ function bindGlobalEvents() {
         renderRecipesTab();
         break;
       }
+      case 'set-recipes-difficulty': {
+        uiState.recipesDifficulty = el.dataset.val || 'all';
+        renderRecipesTab();
+        break;
+      }
+      case 'toggle-recipes-quick': {
+        uiState.recipesQuickOnly = !uiState.recipesQuickOnly;
+        renderRecipesTab();
+        break;
+      }
       case 'set-recipes-category': {
         uiState.recipesCategory = el.dataset.val || 'all';
         renderRecipesTab();
@@ -423,6 +433,8 @@ function bindGlobalEvents() {
         uiState.recipesSearch = '';
         uiState.recipesCategory = 'all';
         uiState.recipesMethod = 'all';
+        uiState.recipesDifficulty = 'all';
+        uiState.recipesQuickOnly = false;
         uiState.recipesSort = 'default';
         recipeMethodFilterOpen = false;
         renderRecipesTab();
@@ -477,6 +489,10 @@ function bindGlobalEvents() {
       }
 
       // -------- COCINAR --------
+      case 'open-cook-recipe-picker': {
+        if (typeof openCookRecipePickerModal === 'function') openCookRecipePickerModal();
+        break;
+      }
       case 'select-cook-recipe': {
         const r = getRecipeById(el.dataset.recipeId);
         if (draft.recipeId !== r.id) {

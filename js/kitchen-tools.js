@@ -63,14 +63,17 @@ function updateKitchenTimerDom() {
 // 2. DECISOR "¿QUÉ COCINO HOY?"
 // =========================================================================
 function getRecipePickerCandidates() {
-  const maxTime = Number(kitchenToolsState.pickMaxTime) || 0;
+  const maxTime = kitchenToolsState.pickQuickOnly ? 15 : (Number(kitchenToolsState.pickMaxTime) || 0);
   const cat = kitchenToolsState.pickCategory || 'all';
   const method = kitchenToolsState.pickMethod || 'all';
+  const diff = kitchenToolsState.pickDifficulty || 'all';
 
   let list = recipes.filter((r) => {
     if (kitchenToolsState.pickOnlyFavs && !isRecipeFavoriteByAny(r)) return false;
+    if (kitchenToolsState.pickMainOnly && (r.category === 'Bebidas' || r.category === 'Salsas')) return false;
     if (cat !== 'all' && r.category !== cat) return false;
     if (method !== 'all' && !(Array.isArray(r.methods) && r.methods.includes(method))) return false;
+    if (diff !== 'all' && (r.difficulty || 'Fácil') !== diff) return false;
     if (maxTime > 0) {
       const dur = getRecipeTotalMin(r);
       if (maxTime === 61) {
@@ -206,7 +209,43 @@ function renderKitchenToolsModal() {
             </div>
           </div>
 
+          <div>
+            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55 mb-1.5">Dificultad</div>
+            <div class="grid grid-cols-4 gap-1">
+              <button type="button" data-kt="pick-diff" data-val="all"
+                class="btn-tap h-7 rounded-lg text-[11px] font-bold border ${
+                  (!kitchenToolsState.pickDifficulty || kitchenToolsState.pickDifficulty === 'all')
+                    ? 'bg-pine dark:bg-terracotta text-white border-transparent'
+                    : 'bg-canvas dark:bg-surfaceDark text-ink dark:text-white/80 border-black/[0.06] dark:border-white/10'
+                }">Todas</button>
+              ${DIFFICULTY_LEVELS.map((d) => `
+                <button type="button" data-kt="pick-diff" data-val="${esc(d)}"
+                  class="btn-tap h-7 rounded-lg text-[11px] font-bold border ${
+                    kitchenToolsState.pickDifficulty === d
+                      ? 'bg-pine dark:bg-terracotta text-white border-transparent'
+                      : 'bg-canvas dark:bg-surfaceDark text-ink dark:text-white/80 border-black/[0.06] dark:border-white/10'
+                  }">${esc(d)}</button>
+              `).join('')}
+            </div>
+          </div>
+
           <div class="flex flex-wrap gap-1.5 pt-0.5">
+            <button type="button" data-kt="pick-toggle-quick"
+              class="btn-tap px-2.5 py-1 rounded-xl text-[11px] font-extrabold border ${
+                kitchenToolsState.pickQuickOnly || kitchenToolsState.pickMaxTime === 15
+                  ? 'bg-terracotta text-white border-transparent shadow-xs'
+                  : 'bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/30'
+              }">
+              ⚡ Solo rápidas (≤15m)
+            </button>
+            <button type="button" data-kt="pick-toggle-main"
+              class="btn-tap px-2.5 py-1 rounded-xl text-[11px] font-bold border ${
+                kitchenToolsState.pickMainOnly
+                  ? 'bg-pine dark:bg-terracotta text-white border-transparent'
+                  : 'bg-canvas dark:bg-surfaceDark text-inkMuted dark:text-white/70 border-black/[0.07] dark:border-white/10'
+              }">
+              Sin bebidas ni salsas
+            </button>
             <button type="button" data-kt="pick-toggle-fav"
               class="btn-tap px-2.5 py-1 rounded-xl text-[11px] font-bold border ${
                 kitchenToolsState.pickOnlyFavs
@@ -221,7 +260,7 @@ function renderKitchenToolsModal() {
                   ? 'bg-emeraldBrand text-white border-transparent'
                   : 'bg-canvas dark:bg-surfaceDark text-inkMuted dark:text-white/70 border-black/[0.07] dark:border-white/10'
               }">
-              Priorizar sin hacer hace tiempo
+              Priorizar olvidadas
             </button>
           </div>
         </div>
@@ -553,7 +592,23 @@ function renderKitchenToolsModal() {
       kitchenToolsState.activeTab = el.dataset.val;
       renderKitchenToolsModal();
     } else if (act === 'pick-time') {
-      kitchenToolsState.pickMaxTime = Number(el.dataset.val) || 0;
+      const v = Number(el.dataset.val) || 0;
+      kitchenToolsState.pickMaxTime = v;
+      kitchenToolsState.pickQuickOnly = v === 15;
+      kitchenToolsState.pickedRecipeId = null;
+      renderKitchenToolsModal();
+    } else if (act === 'pick-diff') {
+      kitchenToolsState.pickDifficulty = el.dataset.val || 'all';
+      kitchenToolsState.pickedRecipeId = null;
+      renderKitchenToolsModal();
+    } else if (act === 'pick-toggle-quick') {
+      const next = !(kitchenToolsState.pickQuickOnly || kitchenToolsState.pickMaxTime === 15);
+      kitchenToolsState.pickQuickOnly = next;
+      kitchenToolsState.pickMaxTime = next ? 15 : 0;
+      kitchenToolsState.pickedRecipeId = null;
+      renderKitchenToolsModal();
+    } else if (act === 'pick-toggle-main') {
+      kitchenToolsState.pickMainOnly = !kitchenToolsState.pickMainOnly;
       kitchenToolsState.pickedRecipeId = null;
       renderKitchenToolsModal();
     } else if (act === 'pick-cat') {

@@ -47,9 +47,11 @@ function buildRecipesGridHtml() {
   }
 
   const q = (uiState.recipesSearch || '').trim().toLowerCase();
-  let list = enriched.filter(({ r, favorite, ratingSpread }) => {
+  let list = enriched.filter(({ r, favorite, ratingSpread, totalMin }) => {
     if (uiState.recipesCategory !== 'all' && r.category !== uiState.recipesCategory) return false;
     if (uiState.recipesMethod !== 'all' && !(Array.isArray(r.methods) && r.methods.includes(uiState.recipesMethod))) return false;
+    if (uiState.recipesDifficulty && uiState.recipesDifficulty !== 'all' && (r.difficulty || 'Fácil') !== uiState.recipesDifficulty) return false;
+    if (uiState.recipesQuickOnly && totalMin > 15) return false;
     if (uiState.recipesSort === 'favorites' && !favorite) return false;
     if (uiState.recipesSort === 'disagreement' && ratingSpread === null) return false;
     if (!q) return true;
@@ -80,7 +82,7 @@ function buildRecipesGridHtml() {
             ? (isHome ? 'Todavía no hay recetas marcadas como favoritas ★' : `${esc(activeProfile.name)} aún no ha marcado favoritas ★`)
             : 'No hay recetas que coincidan con estos filtros.'}
         </p>
-        ${(q || uiState.recipesCategory !== 'all' || uiState.recipesMethod !== 'all' || uiState.recipesSort !== 'default') ? `
+        ${(q || uiState.recipesCategory !== 'all' || uiState.recipesMethod !== 'all' || uiState.recipesDifficulty !== 'all' || uiState.recipesQuickOnly || uiState.recipesSort !== 'default') ? `
           <button type="button" data-action="reset-recipes-filters"
             class="btn-tap mt-3 px-4 py-2 rounded-xl bg-pine dark:bg-terracotta text-white text-xs font-bold">
             Ver todas las recetas
@@ -251,6 +253,8 @@ function renderRecipesTab() {
   const favTotal = summaryItems.filter((x) => x.favorite).length;
   const ratedTotal = summaryItems.filter((x) => x.rating > 0).length;
   const cookedTotal = summaryItems.filter((x) => x.cookCount > 0).length;
+  const quickTotal = recipes.filter((r) => getRecipeTotalMin(r) <= 15).length;
+  const extraFiltersCount = (uiState.recipesMethod !== 'all' ? 1 : 0) + (uiState.recipesDifficulty && uiState.recipesDifficulty !== 'all' ? 1 : 0);
 
   const top3Rated = summaryItems
     .filter((x) => x.rating > 0)
@@ -368,32 +372,58 @@ function renderRecipesTab() {
         </div>
         <button type="button" data-action="toggle-method-filter"
           class="btn-tap h-10 px-3 rounded-2xl text-xs font-extrabold border shrink-0 inline-flex items-center gap-1.5 ${
-            recipeMethodFilterOpen || uiState.recipesMethod !== 'all'
+            recipeMethodFilterOpen || extraFiltersCount > 0
               ? 'bg-terracotta text-white border-transparent shadow-xs'
               : 'card-pro text-ink dark:text-white'
-          }" title="Filtrar por método de cocción">
-          <span>${uiState.recipesMethod !== 'all' ? esc(uiState.recipesMethod) : 'Método'}</span>
+          }" title="Filtrar por método y dificultad">
+          <span>Filtros${extraFiltersCount > 0 ? ` (${extraFiltersCount})` : ''}</span>
           <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="${recipeMethodFilterOpen ? 'm18 15-6-6-6 6' : 'm6 9 6 6 6-6'}"/></svg>
         </button>
       </div>
 
       ${recipeMethodFilterOpen ? `
-        <div class="scroll-strip no-scrollbar anim-in">
-          <button type="button" data-action="set-recipes-method" data-val="all"
-            class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold inline-flex items-center justify-center ${uiState.recipesMethod === 'all' ? 'bg-terracotta text-white border border-transparent' : 'pill-chip text-inkMuted dark:text-white/75'}">
-            Todos los métodos
-          </button>
-          ${COOK_METHODS.map((m) => `
-            <button type="button" data-action="set-recipes-method" data-val="${esc(m)}"
-              class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold inline-flex items-center justify-center ${uiState.recipesMethod === m ? 'bg-terracotta text-white border border-transparent shadow-xs' : 'pill-chip text-inkMuted dark:text-white/75'}">
-              ${esc(m)}
-            </button>
-          `).join('')}
+        <div class="card-pro rounded-2xl p-3 space-y-2.5 anim-in">
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/50">Método de cocción</div>
+            <div class="scroll-strip no-scrollbar">
+              <button type="button" data-action="set-recipes-method" data-val="all"
+                class="btn-tap shrink-0 h-7 px-2.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center ${uiState.recipesMethod === 'all' ? 'bg-terracotta text-white border border-transparent' : 'pill-chip text-inkMuted dark:text-white/75'}">
+                Todos
+              </button>
+              ${COOK_METHODS.map((m) => `
+                <button type="button" data-action="set-recipes-method" data-val="${esc(m)}"
+                  class="btn-tap shrink-0 h-7 px-2.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center ${uiState.recipesMethod === m ? 'bg-terracotta text-white border border-transparent shadow-xs' : 'pill-chip text-inkMuted dark:text-white/75'}">
+                  ${esc(m)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-1.5 pt-1 border-t border-black/[0.06] dark:border-white/[0.07]">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/50">Dificultad</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-action="set-recipes-difficulty" data-val="all"
+                class="btn-tap h-7 px-2.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center ${(!uiState.recipesDifficulty || uiState.recipesDifficulty === 'all') ? 'bg-pine dark:bg-terracotta text-white border border-transparent' : 'pill-chip text-inkMuted dark:text-white/75'}">
+                Todas
+              </button>
+              ${DIFFICULTY_LEVELS.map((d) => `
+                <button type="button" data-action="set-recipes-difficulty" data-val="${esc(d)}"
+                  class="btn-tap h-7 px-2.5 rounded-full text-[11px] font-bold inline-flex items-center justify-center ${uiState.recipesDifficulty === d ? 'bg-pine dark:bg-terracotta text-white border border-transparent shadow-xs' : 'pill-chip text-inkMuted dark:text-white/75'}">
+                  ${esc(d)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
         </div>
       ` : ''}
 
-      <!-- Categorías -->
+      <!-- Categorías + Filtro Rápidas -->
       <div class="scroll-strip no-scrollbar">
+        <button type="button" data-action="toggle-recipes-quick"
+          class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-extrabold inline-flex items-center justify-center gap-1 border ${uiState.recipesQuickOnly ? 'bg-goldBrand text-white border-transparent shadow-xs' : 'bg-amber-500/12 border-amber-500/30 text-amber-800 dark:text-amber-300'}"
+          title="Ver solo recetas rápidas de 15 min o menos">
+          <span>⚡ Rápidas (${quickTotal})</span>
+        </button>
         <button type="button" data-action="set-recipes-category" data-val="all"
           class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold inline-flex items-center justify-center ${uiState.recipesCategory === 'all' ? 'bg-pine dark:bg-terracotta text-white border border-transparent shadow-xs' : 'pill-chip text-inkMuted dark:text-white/75'}">
           Todas
@@ -523,6 +553,22 @@ function openRecipeSheetModal(recipeId) {
           </div>
         </div>
 
+        <!-- Modo Cocina (pantalla siempre encendida) -->
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white dark:bg-surfaceDarkAlt border border-black/[0.06] dark:border-white/10">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full shrink-0 ${isCookWakeLockActive() ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]' : 'bg-inkMuted/40'}"></span>
+            <span class="text-[11px] font-bold text-ink dark:text-white truncate">Modo cocina (pantalla activa)</span>
+          </div>
+          <button type="button" data-rs="toggle-wakelock"
+            class="btn-tap shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold border ${
+              isCookWakeLockActive()
+                ? 'bg-emeraldBrand text-white border-transparent shadow-xs'
+                : 'bg-canvas dark:bg-surfaceDark text-inkMuted dark:text-white/75 border-black/[0.08] dark:border-white/12'
+            }">
+            ${isCookWakeLockActive() ? 'Activa ✓' : 'Activar'}
+          </button>
+        </div>
+
         <!-- Métodos + Enlaces -->
         ${(methods.length > 0 || links.length > 0) ? `
           <div class="space-y-2">
@@ -546,9 +592,17 @@ function openRecipeSheetModal(recipeId) {
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">
                 Ingredientes (${checkedIngredients.size}/${ingredients.length})
               </span>
-              ${checkedIngredients.size > 0 ? `
-                <button type="button" data-rs="clear-ing-checks" class="btn-tap text-[11px] font-bold text-terracotta">Desmarcar</button>
-              ` : ''}
+              <div class="flex items-center gap-2 shrink-0">
+                ${checkedIngredients.size > 0 ? `
+                  <button type="button" data-rs="clear-ing-checks" class="btn-tap text-[11px] font-bold text-inkMuted hover:text-terracotta">Desmarcar</button>
+                ` : ''}
+                <button type="button" data-rs="copy-ingredients"
+                  class="btn-tap inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emeraldBrand/12 text-emeraldBrand dark:text-emerald-300 text-[10.5px] font-extrabold"
+                  title="Copiar ingredientes escalados para lista de la compra">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  <span>Copiar lista</span>
+                </button>
+              </div>
             </div>
 
             <div class="scaler-bar">
@@ -748,6 +802,47 @@ function openRecipeSheetModal(recipeId) {
       } else if (act === 'switch-profile') {
         activeKey = el.dataset.key || activeKey;
         renderSheet();
+      } else if (act === 'toggle-wakelock') {
+        toggleCookWakeLock().then(() => renderSheet());
+      } else if (act === 'copy-ingredients') {
+        const live = recipes.find((x) => x.id === recipeId) || initial;
+        const baseS = Math.max(1, Number(live.servings) || 2);
+        const factor = targetServings / baseS;
+        const ings = Array.isArray(live.ingredients) ? live.ingredients : [];
+        const unchecked = ings.filter((_, idx) => !checkedIngredients.has(idx));
+        const toCopy = unchecked.length > 0 ? unchecked : ings;
+        const lines = [
+          `🛒 ${live.name} (${targetServings} ${targetServings === 1 ? 'ración' : 'raciones'})`,
+          ...toCopy.map((ing) => {
+            if (typeof ing === 'string') return `• ${ing}`;
+            const q = formatScaledQty(ing.qty, factor);
+            const u = (ing.unit || '').trim();
+            const prefix = [q, u].filter(Boolean).join(' ');
+            return `• ${prefix ? `${prefix} ` : ''}${ing.item}`;
+          }),
+        ];
+        const textOut = lines.join('\n');
+        const copyFallback = () => {
+          const ta = document.createElement('textarea');
+          ta.value = textOut;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          ta.remove();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(textOut).catch(copyFallback);
+        } else {
+          copyFallback();
+        }
+        showToast(
+          unchecked.length > 0 && checkedIngredients.size > 0
+            ? `Copiados ${toCopy.length} ingredientes pendientes`
+            : `Lista copiada (${toCopy.length} ingredientes)`,
+          'success'
+        );
       } else if (act === 'clear-rating') {
         persistRating(0);
       }

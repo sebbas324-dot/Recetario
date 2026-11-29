@@ -4876,6 +4876,782 @@ const DEFAULT_RECIPES = [
     "notes": "No te pases de 75 segundos para que quede esponjoso y con corazón volcán.",
     "coverPhoto": null,
     "links": []
+  },
+  {
+    "id": "pan_tumaca_jamon_5m",
+    "name": "Tostada de tomate rallado, AOVE y jamón",
+    "category": "Desayunos",
+    "methods": [
+      "Plancha",
+      "Sin fuego"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "bread",
+    "prepMin": 3,
+    "cookMin": 2,
+    "defaultDuration": 5,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Desayuno español rey en 5 min: pan crujiente, tomate natural, AOVE y jamón",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de pueblo o mollete",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomate pera maduro rallado",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de jamón serrano o ibérico",
+        "qty": 45,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 1.5,
+        "unit": "cda"
+      },
+      {
+        "item": "Medio diente de ajo (opcional) y sal en escamas",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Tuesta bien el pan hasta que quede crujiente por fuera.",
+      "Si te gusta, frota suavemente medio diente de ajo sobre el pan caliente, riega con un buen chorro de AOVE y cubre con el tomate rallado y sal.",
+      "Coloca las lonchas de jamón encima para que se templen con el pan y come al momento."
+    ],
+    "notes": "Poner primero el aceite y luego el tomate evita que el pan se reblandezca.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "bol_yogur_avena_nocilla_4m",
+    "name": "Bol de yogur griego, fruta, avena y crema de avellana",
+    "category": "Desayunos",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#7C2D12",
+    "color2": "#431407",
+    "icon": "bowl",
+    "prepMin": 4,
+    "cookMin": 0,
+    "defaultDuration": 4,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Cremoso, saciante y listo en 4 minutos sin manchar nada",
+    "ingredients": [
+      {
+        "item": "Yogur griego natural",
+        "qty": 180,
+        "unit": "g"
+      },
+      {
+        "item": "Plátano o fresas troceadas",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Copos de avena o granola crujiente",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "Crema de avellana y cacao casera (o crema de cacahuete)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Canela molida y un puñado de frutos secos (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Sirve el yogur griego frío en un bol y reparte encima la fruta troceada y la avena o granola.",
+      "Añade la cucharada de crema de avellana y cacao por encima y espolvorea canela."
+    ],
+    "notes": "Perfecto para gastar tu Nocilla casera sin aceite y salir desayunado en menos de 5 minutos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "revuelto_espinacas_queso_7m",
+    "name": "Revuelto rápido de huevo con espinacas y queso",
+    "category": "Desayunos",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "egg",
+    "prepMin": 2,
+    "cookMin": 5,
+    "defaultDuration": 7,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Desayuno o cena proteica en 7 min con espinacas tiernas y queso fundido",
+    "ingredients": [
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Puñado generoso de espinacas frescas baby",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "Queso feta, mozzarella o semicurado en trocitos",
+        "qty": 35,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra, ajo en polvo, sal y pimienta",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Saltea las espinacas en una sartén con una cucharadita de AOVE durante 1 min hasta que pierdan volumen.",
+      "Añade los huevos ligeramente batidos con sal, pimienta y ajo en polvo; remueve a fuego suave 2 min.",
+      "Incorpora el queso en el último minuto, retira jugoso y acompaña con una tostada."
+    ],
+    "notes": "Si añades unos tomates cherry partidos por la mitad queda aún más fresco.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tosta_salmon_aguacate_5m",
+    "name": "Tostada de queso crema, salmón ahumado y aguacate",
+    "category": "Desayunos",
+    "methods": [
+      "Sin fuego",
+      "Plancha"
+    ],
+    "color": "#0F766E",
+    "color2": "#115E59",
+    "icon": "fish",
+    "prepMin": 4,
+    "cookMin": 1,
+    "defaultDuration": 5,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Brunch de cafetería en casa listo en 5 minutos",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de semillas o masa madre",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso crema untable",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Salmón ahumado en lonchas",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "Aguacate maduro en láminas",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Zumo de limón, pimienta negra y eneldo o cebollino",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Tuesta el pan y unta una capa generosa de queso crema.",
+      "Coloca las láminas de aguacate con una pizca de sal y limón, y corona con el salmón ahumado y pimienta negra."
+    ],
+    "notes": "Con unas alcaparras o semillas de sésamo tostado parece de brunch de fin de semana.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "porridge_avena_microondas_6m",
+    "name": "Porridge de avena al microondas con canela y plátano",
+    "category": "Desayunos",
+    "methods": [
+      "Microondas"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "bowl",
+    "prepMin": 2,
+    "cookMin": 4,
+    "defaultDuration": 6,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Gachas calientes y cremosas en 3 minutos de microondas",
+    "ingredients": [
+      {
+        "item": "Copos de avena suaves",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "Leche o bebida vegetal",
+        "qty": 200,
+        "unit": "ml"
+      },
+      {
+        "item": "Plátano maduro (medio machacado, medio en rodajas)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Canela molida y pizca de sal",
+        "qty": 0.5,
+        "unit": "cdta"
+      },
+      {
+        "item": "Onza de chocolate negro o miel (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Mezcla en un bol amplio (para que no rebose) la avena, la leche, medio plátano machacado, la canela y la pizca de sal.",
+      "Cocina al microondas a máxima potencia 2 min, remueve bien y dale 1 min extra hasta lograr textura cremosa.",
+      "Decora con el resto del plátano en rodajas y una onza de chocolate para que se funda encima."
+    ],
+    "notes": "Machacar medio plátano dentro antes de calentar endulza toda la avena sin necesitar azúcar.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "bocadillo_tortilla_queso_8m",
+    "name": "Mollete templado de tortilla francesa y queso",
+    "category": "Desayunos",
+    "methods": [
+      "Sartén",
+      "Plancha"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "bread",
+    "prepMin": 3,
+    "cookMin": 5,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Clásico bocadillo de cafetería española crujiente y fundente",
+    "ingredients": [
+      {
+        "item": "Mollete, pulguita o panecillo crujiente",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de queso tierno o havarti",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomate rallado o 2 lonchas de pavo/jamón (opcional)",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Gotas de AOVE y sal",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Abre el pan por la mitad y tuéstalo ligeramente mientras cuajas una tortilla francesa jugosa con el queso fundido dentro.",
+      "Unta el pan con un poco de tomate rallado y AOVE (o mantequilla), mete la tortilla doblada y sirve caliente."
+    ],
+    "notes": "Sirve igual de bien para desayunar fuerte antes de clase o para cenar en 8 minutos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "arroz_atun_huevo_soja_8m",
+    "name": "Arroz exprés con atún, huevo y salsa de soja",
+    "category": "Comidas",
+    "methods": [
+      "Microondas",
+      "Sartén"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "rice",
+    "prepMin": 3,
+    "cookMin": 5,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "El bol salvavidas definitivo: arroz, atún, maíz, huevo y toque asiático",
+    "ingredients": [
+      {
+        "item": "Arroz blanco cocido (o 1 vasito listo)",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "Latas de atún al natural o en AOVE",
+        "qty": 2,
+        "unit": "latas"
+      },
+      {
+        "item": "Maíz dulce escurrido",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Huevo cocido o a la plancha",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Mayonesa (1 cda) + salsa de soja (1 cda) + sésamo",
+        "qty": 2,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Calienta el arroz (1 min al microondas o salteado en sartén) y ponlo en un bol.",
+      "Añade el atún escurrido, el maíz dulce y el huevo a la plancha o cocido troceado.",
+      "Mezcla la mayonesa con la salsa de soja (y unas gotas de sriracha si te gusta picante) y riega por encima."
+    ],
+    "notes": "Con medio aguacate en dados parece un poke bowl casero hecho en 8 minutos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pasta_atun_tomate_aceitunas_12m",
+    "name": "Pasta con atún, tomate frito y aceitunas",
+    "category": "Comidas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "pasta",
+    "prepMin": 2,
+    "cookMin": 10,
+    "defaultDuration": 12,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Clásico universitario que nunca falla con ingredientes de despensa",
+    "ingredients": [
+      {
+        "item": "Macarrones o fusilli",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Tomate frito estilo casero",
+        "qty": 220,
+        "unit": "g"
+      },
+      {
+        "item": "Latas de atún en aceite escurridas",
+        "qty": 2,
+        "unit": "latas"
+      },
+      {
+        "item": "Aceitunas negras o verdes en rodajas",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Orégano seco y queso rallado al gusto",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Cuece la pasta en agua con sal el tiempo del paquete y escúrrela bien.",
+      "En la misma olla a fuego bajo mezcla el tomate frito, el atún desmigado, las aceitunas y el orégano durante 1 min.",
+      "Vuelca la pasta, integra bien y sirve con queso rallado por encima."
+    ],
+    "notes": "Un toque de pimentón ahumado o alcaparras le da un aire a pasta puttanesca en 10 segundos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "cuscus_express_verduras_10m",
+    "name": "Cuscús exprés con verduras y pollo o garbanzos",
+    "category": "Comidas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "bowl",
+    "prepMin": 4,
+    "cookMin": 6,
+    "defaultDuration": 10,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "El cuscús se hidrata solo en 5 min mientras salteas el acompañamiento",
+    "ingredients": [
+      {
+        "item": "Cuscús precocido",
+        "qty": 140,
+        "unit": "g"
+      },
+      {
+        "item": "Agua o caldo caliente (mismo volumen)",
+        "qty": 160,
+        "unit": "ml"
+      },
+      {
+        "item": "Pollo en dados pequeños o garbanzos cocidos",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Calabacín o pimiento en dados pequeños",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "Comino, curry o ras el hanout, AOVE y limón",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Pon el cuscús en un bol con sal, 1 cda de AOVE y el agua hirviendo; tapa con un plato 5 min y luego ahueca con un tenedor.",
+      "Mientras reposa, saltea a fuego vivo el pollo (o garbanzos) con las verduras y las especias 5–6 min.",
+      "Mezcla el cuscús suelto con el salteado y termina con un chorrito de limón."
+    ],
+    "notes": "Es una de las guarniciones más rápidas que existen porque no necesita hervir nada.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "salteado_pollo_brocoli_teriyaki_13m",
+    "name": "Salteado rápido de pollo y brócoli teriyaki",
+    "category": "Comidas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "pan",
+    "prepMin": 5,
+    "cookMin": 8,
+    "defaultDuration": 13,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Una sola sartén, salsa brillante de soja y miel y verduras crujientes",
+    "ingredients": [
+      {
+        "item": "Pechuga de pollo en dados",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "Floretes pequeños de brócoli (fresco o congelado)",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Salsa de soja",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Miel (o azúcar moreno)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Ajo picado, jengibre y 1 cdta maicena disuelta en agua",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Dora el pollo en sartén caliente con un chorrito de aceite 4 min a fuego fuerte.",
+      "Añade los floretes de brócoli con 2 cdas de agua, tapa 2 min para que se hagan al vapor y queden verde vivo.",
+      "Vierte la mezcla de soja, miel, ajo y maicena disuelta; saltea 2 min hasta que la salsa brille y nape el pollo."
+    ],
+    "notes": "Si sirves esto sobre un vasito de arroz blanco tienes un bowl asiático completo en 13 min.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "ensalada_pasta_pesto_pavo_12m",
+    "name": "Ensalada de pasta con pesto, mozzarella y pavo",
+    "category": "Comidas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "salad",
+    "prepMin": 3,
+    "cookMin": 9,
+    "defaultDuration": 12,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Fresca, completa y perfecta para comer en casa o llevar en táper",
+    "ingredients": [
+      {
+        "item": "Pasta corta (hélices, lazos o penne)",
+        "qty": 180,
+        "unit": "g"
+      },
+      {
+        "item": "Perlas de mozzarella fresca",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Pechuga de pavo en dados o pollo asado",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Tomates cherry partidos",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Salsa pesto verde + un puñado de rúcula",
+        "qty": 2.5,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Cuece la pasta al dente, escúrrela y refréscala brevemente bajo agua fría para que quede suelta.",
+      "Mezcla en un bol grande con el pesto, las perlas de mozzarella, el pavo, los cherrys y la rúcula."
+    ],
+    "notes": "Añade unas nueces o piñones tostados para darle un toque crujiente.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "revuelto_champinones_ajillo_10m",
+    "name": "Revuelto de champiñones al ajillo con jamón",
+    "category": "Cenas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#7C2D12",
+    "color2": "#431407",
+    "icon": "pan",
+    "prepMin": 3,
+    "cookMin": 7,
+    "defaultDuration": 10,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cena española ligera y llena de sabor en 10 minutos exactos",
+    "ingredients": [
+      {
+        "item": "Champiñones laminados",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Huevos M",
+        "qty": 3,
+        "unit": "ud"
+      },
+      {
+        "item": "Taquitos de jamón serrano (o gambas peladas)",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "Dientes de ajo picados",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de oliva virgen extra, perejil y pimienta",
+        "qty": 2,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Saltea los champiñones a fuego alto con el AOVE 4–5 min hasta que pierdan el agua y doren.",
+      "Añade el ajo picado y el jamón (o gambas) y rehoga 1 min.",
+      "Baja el fuego, añade los huevos ligeramente batidos y remueve suavemente 1–2 min hasta que queden jugosos; espolvorea perejil."
+    ],
+    "notes": "Saltear los champiñones a fuego vivo sin sal al principio evita que se cuezan en su agua y quedan doraditos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "piadina_jamon_rucula_queso_8m",
+    "name": "Piadina crujiente de jamón, rúcula y queso fundido",
+    "category": "Cenas",
+    "methods": [
+      "Plancha",
+      "Sartén"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "taco",
+    "prepMin": 3,
+    "cookMin": 5,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Estilo italiano exprés: tortilla doblada, mozzarella fundida, jamón y rúcula",
+    "ingredients": [
+      {
+        "item": "Piadina italiana o tortilla de trigo grande",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Mozzarella fresca o rallada (o queso provolone)",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "Lonchas de jamón serrano",
+        "qty": 45,
+        "unit": "g"
+      },
+      {
+        "item": "Puñado de rúcula fresca y 4 tomates cherry",
+        "qty": 25,
+        "unit": "g"
+      },
+      {
+        "item": "Orégano y unas gotas de AOVE",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Pon la piadina en sartén a fuego medio, reparte el queso y el orégano en una mitad y deja que empiece a fundir 2 min.",
+      "Añade el jamón, la rúcula y los cherrys, dobla por la mitad y tuesta 1–2 min por cada lado hasta que esté crujiente."
+    ],
+    "notes": "Si le pones una cucharadita de pesto o queso crema en la base queda de cafetería italiana.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "calabacin_gratinado_atun_airfryer_13m",
+    "name": "Calabacín gratinado con atún y queso en air fryer",
+    "category": "Cenas",
+    "methods": [
+      "Air fryer",
+      "Horno"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "airfryer",
+    "prepMin": 4,
+    "cookMin": 9,
+    "defaultDuration": 13,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Cena ligera tipo mini-pizzas de calabacín con tomate, atún y queso",
+    "ingredients": [
+      {
+        "item": "Calabacín mediano en rodajas de 1 cm o partido a lo largo",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomate frito",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Lata de atún escurrida",
+        "qty": 1,
+        "unit": "lata"
+      },
+      {
+        "item": "Queso rallado para gratinar",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "Orégano, ajo en polvo, sal y spray de AOVE",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Coloca las rodajas de calabacín en la cesta de la air fryer con un toque de AOVE y sal y cocínalas 4 min a 195 °C.",
+      "Cubre cada rodaja con un poco de tomate frito, atún, queso rallado y orégano.",
+      "Gratina 5 min más a 200 °C hasta que el queso quede dorado y burbujeante."
+    ],
+    "notes": "Súper ligero, sin harinas y con sabor a pizza casera.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "sopa_rapida_fideos_huevo_12m",
+    "name": "Sopa rápida de fideos con huevo escalfado y jamón",
+    "category": "Cenas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "soup",
+    "prepMin": 2,
+    "cookMin": 10,
+    "defaultDuration": 12,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cena reconfortante de invierno en 12 minutos usando caldo listo",
+    "ingredients": [
+      {
+        "item": "Caldo de pollo o cocido (casero o de brik bueno)",
+        "qty": 750,
+        "unit": "ml"
+      },
+      {
+        "item": "Fideos finos (cabello de ángel)",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Taquitos de jamón serrano o pollo desmigado",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "Hoja de hierbabuena o perejil picado (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Lleva el caldo a ebullición en un cazo con los taquitos de jamón.",
+      "Añade los fideos finos y baja a fuego medio-suave; casca los huevos directamente en el caldo hirviendo suave y tapa 3–4 min hasta que la clara cuaje y la yema quede cremosa.",
+      "Sirve bien caliente con hierbabuena o perejil picado."
+    ],
+    "notes": "Si prefieres el huevo en hilos estilo sopa de picadillo, bátelo antes y viértelo en hilo fino removiendo el caldo.",
+    "coverPhoto": null,
+    "links": []
   }
 ];
 
@@ -4910,6 +5686,8 @@ let uiState = {
   recipesSearch: '',
   recipesCategory: 'all',
   recipesMethod: 'all',
+  recipesDifficulty: 'all',
+  recipesQuickOnly: false,
   recipesSort: 'default', // 'default' | 'favorites' | 'rating' | 'most_cooked' | 'quickest' | 'az' | 'disagreement'
   shelfProfileKey: 'all',
   lastPersonProfileKey: 'sebas',
@@ -4943,6 +5721,9 @@ let kitchenToolsState = {
   pickMaxTime: 0,
   pickCategory: 'all',
   pickMethod: 'all',
+  pickDifficulty: 'all',
+  pickQuickOnly: false,
+  pickMainOnly: false,
   pickOnlyFavs: false,
   pickDustyFirst: false,
   pickedRecipeId: null,
@@ -6110,7 +6891,54 @@ function openModal({ title, subtitle = '', bodyHtml, actions = [], resetStack = 
   });
 }
 
+// Modo Cocina: mantener pantalla encendida (Screen Wake Lock API)
+let cookWakeLockSentinel = null;
+let cookWakeLockWanted = false;
+
+function isCookWakeLockActive() {
+  return Boolean(cookWakeLockSentinel && !cookWakeLockSentinel.released);
+}
+
+async function requestCookWakeLock() {
+  if (!('wakeLock' in navigator) || !navigator.wakeLock?.request) {
+    showToast('Tu navegador no soporta mantener pantalla activa', 'neutral');
+    return false;
+  }
+  try {
+    cookWakeLockSentinel = await navigator.wakeLock.request('screen');
+    cookWakeLockWanted = true;
+    cookWakeLockSentinel.addEventListener('release', () => {
+      cookWakeLockSentinel = null;
+    });
+    return true;
+  } catch (err) {
+    cookWakeLockSentinel = null;
+    cookWakeLockWanted = false;
+    return false;
+  }
+}
+
+async function releaseCookWakeLock() {
+  cookWakeLockWanted = false;
+  if (cookWakeLockSentinel) {
+    try { await cookWakeLockSentinel.release(); } catch (e) {}
+    cookWakeLockSentinel = null;
+  }
+}
+
+async function toggleCookWakeLock() {
+  if (isCookWakeLockActive()) {
+    await releaseCookWakeLock();
+    showToast('Modo cocina desactivado', 'neutral');
+    return false;
+  }
+  const ok = await requestCookWakeLock();
+  if (ok) showToast('Modo cocina: pantalla siempre encendida', 'success');
+  return ok;
+}
+
 function closeModal() {
+  releaseCookWakeLock();
   modalNavStack = [];
   const backBtn = document.getElementById('modal-back-btn');
   if (backBtn) backBtn.classList.add('hidden');
