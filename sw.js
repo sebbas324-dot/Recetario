@@ -1,5 +1,5 @@
-// Recetario — Service Worker Offline v1.1 (Auto-actualización + Network-First en app)
-const CACHE_NAME = 'recetario-offline-v1.1';
+// Recetario — Service Worker Offline v1.2 (Auto-actualización + Network-First en app)
+const CACHE_NAME = 'recetario-offline-v1.2';
 const PRECACHE_URLS = [
   './',
   './index.html',
