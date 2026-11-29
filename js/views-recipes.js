@@ -1,5 +1,5 @@
 // =========================================================================
-// RECETARIO v1.0 — Módulo Recetario (Catálogo, Podio, Ficha, Valoraciones y CRUD)
+// RECETARIO v1.1 — Módulo Recetario (Catálogo, Podio, Ficha, Valoraciones y CRUD)
 // =========================================================================
 
 let recipeMethodFilterOpen = false;
@@ -59,7 +59,8 @@ function buildRecipesGridHtml() {
     const stepsBlob = (r.steps || []).join(' ');
     const methodsBlob = (r.methods || []).join(' ');
     const blob = `${r.name} ${r.tagline || ''} ${r.category || ''} ${methodsBlob} ${ingBlob} ${stepsBlob} ${r.notes || ''}`.toLowerCase();
-    return blob.includes(q);
+    const terms = q.split(',').map((t) => t.trim()).filter(Boolean);
+    return terms.length > 1 ? terms.every((t) => blob.includes(t)) : blob.includes(q);
   });
 
   if (uiState.recipesSort === 'most_cooked') {
@@ -154,6 +155,7 @@ function buildRecipesGridHtml() {
           <button type="button" data-action="open-recipe-sheet" data-recipe-id="${esc(r.id)}" class="text-left mt-3.5 relative z-10 block w-full">
             <div class="flex items-center gap-1.5 flex-wrap">
               ${!hasPhoto ? `<span class="px-1.5 py-0.5 rounded-md bg-black/22 text-[9.5px] font-extrabold uppercase tracking-wider text-amber-100">${esc(r.category || 'Receta')}</span>` : ''}
+              ${totalMin <= 15 ? `<span class="quick-bolt-badge" title="Receta rápida (≤15 min)">⚡ ${totalMin}m</span>` : ''}
               ${r.difficulty ? `<span class="px-1.5 py-0.5 rounded-md bg-white/18 text-[9.5px] font-bold text-white/90">${esc(r.difficulty)}</span>` : ''}
               ${linksCount > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-black/25 text-[9.5px] font-bold text-amber-200">🔗 ${linksCount}</span>` : ''}
             </div>
@@ -367,7 +369,7 @@ function renderRecipesTab() {
       <div class="flex items-center gap-2">
         <div class="relative flex-1 min-w-0">
           <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input id="recipes-search-input" type="search" value="${esc(uiState.recipesSearch)}" placeholder="Buscar receta, ingrediente o truco..."
+          <input id="recipes-search-input" type="search" value="${esc(uiState.recipesSearch)}" placeholder="Buscar receta o ingredientes (ej. pollo, queso)..."
             class="w-full h-10 pl-10 pr-4 card-pro focus:border-terracotta rounded-2xl text-xs sm:text-sm text-ink dark:text-white outline-none" />
         </div>
         <button type="button" data-action="toggle-method-filter"
@@ -488,6 +490,7 @@ function openRecipeSheetModal(recipeId) {
   const candidates = getShelfProfileCandidates();
   let activeKey = getActiveShelfProfile().key;
   let targetServings = Math.max(1, Number(initial.servings) || 2);
+  let sheetView = 'all'; // 'all' | 'ingredients' | 'steps'
   const checkedIngredients = new Set();
   const doneSteps = new Set();
 
@@ -513,12 +516,20 @@ function openRecipeSheetModal(recipeId) {
     const steps = Array.isArray(r.steps) ? r.steps : [];
     const links = Array.isArray(r.links) ? r.links : [];
     const methods = Array.isArray(r.methods) ? r.methods : [];
+    const inShopping = (kitchenToolsState.shoppingPlan || []).some((p) => p.recipeId === r.id);
+
+    const totalChecklist = ingredients.length + steps.length;
+    const doneChecklist = checkedIngredients.size + doneSteps.size;
+    const progressPct = totalChecklist > 0 ? Math.round((doneChecklist / totalChecklist) * 100) : 0;
+
+    const showIngredients = sheetView === 'all' || sheetView === 'ingredients';
+    const showSteps = sheetView === 'all' || sheetView === 'steps';
 
     const bodyHtml = `
       <div class="space-y-4">
         <!-- Portada -->
         <div class="cover-sheen ${hasPhoto ? 'recipe-cover-has-photo' : ''} p-4 rounded-2xl text-white relative"
-          style="background: linear-gradient(135deg, ${r.color || '#C2412D'}, ${r.color2 || r.color || '#7F2316'}); min-height: ${hasPhoto ? '176px' : '116px'}; display: flex; flex-direction: column; justify-content: space-between;">
+          style="background: linear-gradient(135deg, ${r.color || '#C2412D'}, ${r.color2 || r.color || '#7F2316'}); min-height: ${hasPhoto ? '170px' : '114px'}; display: flex; flex-direction: column; justify-content: space-between;">
           ${hasPhoto
             ? `<img ${renderPhotoImgAttrs(r.coverPhoto, 'recipe-cover-img')} alt="${esc(r.name)}" />`
             : `<div class="cover-watermark">${recipeIconSvg(r.icon, 'w-20 h-20')}</div>`}
@@ -532,6 +543,7 @@ function openRecipeSheetModal(recipeId) {
               ` : ''}
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2 py-0.5 rounded-lg bg-black/28 border border-white/18 text-[10px] font-extrabold uppercase tracking-wider text-amber-100">${esc(r.category || 'Receta')}</span>
+                ${totalMin <= 15 ? `<span class="quick-bolt-badge">⚡ ${totalMin}m</span>` : ''}
                 ${r.difficulty ? `<span class="px-2 py-0.5 rounded-lg bg-white/18 text-[10px] font-bold">${esc(r.difficulty)}</span>` : ''}
               </div>
             </div>
@@ -553,24 +565,64 @@ function openRecipeSheetModal(recipeId) {
           </div>
         </div>
 
-        <!-- Modo Cocina (pantalla siempre encendida) -->
-        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white dark:bg-surfaceDarkAlt border border-black/[0.06] dark:border-white/10">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full shrink-0 ${isCookWakeLockActive() ? 'bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]' : 'bg-inkMuted/40'}"></span>
-            <span class="text-[11px] font-bold text-ink dark:text-white truncate">Modo cocina (pantalla activa)</span>
-          </div>
+        <!-- Barra compacta de 3 utilidades (Modo Cocina, Copiar lista, + Súper) -->
+        <div class="recipe-sheet-dock">
           <button type="button" data-rs="toggle-wakelock"
-            class="btn-tap shrink-0 px-2.5 py-1 rounded-xl text-[11px] font-extrabold border ${
-              isCookWakeLockActive()
-                ? 'bg-emeraldBrand text-white border-transparent shadow-xs'
-                : 'bg-canvas dark:bg-surfaceDark text-inkMuted dark:text-white/75 border-black/[0.08] dark:border-white/12'
-            }">
-            ${isCookWakeLockActive() ? 'Activa ✓' : 'Activar'}
+            class="recipe-dock-btn btn-tap ${isCookWakeLockActive() ? 'is-active' : ''}"
+            title="Mantener pantalla encendida mientras cocinas">
+            <svg class="w-4 h-4 ${isCookWakeLockActive() ? 'text-white' : 'text-terracotta'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span>${isCookWakeLockActive() ? 'Pantalla ON ✓' : 'Modo cocina'}</span>
+          </button>
+
+          <button type="button" data-rs="copy-ingredients"
+            class="recipe-dock-btn btn-tap"
+            title="Copiar ingredientes escalados al portapapeles">
+            <svg class="w-4 h-4 text-emeraldBrand dark:text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar lista</span>
+          </button>
+
+          <button type="button" data-rs="toggle-shopping"
+            class="recipe-dock-btn btn-tap ${inShopping ? 'is-active' : ''}"
+            title="Añadir o quitar de tu Lista del súper unificada">
+            <svg class="w-4 h-4 ${inShopping ? 'text-white' : 'text-goldBrand'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1.1L21 8H6"/></svg>
+            <span>${inShopping ? 'En el súper ✓' : '+ Al súper'}</span>
           </button>
         </div>
 
+        <!-- Barra de progreso si estás tachando ingredientes o pasos -->
+        ${doneChecklist > 0 ? `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-[10.5px] font-bold text-inkMuted dark:text-white/60 tabular-nums px-0.5">
+              <span>Progreso de cocina</span>
+              <span class="text-emeraldBrand dark:text-emerald-300 font-extrabold">${progressPct}% (${doneChecklist}/${totalChecklist})</span>
+            </div>
+            <div class="step-progress-track">
+              <div class="step-progress-fill" style="width:${progressPct}%;"></div>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Pestañas de lectura rápida: Todo | Ingredientes | Pasos -->
+        ${(ingredients.length > 0 && steps.length > 0) ? `
+          <div class="seg-control seg-grid grid-cols-3 bg-white dark:bg-surfaceDarkAlt border border-[#DFD8CB] dark:border-white/12" data-seg-id="rs-view">
+            <span class="seg-thumb seg-thumb-pine"></span>
+            <button type="button" data-rs="set-view" data-val="all" data-seg-active="${sheetView === 'all' ? 'true' : 'false'}"
+              class="seg-btn btn-tap py-2 rounded-lg text-xs font-extrabold ${sheetView === 'all' ? 'text-white' : 'text-inkMuted dark:text-white/65'}">
+              Todo
+            </button>
+            <button type="button" data-rs="set-view" data-val="ingredients" data-seg-active="${sheetView === 'ingredients' ? 'true' : 'false'}"
+              class="seg-btn btn-tap py-2 rounded-lg text-xs font-extrabold ${sheetView === 'ingredients' ? 'text-white' : 'text-inkMuted dark:text-white/65'}">
+              Ingred. (${ingredients.length})
+            </button>
+            <button type="button" data-rs="set-view" data-val="steps" data-seg-active="${sheetView === 'steps' ? 'true' : 'false'}"
+              class="seg-btn btn-tap py-2 rounded-lg text-xs font-extrabold ${sheetView === 'steps' ? 'text-white' : 'text-inkMuted dark:text-white/65'}">
+              Pasos (${steps.length})
+            </button>
+          </div>
+        ` : ''}
+
         <!-- Métodos + Enlaces -->
-        ${(methods.length > 0 || links.length > 0) ? `
+        ${sheetView === 'all' && (methods.length > 0 || links.length > 0) ? `
           <div class="space-y-2">
             ${methods.length > 0 ? `
               <div class="flex flex-wrap items-center gap-1.5">
@@ -586,23 +638,15 @@ function openRecipeSheetModal(recipeId) {
         ` : ''}
 
         <!-- Ingredientes + Escalador de raciones -->
-        ${ingredients.length > 0 ? `
+        ${showIngredients && ingredients.length > 0 ? `
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2 px-0.5">
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">
                 Ingredientes (${checkedIngredients.size}/${ingredients.length})
               </span>
-              <div class="flex items-center gap-2 shrink-0">
-                ${checkedIngredients.size > 0 ? `
-                  <button type="button" data-rs="clear-ing-checks" class="btn-tap text-[11px] font-bold text-inkMuted hover:text-terracotta">Desmarcar</button>
-                ` : ''}
-                <button type="button" data-rs="copy-ingredients"
-                  class="btn-tap inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emeraldBrand/12 text-emeraldBrand dark:text-emerald-300 text-[10.5px] font-extrabold"
-                  title="Copiar ingredientes escalados para lista de la compra">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span>Copiar lista</span>
-                </button>
-              </div>
+              ${checkedIngredients.size > 0 ? `
+                <button type="button" data-rs="clear-ing-checks" class="btn-tap text-[11px] font-bold text-terracotta">Desmarcar</button>
+              ` : ''}
             </div>
 
             <div class="scaler-bar">
@@ -654,8 +698,8 @@ function openRecipeSheetModal(recipeId) {
           </div>
         ` : ''}
 
-        <!-- Pasos de preparación -->
-        ${steps.length > 0 ? `
+        <!-- Pasos de preparación (con chips ⏱ clicables para Multi-Timer) -->
+        ${showSteps && steps.length > 0 ? `
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2 px-0.5">
               <span class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">
@@ -668,12 +712,26 @@ function openRecipeSheetModal(recipeId) {
             <div class="space-y-2">
               ${steps.map((st, idx) => {
                 const done = doneSteps.has(idx);
+                const detectedTimers = typeof extractStepTimesMinutes === 'function' ? extractStepTimesMinutes(st) : [];
                 return `
-                  <button type="button" data-rs="toggle-step" data-idx="${idx}"
-                    class="step-row btn-tap ${done ? 'is-done' : ''}">
+                  <div data-rs="toggle-step" data-idx="${idx}" role="button" tabindex="0"
+                    class="step-row btn-tap cursor-pointer ${done ? 'is-done' : ''}">
                     <span class="step-num-badge">${done ? '✓' : (idx + 1)}</span>
-                    <span class="text-xs leading-relaxed text-ink dark:text-white/90 flex-1">${esc(st)}</span>
-                  </button>
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                      <div class="text-xs leading-relaxed text-ink dark:text-white/90">${esc(st)}</div>
+                      ${detectedTimers.length > 0 ? `
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          ${detectedTimers.map((tm) => `
+                            <button type="button" data-rs="start-step-timer" data-min="${tm.mins}" data-step="${idx + 1}"
+                              class="step-timer-chip btn-tap"
+                              title="Iniciar temporizador de ${tm.label}">
+                              <span>⏱ ${esc(tm.label)}</span>
+                            </button>
+                          `).join('')}
+                        </div>
+                      ` : ''}
+                    </div>
+                  </div>
                 `;
               }).join('')}
             </div>
@@ -681,7 +739,7 @@ function openRecipeSheetModal(recipeId) {
         ` : ''}
 
         <!-- Notas y trucos -->
-        ${r.notes ? `
+        ${sheetView === 'all' && r.notes ? `
           <div class="p-3.5 rounded-2xl bg-amber-50/80 dark:bg-amber-500/10 border border-amber-400/35 space-y-1">
             <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300">Trucos y notas</div>
             <p class="text-xs leading-relaxed text-amber-950 dark:text-amber-100">${esc(r.notes)}</p>
@@ -689,38 +747,40 @@ function openRecipeSheetModal(recipeId) {
         ` : ''}
 
         <!-- Valoración interactiva con auto-guardado -->
-        <div class="space-y-2.5 pt-1">
-          ${candidates.length > 1 ? `
-            <div class="scroll-strip no-scrollbar">
-              ${candidates.map((c) => {
-                const isSel = c.key === curProf.key;
-                const cRat = getRecipeRatingFor(r, c.key);
-                return `
-                  <button type="button" data-rs="switch-profile" data-key="${esc(c.key)}"
-                    class="profile-chip btn-tap shrink-0 ${isSel ? 'is-active' : ''}">
-                    ${renderProfileAvatarHtml(c.name, 'w-5 h-5 text-[9px] ring-1 ring-white/25')}
-                    <span>${esc(c.name)}</span>
-                    ${cRat > 0 ? `<span class="text-[10px] font-extrabold tabular-nums ${isSel ? 'text-amber-300' : 'text-goldBrand'}">★${formatStarRating(cRat)}</span>` : ''}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          ` : ''}
+        ${sheetView === 'all' ? `
+          <div class="space-y-2.5 pt-1">
+            ${candidates.length > 1 ? `
+              <div class="scroll-strip no-scrollbar">
+                ${candidates.map((c) => {
+                  const isSel = c.key === curProf.key;
+                  const cRat = getRecipeRatingFor(r, c.key);
+                  return `
+                    <button type="button" data-rs="switch-profile" data-key="${esc(c.key)}"
+                      class="profile-chip btn-tap shrink-0 ${isSel ? 'is-active' : ''}">
+                      ${renderProfileAvatarHtml(c.name, 'w-5 h-5 text-[9px] ring-1 ring-white/25')}
+                      <span>${esc(c.name)}</span>
+                      ${cRat > 0 ? `<span class="text-[10px] font-extrabold tabular-nums ${isSel ? 'text-amber-300' : 'text-goldBrand'}">★${formatStarRating(cRat)}</span>` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
 
-          ${renderStarScrubberHtml({
-            uid: `rs_${r.id}_${curProf.key}`,
-            rating: curRating,
-            profileName: curProf.name,
-            avgText: avgStr,
-            clearAttr: 'data-rs="clear-rating"',
-          })}
-        </div>
+            ${renderStarScrubberHtml({
+              uid: `rs_${r.id}_${curProf.key}`,
+              rating: curRating,
+              profileName: curProf.name,
+              avgText: avgStr,
+              clearAttr: 'data-rs="clear-rating"',
+            })}
+          </div>
+        ` : ''}
       </div>
     `;
 
     openModal({
       title: 'Ficha de Receta',
-      subtitle: 'Toca ingredientes o pasos para ir tachándolos mientras cocinas',
+      subtitle: 'Toca ingredientes/pasos para tachar · toca ⏱ para lanzar el timer',
       bodyHtml,
       actions: [
         {
@@ -767,10 +827,26 @@ function openRecipeSheetModal(recipeId) {
     bindStarScrubber(bodyEl, { onCommit: (val) => persistRating(val) });
 
     bodyEl.onclick = (e) => {
+      const timerBtn = e.target.closest('[data-rs="start-step-timer"]');
+      if (timerBtn) {
+        e.stopPropagation();
+        const mins = Number(timerBtn.dataset.min) || 5;
+        const stNum = timerBtn.dataset.step || '1';
+        const live = recipes.find((x) => x.id === recipeId) || initial;
+        const lbl = `${getCompactRecipeName(live)} (P${stNum})`;
+        if (typeof ensureKitchenToolsAndRun === 'function') {
+          ensureKitchenToolsAndRun('startNamedKitchenTimer', mins, lbl, { openModalAfter: false });
+        }
+        return;
+      }
+
       const el = e.target.closest('[data-rs]');
       if (!el) return;
       const act = el.dataset.rs;
-      if (act === 'toggle-fav') {
+      if (act === 'set-view') {
+        sheetView = el.dataset.val || 'all';
+        renderSheet();
+      } else if (act === 'toggle-fav') {
         const live = recipes.find((x) => x.id === recipeId);
         if (!live) return;
         setRecipeFavoriteFor(live, !isRecipeFavoriteFor(live, activeKey), activeKey);
@@ -804,6 +880,18 @@ function openRecipeSheetModal(recipeId) {
         renderSheet();
       } else if (act === 'toggle-wakelock') {
         toggleCookWakeLock().then(() => renderSheet());
+      } else if (act === 'toggle-shopping') {
+        if (!Array.isArray(kitchenToolsState.shoppingPlan)) kitchenToolsState.shoppingPlan = [];
+        const idx = kitchenToolsState.shoppingPlan.findIndex((p) => p.recipeId === recipeId);
+        if (idx >= 0) {
+          kitchenToolsState.shoppingPlan.splice(idx, 1);
+          showToast('Quitada de tu Lista del súper', 'neutral');
+        } else {
+          kitchenToolsState.shoppingPlan.push({ recipeId, servings: targetServings });
+          showToast(`Añadida al súper (${targetServings} rac.)`, 'success');
+        }
+        saveShoppingListLocal();
+        renderSheet();
       } else if (act === 'copy-ingredients') {
         const live = recipes.find((x) => x.id === recipeId) || initial;
         const baseS = Math.max(1, Number(live.servings) || 2);

@@ -1,8 +1,8 @@
 // =========================================================================
-// RECETARIO v1.0 — Módulo Core (Estado, Catálogo, Iconos, Perfiles y Persistencia)
+// RECETARIO v1.1 — Módulo Core (Estado, Catálogo, Iconos, Perfiles y Persistencia)
 // =========================================================================
 const GOOGLE_SHEETS_API_URL = "PEGA_AQUI_TU_URL_EXEC";
-const APP_VERSION = 'v1.0';
+const APP_VERSION = 'v1.1';
 const DEFAULT_OWNER_KEY = 'sebas';
 const DEFAULT_OWNER_NAME = 'Sebas';
 const SHELF_HOME_KEY = 'all';
@@ -5996,6 +5996,28 @@ function getRecipeTotalMin(r) {
   if (!r) return 20;
   const sum = (Number(r.prepMin) || 0) + (Number(r.cookMin) || 0);
   return sum > 0 ? sum : (Number(r.defaultDuration) || 25);
+}
+
+// Extrae tiempos cocinables (1–120 min) de un texto de paso para lanzar el Multi-Timer en 1 toque
+function extractStepTimesMinutes(stepText) {
+  const txt = String(stepText || '');
+  const found = [];
+  const seen = new Set();
+  const re = /(\d+(?:[.,]\d+)?)\s*(?:[–\-a]\s*(\d+(?:[.,]\d+)?))?\s*(min(?:utos?)?|h(?:oras?)?)\b/gi;
+  let m;
+  while ((m = re.exec(txt)) !== null) {
+    const n1 = parseFloat(m[1].replace(',', '.'));
+    const n2 = m[2] ? parseFloat(m[2].replace(',', '.')) : null;
+    const unit = (m[3] || '').toLowerCase();
+    const rawVal = n2 && !isNaN(n2) ? n2 : n1;
+    if (isNaN(rawVal) || rawVal <= 0) continue;
+    const mins = unit.startsWith('h') ? Math.round(rawVal * 60) : Math.round(rawVal);
+    if (mins >= 1 && mins <= 120 && !seen.has(mins)) {
+      seen.add(mins);
+      found.push({ mins, label: unit.startsWith('h') && mins >= 60 && mins % 60 === 0 ? `${mins / 60} h` : `${mins} min` });
+    }
+  }
+  return found.slice(0, 2);
 }
 
 function getCompactRecipeName(r) {

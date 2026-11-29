@@ -1233,6 +1233,17 @@ function registerOfflineServiceWorker() {
 
 const PATCH_NOTES_HISTORY = [
   {
+    version: 'v1.1',
+    date: 'Nov 2026',
+    headline: 'Centro de Cocina Bento, 99 recetas, Timers en pasos y rediseño visual',
+    items: [
+      { tag: 'Nuevo', cls: 'is-new', title: 'Centro de Cocina en Bento Grid (6 herramientas)', desc: '¿Qué cocino hoy? con antojos rápidos, En mi nevera (multi-ingrediente), Lista del súper unificada con suma de cantidades, Multi-Timer (hasta 3 con anillo SVG), Conversor Pro (ml ⇄ g por densidad, Horno → Air Fryer, moldes y tazas) y Chuleta de Cocina.' },
+      { tag: 'Nuevo', cls: 'is-new', title: 'Ficha de Receta interactiva + Timers en pasos', desc: 'Pestañas Todo / Ingredientes / Pasos, chips ⏱ clicables dentro de cada paso para lanzar el Multi-Timer al vuelo, Modo Cocina (pantalla siempre encendida), copia de lista escalada y botón + Súper.' },
+      { tag: 'Visual', cls: 'is-visual', title: 'Catálogo ampliado a 99 recetas + filtro ⚡ Rápidas', desc: 'Recetas regionales españolas, bebidas y 30 recetas salvavidas de ≤15 min con insignia ⚡, filtro de dificultad y búsqueda multi-ingrediente separada por comas.' },
+      { tag: 'Visual', cls: 'is-visual', title: 'Pestaña «Cocinar» compacta y selector vertical', desc: 'Nuevo selector modal vertical con buscador y categorías en lugar del carrusel horizontal, más formulario en cuadrícula Bento más limpio y rápido.' },
+    ],
+  },
+  {
     version: 'v1.0',
     date: 'Nov 2026',
     headline: 'Estreno de Recetario — Cuaderno de Cocina PWA',
@@ -1270,6 +1281,21 @@ function openPatchNotesModal() {
           </div>
         `).join('')}
       </div>
+
+      ${PATCH_NOTES_HISTORY.length > 1 ? `
+        <div class="space-y-2 pt-1">
+          <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/50 px-0.5">Versiones anteriores</div>
+          ${PATCH_NOTES_HISTORY.slice(1).map((prev) => `
+            <div class="rounded-2xl bg-canvas/75 dark:bg-surfaceDarkAlt/70 border border-black/[0.06] dark:border-white/[0.08] p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-extrabold text-ink dark:text-white">
+                <span>Recetario ${esc(prev.version)}</span>
+                <span class="text-[10.5px] font-semibold text-inkMuted dark:text-white/50">${esc(prev.date)}</span>
+              </div>
+              <p class="text-[11px] text-inkMuted dark:text-white/60 leading-snug">${esc(prev.headline)}</p>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
     </div>
   `;
 

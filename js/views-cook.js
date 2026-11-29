@@ -1,8 +1,10 @@
 // =========================================================================
-// RECETARIO v1.0 — Módulo Cocinar (Registro Rápido, Cronómetro, Foto y Cierre)
+// RECETARIO v1.1 — Módulo Cocinar (Registro Rápido, Cronómetro, Foto y Cierre)
 // =========================================================================
 
 let pendingDraftPhotoData = null; // { dataUrl, bytes, width, height, mimeType }
+let cookAddDinerOpen = false;
+let cookBatchRateOpen = false;
 
 function getCookCarouselVisibleRecipes() {
   const countByRec = {};
@@ -283,19 +285,51 @@ function renderCookTab() {
         </div>
       </div>
 
-      <div class="p-4 sm:p-5 space-y-4">
-        <!-- Método de cocción usado -->
-        <div class="log-extras-box space-y-2">
-          <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">Método usado</div>
-          <div class="flex flex-wrap gap-1.5">
+      <div class="p-4 sm:p-5 space-y-3.5">
+        <!-- Fila Bento 1: Fecha + Raciones (lado a lado, cero desperdicio) -->
+        <div class="cook-bento-grid">
+          <div class="cook-bento-cell">
+            <div class="flex items-center justify-between gap-1">
+              <label for="cook-date" class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">Fecha</label>
+              ${draft.date !== todayISO()
+                ? `<button type="button" data-action="reset-cook-date" class="btn-tap text-[10px] font-extrabold text-terracotta hover:underline">Hoy</button>`
+                : `<span class="text-[10px] font-extrabold text-emeraldBrand dark:text-emerald-400">Hoy</span>`}
+            </div>
+            <div class="relative w-full h-9 input-pro rounded-xl px-2.5 flex items-center justify-between gap-1.5 overflow-hidden">
+              <span class="text-xs font-extrabold text-ink dark:text-white truncate tabular-nums">${esc(formatDisplayDate(draft.date))}</span>
+              <svg class="w-3.5 h-3.5 text-inkMuted dark:text-white/55 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              <input id="cook-date" type="date" value="${esc(draft.date)}" aria-label="Fecha del cocinado"
+                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-base" />
+            </div>
+          </div>
+
+          <div class="cook-bento-cell">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">Raciones</span>
+              <span class="text-[10px] font-bold text-inkMuted dark:text-white/45 tabular-nums">Base ${recipe.servings || 2}</span>
+            </div>
+            <div class="h-9 flex items-center justify-between gap-1 px-1 rounded-xl bg-white dark:bg-surfaceDark border border-black/[0.07] dark:border-white/12">
+              <button type="button" data-action="step-cook-servings" data-delta="-1"
+                class="btn-tap w-7 h-7 rounded-lg bg-canvas dark:bg-surfaceDarkAlt font-extrabold text-sm text-ink dark:text-white">−</button>
+              <span class="text-xs font-extrabold text-ink dark:text-white tabular-nums">${draft.servingsMade} ${Number(draft.servingsMade) === 1 ? 'rac.' : 'rac.'}</span>
+              <button type="button" data-action="step-cook-servings" data-delta="1"
+                class="btn-tap w-7 h-7 rounded-lg bg-pine dark:bg-terracotta text-white font-extrabold text-sm">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Método de cocción (tira horizontal limpia) -->
+        <div class="space-y-1.5">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55 px-0.5">Método usado</div>
+          <div class="scroll-strip no-scrollbar">
             ${orderedMethods.map((m) => {
               const active = draft.methodUsed === m;
               return `
                 <button type="button" data-action="set-cook-method" data-val="${esc(m)}"
-                  class="btn-tap px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
+                  class="btn-tap shrink-0 h-8 px-3 rounded-full text-xs font-bold border transition-all ${
                     active
-                      ? 'text-white border-transparent shadow-sm'
-                      : 'bg-white dark:bg-surfaceDark text-ink dark:text-white/80 border-black/[0.08] dark:border-white/14'
+                      ? 'text-white border-transparent shadow-xs'
+                      : 'pill-chip text-ink dark:text-white/80'
                   }"
                   style="${active ? `background: linear-gradient(135deg, ${recipe.color}, ${recipe.color2 || recipe.color});` : ''}">
                   ${esc(m)}
@@ -305,120 +339,40 @@ function renderCookTab() {
           </div>
         </div>
 
-        <!-- Raciones hechas -->
-        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-canvas/75 dark:bg-surfaceDarkAlt border border-black/[0.06] dark:border-white/[0.08]">
-          <div>
-            <div class="text-[10.5px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">Raciones preparadas</div>
-            <div class="text-xs font-extrabold text-ink dark:text-white tabular-nums mt-0.5">${draft.servingsMade} ${Number(draft.servingsMade) === 1 ? 'ración' : 'raciones'}</div>
-          </div>
-          <div class="flex items-center gap-1">
-            ${servingsPresets.map((n) => `
-              <button type="button" data-action="set-cook-servings" data-val="${n}"
-                class="btn-tap w-8 h-8 rounded-xl text-xs font-extrabold tabular-nums border ${
-                  Number(draft.servingsMade) === n
-                    ? 'bg-pine dark:bg-terracotta text-white border-transparent shadow-xs'
-                    : 'bg-white dark:bg-surfaceDark text-ink dark:text-white/80 border-black/[0.07] dark:border-white/12'
-                }">${n}</button>
-            `).join('')}
-            <button type="button" data-action="step-cook-servings" data-delta="1"
-              class="btn-tap w-8 h-8 rounded-xl bg-white dark:bg-surfaceDark border border-black/[0.07] dark:border-white/12 text-xs font-extrabold text-inkMuted">+</button>
-          </div>
-        </div>
-
-        <!-- Comensales / Quién lo disfrutó -->
-        <div class="space-y-2">
+        <!-- Tiempo Real + Cronómetro -->
+        <div class="cook-bento-cell space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">
-              Comensales (${activeDiners.length})
-            </span>
-            <button type="button" data-action="open-profiles"
-              class="btn-tap px-2.5 py-1 rounded-xl bg-canvas dark:bg-surfaceDarkAlt border border-black/[0.07] dark:border-white/10 text-inkMuted dark:text-white/70 text-[11px] font-bold">
-              Perfiles
-            </button>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5">
-            ${poolDiners.map((name) => {
-              const on = activeDinersLower.has(normName(name));
-              return `
-                <button type="button" data-action="toggle-cook-diner" data-name="${esc(name)}"
-                  class="btn-tap inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
-                    on
-                      ? 'bg-pine dark:bg-terracotta text-white border-transparent shadow-xs'
-                      : 'bg-white dark:bg-surfaceDarkAlt text-ink dark:text-white/80 border-black/[0.08] dark:border-white/12'
-                  }">
-                  ${renderProfileAvatarHtml(name, 'w-5 h-5 text-[8.5px] ring-1 ring-white/25')}
-                  <span>${esc(name)}</span>
-                  ${on ? `<span class="text-[10px] opacity-85">✓</span>` : `<span class="text-[10px] opacity-45">+</span>`}
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="flex items-center gap-1.5">
-            <input id="cook-add-diner-input" type="text" maxlength="24" placeholder="Añadir otro comensal..."
-              class="flex-1 h-9 input-pro rounded-xl px-3 text-xs font-semibold text-ink dark:text-white outline-none" />
-            <button type="button" data-action="add-cook-diner"
-              class="btn-tap h-9 px-3 rounded-xl bg-terracotta/12 hover:bg-terracotta/18 text-terracotta text-xs font-extrabold shrink-0">
-              + Añadir
-            </button>
-          </div>
-        </div>
-
-        <!-- Fecha y Tiempo Real -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 min-w-0">
-          <div class="min-w-0">
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="cook-date" class="text-[11px] font-bold uppercase tracking-wider text-inkMuted dark:text-white/55">Fecha</label>
-              ${draft.date !== todayISO() ? `
-                <button type="button" data-action="reset-cook-date"
-                  class="btn-tap text-[11px] font-extrabold text-terracotta hover:underline">
-                  Volver a hoy
-                </button>
-              ` : `<span class="text-[10.5px] font-bold text-emeraldBrand dark:text-emerald-400">Hoy</span>`}
-            </div>
-            <div class="relative w-full min-w-0 h-10 input-pro rounded-xl px-3 flex items-center justify-between gap-2 overflow-hidden focus-within:border-terracotta focus-within:ring-2">
-              <span class="text-xs font-bold text-ink dark:text-white truncate tabular-nums">${esc(formatDisplayDate(draft.date))}</span>
-              <svg class="w-4 h-4 text-inkMuted dark:text-white/55 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-              <input id="cook-date" type="date" value="${esc(draft.date)}" aria-label="Fecha del cocinado"
-                class="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-base" />
-            </div>
-          </div>
-
-          <div class="min-w-0">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <label for="cook-duration-input" class="text-[11px] font-bold uppercase tracking-wider text-inkMuted dark:text-white/55">Tiempo</label>
-              <div class="flex items-center gap-1.5">
-                <div class="inline-flex items-center gap-1 px-2 h-6 rounded-lg bg-canvas dark:bg-surfaceDarkAlt border border-black/[0.08] dark:border-white/12 focus-within:border-terracotta">
-                  <input id="cook-duration-input" type="number" inputmode="numeric" min="1" max="600" value="${esc(draft.duration)}" aria-label="Duración en minutos"
-                    class="w-10 bg-transparent text-right text-[11px] font-extrabold tabular-nums text-terracotta dark:text-amber-300 outline-none" />
-                  <span class="text-[10px] font-bold text-inkMuted dark:text-white/55">min</span>
-                </div>
-                <button type="button" data-action="toggle-timer-panel"
-                  class="btn-tap inline-flex items-center gap-1 px-2 h-6 rounded-lg text-[10.5px] font-bold border ${
-                    cookTimer.running
-                      ? 'bg-emeraldBrand text-white border-transparent'
-                      : uiState.timerOpen || getTimerElapsedMs() > 0
-                        ? 'bg-pine dark:bg-terracotta/25 text-white dark:text-amber-200 border-transparent'
-                        : 'bg-canvas dark:bg-surfaceDarkAlt text-inkMuted dark:text-white/70 border-black/[0.08] dark:border-white/12'
-                  }" title="Cronómetro en vivo">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
-                  <span>${cookTimer.running ? 'En curso' : 'Crono'}</span>
-                </button>
+            <label for="cook-duration-input" class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">Tiempo real</label>
+            <div class="flex items-center gap-1.5">
+              <div class="inline-flex items-center gap-1 px-2 h-6 rounded-lg bg-white dark:bg-surfaceDark border border-black/[0.08] dark:border-white/12 focus-within:border-terracotta">
+                <input id="cook-duration-input" type="number" inputmode="numeric" min="1" max="600" value="${esc(draft.duration)}" aria-label="Duración en minutos"
+                  class="w-10 bg-transparent text-right text-[11px] font-extrabold tabular-nums text-terracotta dark:text-amber-300 outline-none" />
+                <span class="text-[10px] font-bold text-inkMuted dark:text-white/55">min</span>
               </div>
+              <button type="button" data-action="toggle-timer-panel"
+                class="btn-tap inline-flex items-center gap-1 px-2 h-6 rounded-lg text-[10.5px] font-bold border ${
+                  cookTimer.running
+                    ? 'bg-emeraldBrand text-white border-transparent'
+                    : uiState.timerOpen || getTimerElapsedMs() > 0
+                      ? 'bg-pine dark:bg-terracotta text-white border-transparent'
+                      : 'bg-white dark:bg-surfaceDark text-inkMuted dark:text-white/70 border-black/[0.08] dark:border-white/12'
+                }" title="Cronómetro en vivo">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+                <span>${cookTimer.running ? 'En curso' : 'Crono'}</span>
+              </button>
             </div>
-            <div class="grid grid-cols-6 gap-1 p-0.5 rounded-xl bg-canvas dark:bg-surfaceDarkAlt border border-black/[0.06] dark:border-white/[0.08]">
-              ${durationOpts.map((min) => `
-                <button type="button" data-action="set-cook-duration" data-val="${min}"
-                  class="btn-tap h-9 rounded-[10px] text-[11px] font-bold tabular-nums ${
-                    Number(draft.duration) === min
-                      ? 'bg-pine dark:bg-terracotta text-white shadow-xs'
-                      : 'text-inkMuted dark:text-white/65 hover:text-ink dark:hover:text-white'
-                  }">
-                  ${min}
-                </button>
-              `).join('')}
-            </div>
+          </div>
+          <div class="grid grid-cols-6 gap-1">
+            ${durationOpts.map((min) => `
+              <button type="button" data-action="set-cook-duration" data-val="${min}"
+                class="btn-tap h-8 rounded-lg text-[11px] font-extrabold tabular-nums ${
+                  Number(draft.duration) === min
+                    ? 'bg-pine dark:bg-terracotta text-white shadow-xs'
+                    : 'bg-white dark:bg-surfaceDark text-inkMuted dark:text-white/65 border border-black/[0.05] dark:border-white/[0.08]'
+                }">
+                ${min}
+              </button>
+            `).join('')}
           </div>
         </div>
 
@@ -452,52 +406,101 @@ function renderCookTab() {
           </div>
         ` : ''}
 
-        <!-- Valoración rápida de esta tanda -->
+        <!-- Comensales (compacto + botón "+ Otro" desplegable) -->
         <div class="space-y-2">
-          ${renderStarScrubberHtml({
-            uid: `cook_batch_${recipe.id}`,
-            rating: draft.batchRating || 0,
-            profileName: 'esta tanda (opcional)',
-            clearAttr: 'data-action="clear-cook-batch-rating"',
-          })}
-          ${draft.batchRating > 0 ? `
-            <label class="flex items-center gap-2 px-2 py-1 text-xs font-semibold text-inkMuted dark:text-white/70 cursor-pointer select-none">
-              <input id="cook-sync-recipe-rating" type="checkbox" ${draft.syncRecipeRating ? 'checked' : ''} class="w-4 h-4 accent-[#C2412D] rounded" />
-              <span>Actualizar también la nota de <strong class="text-ink dark:text-white">${esc(activeProf.name)}</strong> en el Recetario</span>
-            </label>
+          <div class="flex items-center justify-between gap-2 px-0.5">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-inkMuted dark:text-white/55">
+              Comensales (${activeDiners.length})
+            </span>
+            <button type="button" data-action="open-profiles"
+              class="btn-tap text-[11px] font-bold text-terracotta hover:underline">
+              Gestionar
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${poolDiners.map((name) => {
+              const on = activeDinersLower.has(normName(name));
+              return `
+                <button type="button" data-action="toggle-cook-diner" data-name="${esc(name)}"
+                  class="btn-tap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition-all ${
+                    on
+                      ? 'bg-pine dark:bg-terracotta text-white border-transparent shadow-xs'
+                      : 'bg-white dark:bg-surfaceDarkAlt text-ink dark:text-white/80 border-black/[0.08] dark:border-white/12'
+                  }">
+                  ${renderProfileAvatarHtml(name, 'w-5 h-5 text-[8.5px] ring-1 ring-white/25')}
+                  <span>${esc(name)}</span>
+                  ${on ? `<span class="text-[10px] opacity-85">✓</span>` : `<span class="text-[10px] opacity-45">+</span>`}
+                </button>
+              `;
+            }).join('')}
+            <button type="button" data-action="toggle-cook-add-diner"
+              class="btn-tap inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold border border-dashed border-terracotta/45 text-terracotta">
+              ${cookAddDinerOpen ? 'Cerrar' : '+ Otro'}
+            </button>
+          </div>
+
+          ${cookAddDinerOpen ? `
+            <div class="flex items-center gap-1.5 anim-in">
+              <input id="cook-add-diner-input" type="text" maxlength="24" placeholder="Nombre del comensal..."
+                class="flex-1 h-9 input-pro rounded-xl px-3 text-xs font-semibold text-ink dark:text-white outline-none" />
+              <button type="button" data-action="add-cook-diner"
+                class="btn-tap h-9 px-3 rounded-xl bg-terracotta text-white text-xs font-extrabold shrink-0">
+                Añadir
+              </button>
+            </div>
           ` : ''}
         </div>
 
-        <!-- Foto del plato (opcional) -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted dark:text-white/55">Foto del resultado (opcional)</span>
-            ${hasBatchPhoto ? `<button type="button" data-action="remove-cook-photo" class="btn-tap text-[11px] font-bold text-coralBrand">Quitar</button>` : ''}
+        <!-- Valoración de tanda (compacta desplegable) -->
+        ${(cookBatchRateOpen || draft.batchRating > 0) ? `
+          <div class="space-y-2 anim-in">
+            ${renderStarScrubberHtml({
+              uid: `cook_batch_${recipe.id}`,
+              rating: draft.batchRating || 0,
+              profileName: 'esta tanda',
+              clearAttr: 'data-action="clear-cook-batch-rating"',
+            })}
+            ${draft.batchRating > 0 ? `
+              <label class="flex items-center gap-2 px-2 py-0.5 text-xs font-semibold text-inkMuted dark:text-white/70 cursor-pointer select-none">
+                <input id="cook-sync-recipe-rating" type="checkbox" ${draft.syncRecipeRating ? 'checked' : ''} class="w-4 h-4 accent-[#C2412D] rounded" />
+                <span>Actualizar también la nota de <strong class="text-ink dark:text-white">${esc(activeProf.name)}</strong> en el Recetario</span>
+              </label>
+            ` : ''}
           </div>
+        ` : `
+          <button type="button" data-action="toggle-cook-batch-rate"
+            class="btn-tap w-full px-3.5 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/15 border border-amber-500/25 flex items-center justify-between gap-2 text-left">
+            <span class="text-xs font-extrabold text-amber-900 dark:text-amber-200">☆ Puntuar cómo salió esta tanda</span>
+            <span class="text-[10.5px] font-bold text-amber-800/75 dark:text-amber-200/70">Opcional ▾</span>
+          </button>
+        `}
+
+        <!-- Foto del resultado + Nota compacta -->
+        <div class="space-y-2.5">
           ${hasBatchPhoto ? `
-            <div class="photo-preview-frame" style="height: 8.5rem;">
+            <div class="photo-preview-frame" style="height: 8.2rem;">
               ${pendingDraftPhotoData?.dataUrl
                 ? `<img src="${esc(pendingDraftPhotoData.dataUrl)}" alt="Foto del plato" />`
                 : `<img ${renderPhotoImgAttrs(draft.batchPhoto, '')} alt="Foto del plato" />`}
-              <label class="btn-tap absolute right-2 top-2 px-2.5 py-1 rounded-xl bg-black/55 border border-white/20 text-white text-[11px] font-bold cursor-pointer backdrop-blur-xs">
-                Cambiar
-                <input id="cook-photo-file" type="file" accept="image/*" class="hidden" />
-              </label>
+              <div class="absolute right-2 top-2 flex items-center gap-1.5">
+                <label class="btn-tap px-2.5 py-1 rounded-xl bg-black/55 border border-white/20 text-white text-[11px] font-bold cursor-pointer backdrop-blur-xs">
+                  Cambiar
+                  <input id="cook-photo-file" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button type="button" data-action="remove-cook-photo" class="btn-tap px-2 py-1 rounded-xl bg-coralBrand text-white text-[11px] font-bold">✕</button>
+              </div>
             </div>
           ` : `
-            <label class="photo-dropzone px-3.5 py-3 flex items-center justify-center gap-2 cursor-pointer">
+            <label class="photo-dropzone px-3.5 py-2.5 flex items-center justify-center gap-2 cursor-pointer">
               <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="12" cy="12" r="3"/><path d="M8.5 5 10 3h4l1.5 2"/></svg>
-              <span class="text-xs font-bold text-ink dark:text-white">Añadir foto de cómo te quedó</span>
+              <span class="text-xs font-bold text-ink dark:text-white">Añadir foto del plato (opcional)</span>
               <input id="cook-photo-file" type="file" accept="image/*" class="hidden" />
             </label>
           `}
-        </div>
 
-        <!-- Notas / Ajustes -->
-        <div>
-          <label for="cook-tweaks" class="block text-[11px] font-bold uppercase tracking-wider text-inkMuted dark:text-white/55 mb-1.5">Ajustes o nota de esta vez (opcional)</label>
           <input id="cook-tweaks" type="text" maxlength="180" value="${esc(draft.tweaks || '')}"
-            placeholder="Ej. 2 min menos en air fryer, quedó crujiente perfecta..."
+            placeholder="Nota o ajuste de esta vez (ej. 2 min menos en air fryer)..."
             class="w-full h-10 input-pro rounded-xl px-3 text-xs font-medium text-ink dark:text-white outline-none" />
         </div>
 

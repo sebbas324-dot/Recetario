@@ -1,5 +1,5 @@
 // =========================================================================
-// RECETARIO v1.0 — Módulo Principal (Navegación, Eventos, Gestos, Lazy y Arranque)
+// RECETARIO v1.1 — Módulo Principal (Navegación, Eventos, Gestos, Lazy y Arranque)
 // =========================================================================
 
 // =========================================================================
@@ -559,8 +559,20 @@ function bindGlobalEvents() {
         renderCookTab();
         break;
       }
+      case 'toggle-cook-add-diner': {
+        if (typeof cookAddDinerOpen !== 'undefined') cookAddDinerOpen = !cookAddDinerOpen;
+        renderCookTab();
+        if (cookAddDinerOpen) document.getElementById('cook-add-diner-input')?.focus();
+        break;
+      }
+      case 'toggle-cook-batch-rate': {
+        if (typeof cookBatchRateOpen !== 'undefined') cookBatchRateOpen = !cookBatchRateOpen;
+        renderCookTab();
+        break;
+      }
       case 'add-cook-diner': {
         addDinerFromInput();
+        if (typeof cookAddDinerOpen !== 'undefined') cookAddDinerOpen = false;
         break;
       }
       case 'reset-cook-date': {
@@ -598,6 +610,7 @@ function bindGlobalEvents() {
       }
       case 'clear-cook-batch-rating': {
         draft.batchRating = 0;
+        if (typeof cookBatchRateOpen !== 'undefined') cookBatchRateOpen = false;
         saveDraftLocal();
         renderCookTab();
         break;
