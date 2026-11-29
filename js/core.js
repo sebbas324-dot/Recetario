@@ -26,6 +26,7 @@ const KEYS = {
   PROFILES: 'recetario_profiles_v1',
   CATALOG_META: 'recetario_catalog_meta_v1',
   SHELF_PROFILE: 'recetario_shelf_profile_v1',
+  SHOPPING_LIST: 'recetario_shopping_list_v1',
 };
 
 // =========================================================================
@@ -5716,7 +5717,7 @@ let uiState = {
 };
 
 let kitchenToolsState = {
-  activeTab: 'picker', // 'picker' | 'timer' | 'converter' | 'scaler'
+  activeTab: 'home', // 'home' | 'picker' | 'fridge' | 'shopping' | 'timer' | 'converter' | 'cheatsheet'
   // ¿Qué cocino hoy?
   pickMaxTime: 0,
   pickCategory: 'all',
@@ -5728,19 +5729,37 @@ let kitchenToolsState = {
   pickDustyFirst: false,
   pickedRecipeId: null,
   isRollingRecipe: false,
-  // Temporizador de cocina
-  timerPresetSec: 600,
-  timerRemainingSec: 600,
-  timerRunning: false,
+  // En mi nevera
+  fridgeIngredients: [],
+  fridgeInput: '',
+  // Lista del súper (persistida)
+  shoppingPlan: [], // [{ recipeId, servings }]
+  shoppingExtras: [], // [{ id, text, checked }]
+  shoppingCheckedKeys: [], // array de claves tachadas
+  shoppingPickerOpen: false,
+  // Multi-Timer (hasta 3 simultáneos)
+  timers: [
+    { id: 't1', label: 'Temporizador 1', presetSec: 600, remainingSec: 600, running: false },
+  ],
   timerSound: true,
-  // Conversor rápido
+  // Conversor Pro
+  convSubTab: 'mlg', // 'mlg' | 'cups' | 'airfryer' | 'molds' | 'scaler'
+  mlgItem: 'leche',
+  mlgDir: 'ml_to_g', // 'ml_to_g' | 'g_to_ml'
+  mlgAmount: 200,
   convKind: 'cup_flour',
   convAmount: 1,
   convTempC: 180,
+  afOvenTemp: 200,
+  afOvenMin: 30,
+  moldFromCm: 22,
+  moldToCm: 15,
   // Escalador libre
   scalerFrom: 2,
   scalerTo: 4,
   scalerText: '200 g harina\n120 ml leche\n2 huevos\n1.5 cda aceite',
+  // Chuleta de cocina
+  cheatTab: 'eggs', // 'eggs' | 'airfryer' | 'subs'
 };
 let kitchenTimerIntervalId = null;
 
@@ -6952,7 +6971,7 @@ function closeModal() {
   backdrop.style.backgroundColor = '';
   backdrop.classList.add('hidden');
   backdrop.classList.remove('flex');
-  if (kitchenTimerIntervalId && !kitchenToolsState.timerRunning) {
+  if (kitchenTimerIntervalId && !(kitchenToolsState.timers || []).some((t) => t.running)) {
     clearInterval(kitchenTimerIntervalId);
     kitchenTimerIntervalId = null;
   }
@@ -7057,9 +7076,28 @@ function loadLocalData() {
     if (rawKt) {
       const pkt = JSON.parse(rawKt);
       if (pkt && typeof pkt === 'object') {
-        kitchenToolsState.timerPresetSec = Math.max(10, Number(pkt.timerPresetSec) || 600);
-        kitchenToolsState.timerRemainingSec = kitchenToolsState.timerPresetSec;
         if (typeof pkt.timerSound === 'boolean') kitchenToolsState.timerSound = pkt.timerSound;
+        if (Array.isArray(pkt.timers) && pkt.timers.length > 0) {
+          kitchenToolsState.timers = pkt.timers.slice(0, 3).map((t, i) => ({
+            id: String(t.id || `t${i + 1}`),
+            label: String(t.label || `Temporizador ${i + 1}`),
+            presetSec: Math.max(10, Number(t.presetSec) || 600),
+            remainingSec: Math.max(0, Number(t.remainingSec) || Number(t.presetSec) || 600),
+            running: false,
+          }));
+        }
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const rawShop = localStorage.getItem(KEYS.SHOPPING_LIST);
+    if (rawShop) {
+      const ps = JSON.parse(rawShop);
+      if (ps && typeof ps === 'object') {
+        if (Array.isArray(ps.plan)) kitchenToolsState.shoppingPlan = ps.plan;
+        if (Array.isArray(ps.extras)) kitchenToolsState.shoppingExtras = ps.extras;
+        if (Array.isArray(ps.checkedKeys)) kitchenToolsState.shoppingCheckedKeys = ps.checkedKeys;
       }
     }
   } catch (e) {}
@@ -7182,8 +7220,18 @@ function saveTimerLocal() {
 function saveKitchenToolsLocal() {
   try {
     localStorage.setItem(KEYS.KITCHEN_TOOLS, JSON.stringify({
-      timerPresetSec: kitchenToolsState.timerPresetSec,
+      timers: kitchenToolsState.timers,
       timerSound: kitchenToolsState.timerSound,
+    }));
+  } catch (e) {}
+}
+
+function saveShoppingListLocal() {
+  try {
+    localStorage.setItem(KEYS.SHOPPING_LIST, JSON.stringify({
+      plan: kitchenToolsState.shoppingPlan || [],
+      extras: kitchenToolsState.shoppingExtras || [],
+      checkedKeys: kitchenToolsState.shoppingCheckedKeys || [],
     }));
   } catch (e) {}
 }
