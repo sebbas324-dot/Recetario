@@ -1,8 +1,8 @@
 // =========================================================================
-// RECETARIO v1.1 — Módulo Core (Estado, Catálogo, Iconos, Perfiles y Persistencia)
+// RECETARIO v1.2 — Módulo Core (Estado, Catálogo, Iconos, Perfiles y Persistencia)
 // =========================================================================
 const GOOGLE_SHEETS_API_URL = "PEGA_AQUI_TU_URL_EXEC";
-const APP_VERSION = 'v1.1';
+const APP_VERSION = 'v1.2';
 const DEFAULT_OWNER_KEY = 'sebas';
 const DEFAULT_OWNER_NAME = 'Sebas';
 const SHELF_HOME_KEY = 'all';
@@ -196,7 +196,7 @@ const DEFAULT_RECIPES = [
       "Monta en capas sobre una fuente: cama de patatas calientes, salchicha, pollo, lechuga finita y bastante queso rallado.",
       "Corona con abundante salsa tártara, salsa rosada o de piña y termina con lluvia generosa de papita ripio."
     ],
-    "notes": "El truco barranquillero está en la lechuga bien fría cortada súper fina, el toque de salsa tártara con cilantro y no escatimar con la papita ripio.",
+    "notes": "El truco barranquillero está en la lechuga bien fría cortada súper fina, el toque de salsa tártara con perejil y no escatimar con la papita ripio.",
     "coverPhoto": null,
     "links": []
   },
@@ -835,7 +835,7 @@ const DEFAULT_RECIPES = [
         "unit": "g"
       },
       {
-        "item": "Cebolla morada, cilantro y lima",
+        "item": "Cebolla morada, perejil y lima",
         "qty": null,
         "unit": ""
       }
@@ -844,7 +844,7 @@ const DEFAULT_RECIPES = [
       "Cocina el pollo con sal, ajo y un poco de agua 12 min y desméchalo con dos tenedores.",
       "Sofríe el tomate con el chipotle (o pimentón ahumado), comino y el pollo desmechado 5 min hasta que quede jugoso.",
       "Calienta las tortillas en sartén, pon queso y pollo en cada una y dóblalas ligeramente si quieres efecto quesataco crujiente.",
-      "Sirve con cebolla morada picada, cilantro fresco y un buen chorro de lima."
+      "Sirve con cebolla morada picada, perejil fresco y un buen chorro de lima."
     ],
     "notes": "Si no tienes chipotle en lata, mezcla pimentón ahumado de la Vera con una pizca de cayena y 1 cda de salsa barbacoa.",
     "coverPhoto": null,
@@ -1519,7 +1519,7 @@ const DEFAULT_RECIPES = [
         "unit": "g"
       },
       {
-        "item": "Cilantro fresco picado muy fino (tártara)",
+        "item": "Perejil fresco picado muy fino (tártara)",
         "qty": 2,
         "unit": "cda"
       },
@@ -1550,7 +1550,7 @@ const DEFAULT_RECIPES = [
       }
     ],
     "steps": [
-      "Para la tártara costeña, mezcla 100 g de mayonesa con cilantro, cebolla picadísima, ajo, limón, pizca de sal y azúcar (puedes licuarla si la prefieres verde y lisa).",
+      "Para la tártara costeña, mezcla 100 g de mayonesa con perejil, cebolla picadísima, ajo, limón, pizca de sal y azúcar (puedes licuarla si la prefieres verde y lisa).",
       "Para la salsa rosada, mezcla los 80 g restantes de mayonesa con el ketchup, unas gotas de limón y salsa inglesa.",
       "Refrigera 15 min en biberones o botes antes de servir para que se integren los sabores."
     ],
@@ -1573,7 +1573,7 @@ const DEFAULT_RECIPES = [
     "defaultDuration": 8,
     "servings": 4,
     "difficulty": "Fácil",
-    "tagline": "Fresco, cremoso con trocitos y toque de lima y cilantro",
+    "tagline": "Fresco, cremoso con trocitos y toque de lima y perejil",
     "ingredients": [
       {
         "item": "Aguacates maduros",
@@ -1591,7 +1591,7 @@ const DEFAULT_RECIPES = [
         "unit": "ud"
       },
       {
-        "item": "Cilantro fresco picado",
+        "item": "Perejil fresco picado",
         "qty": 2,
         "unit": "cda"
       },
@@ -1609,7 +1609,7 @@ const DEFAULT_RECIPES = [
     "steps": [
       "Machaca la pulpa del aguacate con tenedor dejando algunos trocitos para que tenga textura.",
       "Añade inmediatamente el zumo de lima y sal para evitar que se oxide.",
-      "Integra el tomate, la cebolla morada, el cilantro y picante opcional; sirve con nachos, patacones o burritos."
+      "Integra el tomate, la cebolla morada, el perejil y picante opcional; sirve con nachos, patacones o burritos."
     ],
     "notes": "Si sobra, cúbrelo con film transparente tocando directamente la superficie del guacamole para que no se oscurezca.",
     "coverPhoto": null,
@@ -2218,8 +2218,8 @@ const DEFAULT_RECIPES = [
     "links": []
   },
   {
-    "id": "migas_extremenas",
-    "name": "Migas extremeñas con chorizo y huevo",
+    "id": "migas_manchegas",
+    "name": "Migas manchegas con panceta, chorizo y uvas",
     "category": "Comidas",
     "methods": [
       "Sartén"
@@ -2232,25 +2232,25 @@ const DEFAULT_RECIPES = [
     "defaultDuration": 45,
     "servings": 3,
     "difficulty": "Media",
-    "tagline": "Sabor de Trujillo: pan dorado y suelto con panceta, chorizo, pimientos y huevo",
+    "tagline": "Clásico de La Mancha: pan duro dorado y suelto con chorizo, panceta, ajos y uvas",
     "ingredients": [
       {
-        "item": "Pan de pueblo duro (de 2 días) cortado en migas pequeñas",
+        "item": "Pan candeal o de pueblo duro (de 2 días) cortado en migas pequeñas",
         "qty": 350,
         "unit": "g"
       },
       {
-        "item": "Panceta fresca o tocino en trocitos",
+        "item": "Panceta fresca o tocino entreverado en trocitos",
         "qty": 120,
         "unit": "g"
       },
       {
-        "item": "Chorizo ibérico en rodajas",
+        "item": "Chorizo manchego en rodajas",
         "qty": 120,
         "unit": "g"
       },
       {
-        "item": "Pimiento verde en tiras",
+        "item": "Pimiento verde italiano en tiras",
         "qty": 1,
         "unit": "ud"
       },
@@ -2270,18 +2270,23 @@ const DEFAULT_RECIPES = [
         "unit": "ml"
       },
       {
-        "item": "Agua con sal para humedecer y 2 huevos fritos",
+        "item": "Agua templada con sal (para humedecer el pan)",
         "qty": 120,
         "unit": "ml"
+      },
+      {
+        "item": "Uvas frescas (y 2 huevos fritos opcionales)",
+        "qty": 120,
+        "unit": "g"
       }
     ],
     "steps": [
-      "Salpica el pan picado con el agua templada con sal y déjalo reposar tapado con un paño húmedo mínimo 1 hora para que quede húmedo pero no empapado.",
-      "Fríe los ajos con piel y el pimiento verde en el AOVE y retira; dora luego la panceta y el chorizo y retira dejando la grasa aromática en la sartén.",
-      "Añade el pimentón de la Vera fuera del fuego, vuelca las migas y cocínalas a fuego medio removiendo y picando con la espumadera 18–20 min hasta que queden sueltas y doradas.",
-      "Devuelve los ajos, pimiento, panceta y chorizo, mezcla 2 min y sirve con huevos fritos (y uvas o melón si te gusta el contraste)."
+      "Salpica el pan picado con el agua templada con sal y déjalo reposar tapado con un paño húmedo mínimo 1 hora para que quede esponjoso pero suelto.",
+      "Fríe los ajos con piel y el pimiento verde en el AOVE y retira; dora luego la panceta y el chorizo y resérvalos dejando su grasa aromática en la sartén.",
+      "Añade el pimentón fuera del fuego, vuelca las migas y cocínalas a fuego medio removiendo y picando con la rasera 18–20 min hasta que queden sueltas y doradas.",
+      "Devuelve los ajos, pimiento, panceta y chorizo, mezcla 2 min y sirve en el centro de la mesa con uvas frescas (y huevo frito si apetece)."
     ],
-    "notes": "Paciencia al mover las migas: cuando suenan ligeramente crujientes contra la sartén y están completamente sueltas, están en su punto exacto.",
+    "notes": "Tradición manchega pura: el contraste dulce y fresco de las uvas con el chorizo y el pan crujiente es espectacular.",
     "coverPhoto": null,
     "links": []
   },
@@ -3830,115 +3835,6 @@ const DEFAULT_RECIPES = [
       "Decora las paredes del vaso con un hilo de caramelo, vierte el frappé y corona con nata montada."
     ],
     "notes": "Añade una bola pequeña de helado de vainilla antes de batir si lo quieres aún más espeso y cremoso.",
-    "coverPhoto": null,
-    "links": []
-  },
-  {
-    "id": "matcha_latte_helado",
-    "name": "Iced Matcha Latte con vainilla",
-    "category": "Bebidas",
-    "methods": [
-      "Sin fuego"
-    ],
-    "color": "#3F6B43",
-    "color2": "#234226",
-    "icon": "coffee",
-    "prepMin": 4,
-    "cookMin": 0,
-    "defaultDuration": 4,
-    "servings": 1,
-    "difficulty": "Fácil",
-    "tagline": "Té matcha suave en capas sobre leche fría con toque de vainilla",
-    "ingredients": [
-      {
-        "item": "Té matcha en polvo de buena calidad",
-        "qty": 1,
-        "unit": "cdta"
-      },
-      {
-        "item": "Agua caliente (no hirviendo, ~75 °C)",
-        "qty": 50,
-        "unit": "ml"
-      },
-      {
-        "item": "Leche fría o bebida de avena",
-        "qty": 180,
-        "unit": "ml"
-      },
-      {
-        "item": "Sirope de vainilla, miel o azúcar al gusto",
-        "qty": 1,
-        "unit": "cdta"
-      },
-      {
-        "item": "Cubitos de hielo",
-        "qty": 5,
-        "unit": "ud"
-      }
-    ],
-    "steps": [
-      "Tamiza el té matcha en un cuenco o taza pequeña para evitar grumos y añade el agua caliente.",
-      "Bate enérgicamente en zig-zag con espumador de mano o batidor de bambú hasta que quede verde brillante con espuma fina.",
-      "Llena un vaso con hielo, añade el endulzante y la leche fría, y vierte lentamente el matcha por encima para formar el degradado."
-    ],
-    "notes": "Con bebida de avena queda súper dulce y cremoso; no uses agua hirviendo para que el matcha no amargue.",
-    "coverPhoto": null,
-    "links": []
-  },
-  {
-    "id": "chai_latte_especiado",
-    "name": "Chai Latte especiado (caliente o con hielo)",
-    "category": "Bebidas",
-    "methods": [
-      "Olla"
-    ],
-    "color": "#B45309",
-    "color2": "#78350F",
-    "icon": "coffee",
-    "prepMin": 5,
-    "cookMin": 8,
-    "defaultDuration": 13,
-    "servings": 2,
-    "difficulty": "Fácil",
-    "tagline": "Té negro aromático con canela, cardamomo, jengibre y leche espumada",
-    "ingredients": [
-      {
-        "item": "Agua",
-        "qty": 200,
-        "unit": "ml"
-      },
-      {
-        "item": "Leche entera o bebida de avena",
-        "qty": 300,
-        "unit": "ml"
-      },
-      {
-        "item": "Bolsitas de té negro (o 2 cdtas en hebra)",
-        "qty": 2,
-        "unit": "ud"
-      },
-      {
-        "item": "Rama de canela + 3 vainas cardamomo machacadas + 2 clavos",
-        "qty": 1,
-        "unit": "ud"
-      },
-      {
-        "item": "Jengibre fresco (2 rodajas) o 0.5 cdta en polvo",
-        "qty": 1,
-        "unit": "cdta"
-      },
-      {
-        "item": "Miel o azúcar moreno al gusto",
-        "qty": 2,
-        "unit": "cda"
-      }
-    ],
-    "steps": [
-      "Pon el agua con todas las especias en un cazo y hierve suavemente 5 min para aromatizar bien.",
-      "Añade el té negro y deja infusionar 3 min; incorpora la leche y el azúcar o miel y calienta sin hervir fuerte.",
-      "Cuela en dos tazas y espuma un poco por encima con canela molida (o déjalo enfriar y sírvelo sobre hielo para Iced Chai Latte)."
-    ],
-    "notes": "Queda espectacular en tardes frías de invierno y también helado en verano; si tienes anís estrellado, pon media estrella.",
     "coverPhoto": null,
     "links": []
   },
@@ -5653,6 +5549,1067 @@ const DEFAULT_RECIPES = [
     "notes": "Si prefieres el huevo en hilos estilo sopa de picadillo, bátelo antes y viértelo en hilo fino removiendo el caldo.",
     "coverPhoto": null,
     "links": []
+  },
+  {
+    "id": "wrap_huevo_queso_viral",
+    "name": "Wrap viral de huevo, jamón y queso en sartén",
+    "category": "Desayunos",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "taco",
+    "prepMin": 2,
+    "cookMin": 6,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "El truco viral: cuajas el huevo, pegas la tortilla encima y doblas crujiente",
+    "ingredients": [
+      {
+        "item": "Tortilla de trigo mediana o grande",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de jamón cocido o pavo",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso rallado o 2 lonchas para fundir",
+        "qty": 45,
+        "unit": "g"
+      },
+      {
+        "item": "Mantequilla o AOVE, sal, pimienta y orégano",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Bate los huevos con sal y pimienta y viértelos en una sartén antiadherente engrasada a fuego medio.",
+      "Antes de que cuaje del todo la superficie, apoya la tortilla de trigo encima presionando suave 20 seg para que se pegue al huevo.",
+      "Da la vuelta a todo junto, reparte el queso, el jamón y el orégano sobre el huevo, dobla por la mitad y tuesta 1–2 min por cada lado."
+    ],
+    "notes": "Puedes añadir espinacas baby, tomate en rodajas o un poco de aguacate antes de doblarlo.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "sandwich_huevo_sarten_viral",
+    "name": "Sándwich viral de huevo en una sola sartén",
+    "category": "Desayunos",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "bread",
+    "prepMin": 2,
+    "cookMin": 6,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Todo se hace a la vez en la sartén: pan empapado, huevo, jamón y queso",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de molde",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de jamón cocido o bacon",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de queso cheddar o havarti",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Mantequilla, sal y pimienta negra",
+        "qty": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Funde la mantequilla en una sartén amplia a fuego medio-bajo y vierte los huevos batidos con sal y pimienta.",
+      "Coloca inmediatamente las dos rebanadas de pan de molde encima, dales la vuelta en 5 seg para que ambos lados se impregnen de huevo y deja cuajar 2 min.",
+      "Voltea toda la pieza entera, pon el jamón y el queso en el centro, pliega los bordes de huevo sobrantes hacia adentro y cierra una rebanada sobre la otra.",
+      "Dora 1 min más por cada lado hasta que el queso se funda y el pan quede crujiente."
+    ],
+    "notes": "Cero platos manchados y desayuno nivel cafetería en 8 minutos exactos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "sandwich_jamon_queso_airfryer",
+    "name": "Sándwich de jamón y queso crujiente en air fryer",
+    "category": "Cenas",
+    "methods": [
+      "Air fryer"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "airfryer",
+    "prepMin": 2,
+    "cookMin": 6,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Ultra crujiente por fuera y queso súper fundido sin manchar sartén",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de molde grueso",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de jamón cocido o serrano",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de queso tierno, mozzarella o cheddar",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Mantequilla blanda o spray de AOVE",
+        "qty": 10,
+        "unit": "g"
+      },
+      {
+        "item": "Pizca de ajo en polvo y orégano (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Unta ligeramente el exterior de las dos rebanadas con mantequilla (o pulveriza AOVE) y espolvorea una pizca de ajo en polvo.",
+      "Rellena con queso, jamón y más queso; sujeta con un palillo si tu air fryer tiene mucho flujo de aire para que no vuele la tapa.",
+      "Cocina en air fryer a 190 °C durante 6 min, dándole la vuelta en el minuto 3."
+    ],
+    "notes": "Si untas una capa finísima de mayonesa por fuera en lugar de mantequilla, queda un dorado aún más uniforme y crujiente.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tuna_melt_sandwich",
+    "name": "Tuna Melt (sándwich caliente de atún y queso)",
+    "category": "Cenas",
+    "methods": [
+      "Sartén",
+      "Air fryer"
+    ],
+    "color": "#0F766E",
+    "color2": "#115E59",
+    "icon": "bread",
+    "prepMin": 4,
+    "cookMin": 6,
+    "defaultDuration": 10,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Atún cremoso con mayonesa, cebolla picada y queso derretido en pan tostado",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de molde o hogaza",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lata de atún bien escurrida",
+        "qty": 1,
+        "unit": "lata"
+      },
+      {
+        "item": "Mayonesa (o yogur griego)",
+        "qty": 1.5,
+        "unit": "cda"
+      },
+      {
+        "item": "Lonchas de queso cheddar o emmental",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Cebolleta o cebolla picada muy fina y pizca de mostaza",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Mantequilla para tostar, pimienta negra y perejil",
+        "qty": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mezcla en un cuenco el atún escurrido, la mayonesa, la cebolla picada, una gota de mostaza, pimienta y perejil.",
+      "Coloca una loncha de queso, la mezcla de atún y la otra loncha de queso entre las dos rebanadas de pan.",
+      "Dora en sartén con mantequilla a fuego medio-bajo 3 min por lado tapado (o 6 min en air fryer a 190 °C) hasta que funda."
+    ],
+    "notes": "Un par de rodajas finas de pepinillo o maíz dulce dentro de la mezcla le dan un punto espectacular.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "smash_tacos_bigmac_viral",
+    "name": "Smash Tacos virales (Big Mac Tacos)",
+    "category": "Cenas",
+    "methods": [
+      "Sartén",
+      "Plancha"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "taco",
+    "prepMin": 5,
+    "cookMin": 8,
+    "defaultDuration": 13,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Carne picada aplastada directo sobre la tortilla con cheddar y salsa burger",
+    "ingredients": [
+      {
+        "item": "Tortillas pequeñas de trigo",
+        "qty": 4,
+        "unit": "ud"
+      },
+      {
+        "item": "Carne picada de ternera (o pollo)",
+        "qty": 280,
+        "unit": "g"
+      },
+      {
+        "item": "Lonchas de queso cheddar",
+        "qty": 4,
+        "unit": "ud"
+      },
+      {
+        "item": "Lechuga iceberg en juliana fina",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "Mayonesa + 1 cda ketchup + pepinillo picado (salsa)",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Sal, pimienta y cebolla muy picada",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Extiende una capa muy fina de carne picada cruda directamente sobre toda una cara de cada tortilla, presionando bien hasta los bordes, y salpimienta.",
+      "Coloca la tortilla boca abajo (con la carne tocando la sartén muy caliente) y cocina 2 min presionando con espátula hasta que dore crujiente.",
+      "Da la vuelta, coloca el cheddar encima de la carne y tuesta 1 min para fundir el queso y dorar la base.",
+      "Sirve al instante con lechuga picada, cebolla y la salsa burger por encima."
+    ],
+    "notes": "Más rápido y ligero que una hamburguesa y con todo el sabor crujiente de una smash burger.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pan_ajo_queso_airfryer",
+    "name": "Pan de ajo y queso fundido en air fryer",
+    "category": "Snacks",
+    "methods": [
+      "Air fryer",
+      "Horno"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "bread",
+    "prepMin": 3,
+    "cookMin": 6,
+    "defaultDuration": 9,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Mantequilla de ajo, perejil y mozzarella burbujeante en 9 minutos",
+    "ingredients": [
+      {
+        "item": "Media barra de pan (o 4 rebanadas de pan de pueblo/molde)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Mantequilla blanda",
+        "qty": 35,
+        "unit": "g"
+      },
+      {
+        "item": "Diente de ajo rallado (o 1 cdta ajo en polvo)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso mozzarella rallado",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "Perejil picado y pizca de sal",
+        "qty": 1,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Mezcla la mantequilla blanda con el ajo rallado, el perejil y una pizca de sal hasta tener una crema.",
+      "Abre el pan por la mitad a lo largo, unta generosamente la mantequilla de ajo y cubre con mozzarella rallada.",
+      "Cocina en air fryer a 190 °C durante 5–6 min (o horno grill 7 min) hasta que los bordes crujan y el queso se dore."
+    ],
+    "notes": "Aprovecha genial cualquier barra de pan del día anterior; ideal para acompañar pastas o cremas.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "patatas_aplastadas_crujientes",
+    "name": "Patatas aplastadas crujientes (Smashed Potatoes)",
+    "category": "Snacks",
+    "methods": [
+      "Air fryer",
+      "Horno",
+      "Microondas"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "airfryer",
+    "prepMin": 5,
+    "cookMin": 18,
+    "defaultDuration": 23,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Patatas baby cocidas, aplastadas con un vaso y doradas con ajo y parmesano",
+    "ingredients": [
+      {
+        "item": "Patatas pequeñas (guarnición) bien lavadas con piel",
+        "qty": 400,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Queso parmesano rallado (opcional)",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "Ajo en polvo, pimentón dulce, orégano y sal",
+        "qty": 1.5,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Cuece las patatas enteras 12 min (o 6 min al microondas en un bol tapado con film pinchado) hasta que al pincharlas estén tiernas.",
+      "Aplasta cada patata con la base de un vaso sin deshacerlas del todo, formando discos rústicos.",
+      "Pincela con AOVE, especias, sal y parmesano; cocina en air fryer a 200 °C durante 12–14 min hasta que los bordes queden ultra crujientes."
+    ],
+    "notes": "Mojadas en tu alioli casero o salsa brava son adictivas.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "huevos_al_pesto_tostada",
+    "name": "Huevos al pesto virales sobre tostada",
+    "category": "Desayunos",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "egg",
+    "prepMin": 2,
+    "cookMin": 5,
+    "defaultDuration": 7,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "El truco viral: cocina los huevos sobre pesto verde en vez de aceite",
+    "ingredients": [
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Salsa pesto verde",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Rebanadas de pan tostado",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso crema o requesón (para la base del pan)",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Pimienta negra y escamas de guindilla (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Extiende el pesto en una sartén antiadherente a fuego medio y deja que chisporrotee 20 seg soltando su aceite aromático.",
+      "Casca los huevos encima, tapa 2–3 min hasta que la clara cuaje y la yema quede líquida.",
+      "Unta el pan tostado con queso crema (o aguacate), coloca los huevos al pesto encima y termina con pimienta negra."
+    ],
+    "notes": "Si tienes unos tomates cherry, saltealos al lado de los huevos en el mismo pesto.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pasta_feta_cherry_viral",
+    "name": "Pasta viral con queso feta y cherrys asados",
+    "category": "Comidas",
+    "methods": [
+      "Air fryer",
+      "Horno",
+      "Olla"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "pasta",
+    "prepMin": 5,
+    "cookMin": 18,
+    "defaultDuration": 23,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "El hit absoluto: feta fundido + cherrys asados = salsa cremosa sin esfuerzo",
+    "ingredients": [
+      {
+        "item": "Pasta corta (rigatoni, macarrones o espirales)",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Bloque de queso feta (o queso crema)",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "Tomates cherry enteros",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Dientes de ajo pelados",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de oliva virgen extra, orégano y pimienta",
+        "qty": 2.5,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Pon el bloque de feta en el centro de un molde apto para air fryer/horno, rodéalo con los cherrys y los ajos, riega con AOVE y espolvorea orégano.",
+      "Asa a 195 °C durante 15–16 min en air fryer (o 22 min al horno a 200 °C) hasta que los cherrys revienten y el feta dore.",
+      "Mientras tanto cuece la pasta al dente reservando un poco del agua de cocción.",
+      "Aplasta con un tenedor el feta, los cherrys y los ajos asados formando una salsa cremosa, mezcla con la pasta y un chorrito de agua de cocción."
+    ],
+    "notes": "Si no tienes feta, funciona exactamente igual con un bloque de queso crema tipo Philadelphia o queso de rulo de cabra.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "arroz_atun_picante_viral",
+    "name": "Bol viral de arroz, atún cremoso y aguacate",
+    "category": "Comidas",
+    "methods": [
+      "Microondas",
+      "Sin fuego"
+    ],
+    "color": "#0F766E",
+    "color2": "#115E59",
+    "icon": "rice",
+    "prepMin": 5,
+    "cookMin": 2,
+    "defaultDuration": 7,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Versión ultra rápida del bol viral de Emily Mariko con ingredientes de despensa",
+    "ingredients": [
+      {
+        "item": "Arroz blanco cocido caliente (o 1 vasito listo)",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "Latas de atún bien escurridas (o salmón sobrante)",
+        "qty": 2,
+        "unit": "latas"
+      },
+      {
+        "item": "Mayonesa",
+        "qty": 1.5,
+        "unit": "cda"
+      },
+      {
+        "item": "Salsa de soja",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Aguacate maduro en dados y pepino en láminas",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Sriracha o salsa picante al gusto y sésamo (opcional)",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Calienta el arroz (1 min al microondas con un cubito de hielo o 1 cda de agua para que quede esponjoso).",
+      "Machaca y mezcla el atún con el arroz caliente, la salsa de soja, la mayonesa y el toque picante.",
+      "Corona con dados de aguacate, pepino crujiente y sésamo; come directamente con cuchara o con tortitas de maíz."
+    ],
+    "notes": "Te resuelve una comida completa y riquísima en 7 minutos sin encender ni un fuego.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tostada_nido_huevo_airfryer",
+    "name": "Tostada nido de huevo y queso en air fryer",
+    "category": "Desayunos",
+    "methods": [
+      "Air fryer",
+      "Horno"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "egg",
+    "prepMin": 2,
+    "cookMin": 7,
+    "defaultDuration": 9,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Pan de molde ahuecado con huevo, queso y jamón horneado en 7 min",
+    "ingredients": [
+      {
+        "item": "Rebanada gruesa de pan de molde",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevo M",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso rallado para fundir",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "Taquitos de jamón, pavo o bacon (opcional)",
+        "qty": 25,
+        "unit": "g"
+      },
+      {
+        "item": "Sal, pimienta y orégano",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Presiona el centro de la rebanada de pan con una cuchara formando un hueco (dejando el borde intacto como pared).",
+      "Casca el huevo dentro del hueco, salpimienta y reparte el queso rallado y el jamón alrededor del borde.",
+      "Cocina en air fryer a 180 °C durante 6–7 min (6 min para yema líquida, 8 min para yema cuajada)."
+    ],
+    "notes": "Desayuno viral sin sartén ni aceite: puedes hacer dos a la vez en la cesta de la air fryer.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "mini_pizzas_pan_molde_airfryer",
+    "name": "Mini pizzas exprés de pan de molde o baguette",
+    "category": "Cenas",
+    "methods": [
+      "Air fryer",
+      "Horno"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "pizza",
+    "prepMin": 3,
+    "cookMin": 5,
+    "defaultDuration": 8,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Antojo de pizza en 8 min con el pan que tengas por casa",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de molde (o media barra abierta)",
+        "qty": 4,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomate frito",
+        "qty": 4,
+        "unit": "cda"
+      },
+      {
+        "item": "Queso mozzarella rallado",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Jamón cocido, atún, pepperoni o champiñones",
+        "qty": 80,
+        "unit": "g"
+      },
+      {
+        "item": "Orégano seco y unas gotas de AOVE",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Unta el pan con una capa fina de tomate frito (sin empapar en exceso para que quede crujiente).",
+      "Reparte la mozzarella, los toppings que tengas en la nevera y bastante orégano.",
+      "Gratina en air fryer a 195 °C durante 5 min hasta que el queso burbujee y los bordes queden dorados."
+    ],
+    "notes": "Si aplastas el pan de molde con un rodillo antes de poner el tomate, sale base finita súper crujiente.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "mac_and_cheese_rapido_olla",
+    "name": "Mac & Cheese cremoso en una sola olla (12 min)",
+    "category": "Cenas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "pasta",
+    "prepMin": 2,
+    "cookMin": 10,
+    "defaultDuration": 12,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Sin hacer bechamel: la pasta se cuece en leche y crea su propia salsa de queso",
+    "ingredients": [
+      {
+        "item": "Macarrones pequeños o coditos",
+        "qty": 180,
+        "unit": "g"
+      },
+      {
+        "item": "Leche entera (o mitad leche, mitad agua)",
+        "qty": 420,
+        "unit": "ml"
+      },
+      {
+        "item": "Queso cheddar y mozzarella rallados",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Mantequilla",
+        "qty": 15,
+        "unit": "g"
+      },
+      {
+        "item": "Pizca de mostaza o pimentón, sal y pimienta",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Pon los macarrones crudos en un cazo con la leche, sal y pimienta; lleva a hervor suave y cuece a fuego medio-bajo 9–10 min removiendo a menudo.",
+      "Cuando la pasta esté tierna y quede un líquido cremoso en el fondo, apaga el fuego.",
+      "Añade la mantequilla, una puntita de mostaza y los quesos rallados; remueve enérgicamente hasta obtener una salsa sedosa y sirve caliente."
+    ],
+    "notes": "Añadir taquitos de bacon dorado o un poco de pollo a la plancha por encima lo convierte en platazo.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pollo_marry_me_rapido",
+    "name": "Pollo cremoso «Marry Me» con tomate y parmesano",
+    "category": "Comidas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "pan",
+    "prepMin": 5,
+    "cookMin": 15,
+    "defaultDuration": 20,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "La receta viral de sartén: pollo dorado en salsa cremosa de ajo, tomate y parmesano",
+    "ingredients": [
+      {
+        "item": "Pechuga de pollo en filetes o dados",
+        "qty": 320,
+        "unit": "g"
+      },
+      {
+        "item": "Nata para cocinar (o 80 g queso crema + 100 ml leche)",
+        "qty": 180,
+        "unit": "ml"
+      },
+      {
+        "item": "Tomates secos picados (o 3 cdas tomate frito)",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Queso parmesano rallado",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Dientes de ajo picados, orégano, pimentón y AOVE",
+        "qty": 2,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Salpimienta el pollo con pimentón y dóralo en una sartén con AOVE 4–5 min; retíralo a un plato.",
+      "En la misma sartén sofríe el ajo 30 seg, añade el tomate seco (o tomate frito) y vierte la nata.",
+      "Cuando empiece a burbujear suave, integra el parmesano y el orégano; devuelve el pollo con sus jugos y cocina 4 min hasta que la salsa espese."
+    ],
+    "notes": "Sírvelo con arroz blanco, pasta o simplemente buen pan para rebañar la sartén.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tiras_pollo_crujientes_cornflakes",
+    "name": "Tiras de pollo súper crujientes (air fryer)",
+    "category": "Cenas",
+    "methods": [
+      "Air fryer",
+      "Horno"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "airfryer",
+    "prepMin": 8,
+    "cookMin": 12,
+    "defaultDuration": 20,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Rebozado de copos de maíz (o pan rallado) y yogur: estilo KFC en casa",
+    "ingredients": [
+      {
+        "item": "Pechuga de pollo cortada en tiras gruesas",
+        "qty": 320,
+        "unit": "g"
+      },
+      {
+        "item": "Yogur natural (o 1 huevo batido)",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Copos de maíz sin azúcar machacados (o panko/pan rallado)",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "Pimentón dulce, ajo en polvo, cebolla en polvo y sal",
+        "qty": 2,
+        "unit": "cdta"
+      },
+      {
+        "item": "Spray o chorrito de AOVE",
+        "qty": 1,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Mezcla las tiras de pollo con el yogur (o huevo), sal y la mitad de las especias.",
+      "Machaca los copos de maíz en una bolsa, mézclalos con el resto de especias y reboza bien cada tira presionando con las manos.",
+      "Pulveriza un poco de aceite y cocina en air fryer a 195 °C durante 11–12 min, dando la vuelta a mitad."
+    ],
+    "notes": "El yogur natural deja la pechuga súper tierna por dentro y fija el rebozado mejor que el huevo.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "huevos_sarten_tomate_queso",
+    "name": "Huevos en salsa de tomate y queso (Shakshuka exprés)",
+    "category": "Cenas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "egg",
+    "prepMin": 3,
+    "cookMin": 9,
+    "defaultDuration": 12,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cena de 1 sartén: tomate especiado, huevos cuajados, queso fundido y pan",
+    "ingredients": [
+      {
+        "item": "Tomate frito o triturado",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "Huevos M",
+        "qty": 3,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso mozzarella, feta o rallado",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "Diente de ajo picado, pimentón, comino y orégano",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "AOVE y perejil fresco picado",
+        "qty": 1,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Calienta el tomate en una sartén mediana con un hilo de AOVE, el ajo, pimentón, orégano y pizca de comino durante 3 min.",
+      "Haz 3 huecos con una cuchara, casca los huevos dentro, salpimienta y reparte el queso por encima.",
+      "Tapa la sartén a fuego medio-bajo 5–6 min hasta que las claras cuajen y las yemas sigan jugosas; espolvorea perejil y come mojando pan tostado."
+    ],
+    "notes": "Si tienes taquitos de jamón, chorizo o garbanzos cocidos en la nevera, échalos al tomate antes de los huevos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "sandwich_pollo_pesto_mozzarella",
+    "name": "Sándwich tostado de pollo, pesto y mozzarella",
+    "category": "Comidas",
+    "methods": [
+      "Plancha",
+      "Sartén"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "bread",
+    "prepMin": 4,
+    "cookMin": 6,
+    "defaultDuration": 10,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Estilo panini italiano: pan crujiente, pesto, mozzarella fundida y pollo",
+    "ingredients": [
+      {
+        "item": "Pan chapata, mollete o 2 rebanadas de pan rústico",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Pechuga de pollo a la plancha (o sobrante) en lonchas",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Queso mozzarella fresco o rallado",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "Salsa pesto verde",
+        "qty": 1.5,
+        "unit": "cda"
+      },
+      {
+        "item": "Rodajas finas de tomate natural y pizca de orégano",
+        "qty": 3,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Unta el interior del pan con el pesto verde.",
+      "Coloca la mozzarella, el pollo caliente, las rodajas de tomate con una pizca de sal y orégano.",
+      "Tuesta en plancha o sartén presionando con una espátula 2–3 min por cada lado hasta que el pan cruja y el queso funda."
+    ],
+    "notes": "Si no tienes pollo, con jamón serrano o pavo queda igual de bueno en 6 minutos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "ensalada_pepino_viral",
+    "name": "Ensalada viral de pepino en tarro (Cucumber Salad)",
+    "category": "Snacks",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "salad",
+    "prepMin": 6,
+    "cookMin": 0,
+    "defaultDuration": 6,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "El snack crujiente de moda: pepino muy fino agitado con soja, sésamo y queso crema",
+    "ingredients": [
+      {
+        "item": "Pepino mediano en rodajas muy finas",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Salsa de soja",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Queso crema (opcional, para versión cremosa)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Zumo de medio limón o vinagre de arroz",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Miel (1 cdta), ajo en polvo y semillas de sésamo",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Corta el pepino en rodajas finísimas (con mandolina o cuchillo afilado) y mételo en un táper con tapa.",
+      "Añade la salsa de soja, el limón, la miel, el ajo en polvo, sésamo y opcionalmente la cucharada de queso crema (o atún/aguacate).",
+      "Cierra el táper, agita con energía 15 segundos hasta que se impregne todo y come bien fresquito."
+    ],
+    "notes": "Súper refrescante como guarnición de arroz, pollo teriyaki o salmón.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "bocados_yogur_chocolate_viral",
+    "name": "Bocados virales de yogur, fruta y chocolate",
+    "category": "Postres",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#9D174D",
+    "color2": "#500724",
+    "icon": "cookie",
+    "prepMin": 10,
+    "cookMin": 0,
+    "defaultDuration": 10,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Postre helado viral: montoncitos de yogur con fresas o plátano bañados en chocolate",
+    "ingredients": [
+      {
+        "item": "Yogur griego natural",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Fresas, arándanos o plátano en trocitos",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Miel o sirope al gusto",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Chocolate negro o con leche para fundir",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de coco o girasol (para fluidez del baño)",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Mezcla el yogur griego con la miel y la fruta troceada.",
+      "Forma 6–8 montoncitos sobre un plato con papel de horno y congélalos 1–2 horas hasta que estén firmes.",
+      "Funde el chocolate con la cucharadita de aceite en tandas de 20 seg en microondas, baña cada bocado congelado (el chocolate solidifica al instante) y guarda en congelador."
+    ],
+    "notes": "Sácalos 3–4 minutos antes de comer para que el chocolate cruja y el centro esté cremoso como helado.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tostada_platano_queso_canela_af",
+    "name": "Tostada caramelizada de plátano, queso crema y canela",
+    "category": "Desayunos",
+    "methods": [
+      "Air fryer",
+      "Horno"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "bread",
+    "prepMin": 2,
+    "cookMin": 6,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Postre-desayuno viral en 8 min: pan dorado, queso crema tibio, plátano y miel",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de molde o brioche",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso crema untable",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Plátano maduro en rodajas",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Canela molida y un hilo de miel o azúcar moreno",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Unta el pan generosamente con queso crema y coloca las rodajas de plátano cubriendo la superficie.",
+      "Espolvorea canela y añade un hilo fino de miel o media cucharadita de azúcar moreno por encima.",
+      "Cocina en air fryer a 190 °C durante 6 min hasta que los bordes del pan crujan y el plátano se caramelice."
+    ],
+    "notes": "Con unas pepitas de chocolate o un toque de tu Nocilla casera por encima sabe a crema de plátano de pastelería.",
+    "coverPhoto": null,
+    "links": []
   }
 ];
 
@@ -5732,10 +6689,11 @@ let kitchenToolsState = {
   // En mi nevera
   fridgeIngredients: [],
   fridgeInput: '',
-  // Lista del súper (persistida)
+  // Lista del súper (persistida y sincronizada)
   shoppingPlan: [], // [{ recipeId, servings }]
   shoppingExtras: [], // [{ id, text, checked }]
   shoppingCheckedKeys: [], // array de claves tachadas
+  shoppingUpdatedAtMs: 0,
   shoppingPickerOpen: false,
   // Multi-Timer (hasta 3 simultáneos)
   timers: [
@@ -7120,6 +8078,7 @@ function loadLocalData() {
         if (Array.isArray(ps.plan)) kitchenToolsState.shoppingPlan = ps.plan;
         if (Array.isArray(ps.extras)) kitchenToolsState.shoppingExtras = ps.extras;
         if (Array.isArray(ps.checkedKeys)) kitchenToolsState.shoppingCheckedKeys = ps.checkedKeys;
+        if (ps.updatedAtMs) kitchenToolsState.shoppingUpdatedAtMs = Number(ps.updatedAtMs) || 0;
       }
     }
   } catch (e) {}
@@ -7132,8 +8091,41 @@ function loadLocalData() {
   } catch (e) {}
   uiState.shelfProfileKey = SHELF_HOME_KEY;
 
+  // Migración puntual v1.2: quitar recetas de té, sustituir migas extremeñas por manchegas y cambiar cilantro → perejil
+  let migratedPrefs = false;
+  try {
+    const migFlag = localStorage.getItem('recetario_cat_mig_v12_prefs');
+    if (!migFlag) {
+      const dropIds = new Set(['matcha_latte_helado', 'chai_latte_especiado', 'migas_extremenas']);
+      const beforeLen = recipes.length;
+      recipes = recipes.filter((r) => r && !dropIds.has(r.id));
+      if (recipes.length !== beforeLen) migratedPrefs = true;
+
+      const swapCil = (txt) => typeof txt === 'string'
+        ? txt.replace(/\bCilantro\b/g, 'Perejil').replace(/\bcilantro\b/g, 'perejil')
+        : txt;
+      recipes.forEach((r) => {
+        if (!r) return;
+        const before = JSON.stringify(r);
+        r.tagline = swapCil(r.tagline);
+        r.notes = swapCil(r.notes);
+        if (Array.isArray(r.ingredients)) {
+          r.ingredients = r.ingredients.map((ing) => (typeof ing === 'string' ? swapCil(ing) : { ...ing, item: swapCil(ing.item) }));
+        }
+        if (Array.isArray(r.steps)) {
+          r.steps = r.steps.map((st) => swapCil(st));
+        }
+        if (JSON.stringify(r) !== before) {
+          r.metaUpdatedAt = Date.now();
+          migratedPrefs = true;
+        }
+      });
+      localStorage.setItem('recetario_cat_mig_v12_prefs', '1');
+    }
+  } catch (e) {}
+
   // Añade automáticamente recetas nuevas del catálogo base que no existan ni hayan sido borradas
-  let seededNewDefaults = false;
+  let seededNewDefaults = migratedPrefs;
   DEFAULT_RECIPES.forEach((def) => {
     const exists = recipes.some((r) => r.id === def.id || normName(r.name) === normName(def.name));
     if (!exists && !deletedRecipeIds.includes(def.id)) {
@@ -7248,14 +8240,19 @@ function saveKitchenToolsLocal() {
   } catch (e) {}
 }
 
-function saveShoppingListLocal() {
+function saveShoppingListLocal(markDirty = true) {
+  if (markDirty) {
+    kitchenToolsState.shoppingUpdatedAtMs = Date.now();
+  }
   try {
     localStorage.setItem(KEYS.SHOPPING_LIST, JSON.stringify({
       plan: kitchenToolsState.shoppingPlan || [],
       extras: kitchenToolsState.shoppingExtras || [],
       checkedKeys: kitchenToolsState.shoppingCheckedKeys || [],
+      updatedAtMs: kitchenToolsState.shoppingUpdatedAtMs || 0,
     }));
   } catch (e) {}
+  if (markDirty) markCatalogDirty();
 }
 
 function rebuildFrequentDinersFromHistory() {

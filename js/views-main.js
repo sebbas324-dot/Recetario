@@ -13,7 +13,7 @@ function updateHeaderSubtitleForTab(tabName) {
   if (!subEl) return;
   const subMap = {
     recipes: `${recipes.length} ${recipes.length === 1 ? 'receta guardada' : 'recetas guardadas'}`,
-    cook: draft.editingLogId ? 'Editando cocinado' : 'Registrar nuevo cocinado',
+    cook: draft.editingLogId ? 'Editando cocinado' : 'Nuevo cocinado',
     diary: `${cookHistory.length} ${cookHistory.length === 1 ? 'plato registrado' : 'platos registrados'}`,
     stats: 'Estadísticas de cocina',
   };
@@ -68,6 +68,7 @@ function switchTab(tabName, { resetScroll = false } = {}) {
   if (tabName === 'cook') syncDraftDateToToday();
   if (tabName === 'recipes') {
     uiState.shelfProfileKey = SHELF_HOME_KEY;
+    uiState.recipesLimit = 24;
   }
   if (tabName === 'stats') {
     const today = todayISO();
@@ -406,27 +407,37 @@ function bindGlobalEvents() {
       }
       case 'set-recipes-method': {
         uiState.recipesMethod = el.dataset.val || 'all';
+        uiState.recipesLimit = 24;
         renderRecipesTab();
         break;
       }
       case 'set-recipes-difficulty': {
         uiState.recipesDifficulty = el.dataset.val || 'all';
+        uiState.recipesLimit = 24;
         renderRecipesTab();
         break;
       }
       case 'toggle-recipes-quick': {
         uiState.recipesQuickOnly = !uiState.recipesQuickOnly;
+        uiState.recipesLimit = 24;
         renderRecipesTab();
         break;
       }
       case 'set-recipes-category': {
         uiState.recipesCategory = el.dataset.val || 'all';
+        uiState.recipesLimit = 24;
         renderRecipesTab();
         break;
       }
       case 'set-recipes-sort': {
         uiState.recipesSort = el.dataset.val || 'default';
+        uiState.recipesLimit = 24;
         renderRecipesTab();
+        break;
+      }
+      case 'load-more-recipes': {
+        uiState.recipesLimit = (Number(uiState.recipesLimit) || 24) + 24;
+        updateRecipesGridOnly();
         break;
       }
       case 'reset-recipes-filters': {
@@ -436,6 +447,7 @@ function bindGlobalEvents() {
         uiState.recipesDifficulty = 'all';
         uiState.recipesQuickOnly = false;
         uiState.recipesSort = 'default';
+        uiState.recipesLimit = 24;
         recipeMethodFilterOpen = false;
         renderRecipesTab();
         break;

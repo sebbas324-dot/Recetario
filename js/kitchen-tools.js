@@ -1,5 +1,5 @@
 // =========================================================================
-// RECETARIO v1.0 — Centro de Cocina Premium (Bento Grid + 6 Herramientas)
+// RECETARIO v1.2 — Centro de Cocina Premium (Bento Grid + 6 Herramientas)
 // =========================================================================
 
 // =========================================================================
@@ -43,19 +43,54 @@ function updateKitchenTimerDom() {
     }
   });
 
+  const running = timers.filter((t) => t.running).sort((a, b) => a.remainingSec - b.remainingSec);
+
   // Actualiza pill en vivo del Bento Grid si está abierto
   const bentoTimerEl = document.getElementById('kt-bento-timer-live');
-  if (bentoTimerEl) {
-    const running = timers.filter((t) => t.running).sort((a, b) => a.remainingSec - b.remainingSec);
-    if (running.length > 0) {
-      bentoTimerEl.textContent = `⏱ ${formatKitchenCountdown(running[0].remainingSec)}${running.length > 1 ? ` (+${running.length - 1})` : ''}`;
+  if (bentoTimerEl && running.length > 0) {
+    bentoTimerEl.textContent = `⏱ ${formatKitchenCountdown(running[0].remainingSec)}${running.length > 1 ? ` (+${running.length - 1})` : ''}`;
+  }
+
+  // Actualiza pill en vivo en la barra superior de la app
+  updateHeaderMultiTimerPill(running);
+}
+
+function updateHeaderMultiTimerPill(runningList = null) {
+  const running = Array.isArray(runningList)
+    ? runningList
+    : getActiveKitchenTimers().filter((t) => t.running).sort((a, b) => a.remainingSec - b.remainingSec);
+
+  let btn = document.getElementById('btn-header-multitimer');
+  if (!btn) {
+    const anchor = document.getElementById('btn-kitchen-tools') || document.getElementById('btn-theme-toggle');
+    if (!anchor || !anchor.parentElement) return;
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btn-header-multitimer';
+    btn.className = 'btn-tap header-sync-pill hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold tabular-nums border transition-all bg-emerald-500/25 border-emerald-300/45 text-emerald-100';
+    btn.title = 'Abrir Multi-Temporizador';
+    btn.setAttribute('aria-label', 'Multi-Temporizador activo');
+    btn.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse shrink-0"></span><span id="header-multitimer-text">00:00</span>`;
+    btn.addEventListener('click', () => openKitchenToolsModal('timer'));
+    anchor.parentElement.insertBefore(btn, anchor);
+  }
+
+  const txtEl = document.getElementById('header-multitimer-text');
+  if (running.length > 0) {
+    const first = running[0];
+    if (txtEl) {
+      txtEl.textContent = `${formatKitchenCountdown(first.remainingSec)}${running.length > 1 ? ` +${running.length - 1}` : ''}`;
     }
+    btn.classList.remove('hidden');
+  } else {
+    btn.classList.add('hidden');
   }
 }
 
 function ensureKitchenTimerLoop() {
   const timers = getActiveKitchenTimers();
   const anyRunning = timers.some((t) => t.running);
+  updateKitchenTimerDom();
 
   if (anyRunning && !kitchenTimerIntervalId) {
     kitchenTimerIntervalId = setInterval(() => {

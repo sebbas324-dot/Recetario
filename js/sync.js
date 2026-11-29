@@ -1,5 +1,5 @@
 // =========================================================================
-// RECETARIO v1.0 — Módulo Sync (Google Sheets, Google Drive Fotos, Cola Offline y PWA)
+// RECETARIO v1.2 — Módulo Sync (Google Sheets, Google Drive Fotos, Cola Offline y PWA)
 // =========================================================================
 
 // =========================================================================
@@ -438,6 +438,22 @@ function mergeRemoteCatalog(remoteCat, { markDirtyIfLocalAhead = true } = {}) {
     changed = true;
   }
 
+  if (remoteCat.shoppingList && typeof remoteCat.shoppingList === 'object') {
+    const rShop = remoteCat.shoppingList;
+    const rShopTs = Number(rShop.updatedAtMs) || 0;
+    const lShopTs = Number(kitchenToolsState.shoppingUpdatedAtMs) || 0;
+    if (rShopTs > lShopTs) {
+      if (Array.isArray(rShop.plan)) kitchenToolsState.shoppingPlan = rShop.plan;
+      if (Array.isArray(rShop.extras)) kitchenToolsState.shoppingExtras = rShop.extras;
+      if (Array.isArray(rShop.checkedKeys)) kitchenToolsState.shoppingCheckedKeys = rShop.checkedKeys;
+      kitchenToolsState.shoppingUpdatedAtMs = rShopTs;
+      saveShoppingListLocal(false);
+      changed = true;
+    } else if (lShopTs > rShopTs && markDirtyIfLocalAhead) {
+      needsRePush = true;
+    }
+  }
+
   if (needsRePush && markDirtyIfLocalAhead) {
     syncState.catalogDirty = true;
     syncState.catalogUpdatedAtMs = Math.max(syncState.catalogUpdatedAtMs || 0, remoteUpdatedAt, Date.now());
@@ -474,6 +490,12 @@ async function pushCatalogToSheets({ silent = false } = {}) {
         recipes,
         deletedRecipeIds,
         userProfiles,
+        shoppingList: {
+          plan: kitchenToolsState.shoppingPlan || [],
+          extras: kitchenToolsState.shoppingExtras || [],
+          checkedKeys: kitchenToolsState.shoppingCheckedKeys || [],
+          updatedAtMs: kitchenToolsState.shoppingUpdatedAtMs || 0,
+        },
         updatedAtMs: sentUpdatedAtMs,
       },
     };
@@ -737,8 +759,10 @@ function readCatalog(ss) {
 
   var deletedIds = [];
   try { deletedIds = JSON.parse(props.getProperty("RECETARIO_DELETED_RECIPES") || "[]"); } catch (e) {}
+  var shoppingList = null;
+  try { shoppingList = JSON.parse(props.getProperty("RECETARIO_SHOPPING_LIST") || "null"); } catch (e) {}
   var updatedAtMs = Number(props.getProperty("RECETARIO_CATALOG_UPDATED_MS") || "0");
-  return { recipes: recipesList, deletedRecipeIds: deletedIds, userProfiles: profiles, updatedAtMs: updatedAtMs };
+  return { recipes: recipesList, deletedRecipeIds: deletedIds, userProfiles: profiles, shoppingList: shoppingList, updatedAtMs: updatedAtMs };
 }
 
 function doGet(e) {
@@ -917,12 +941,19 @@ function doPost(e) {
 
       var props = PropertiesService.getScriptProperties();
       var ts = Math.max(Number(existing.updatedAtMs) || 0, Number(cat.updatedAtMs) || 0, Date.now());
+      var mergedShop = existing.shoppingList || null;
+      if (cat.shoppingList && typeof cat.shoppingList === "object") {
+        var incShopTs = Number(cat.shoppingList.updatedAtMs) || 0;
+        var srvShopTs = Number(mergedShop && mergedShop.updatedAtMs) || 0;
+        if (!mergedShop || incShopTs >= srvShopTs) mergedShop = cat.shoppingList;
+      }
       props.setProperty("RECETARIO_DELETED_RECIPES", JSON.stringify(deletedList));
+      if (mergedShop) props.setProperty("RECETARIO_SHOPPING_LIST", JSON.stringify(mergedShop));
       props.setProperty("RECETARIO_CATALOG_UPDATED_MS", String(ts));
 
       return jsonOut({
-        ok: true, version: 1.1, catalogSaved: true, updatedAtMs: ts,
-        catalog: { recipes: mergedRecipes, deletedRecipeIds: deletedList, userProfiles: mergedProfiles, updatedAtMs: ts }
+        ok: true, version: 1.2, catalogSaved: true, updatedAtMs: ts,
+        catalog: { recipes: mergedRecipes, deletedRecipeIds: deletedList, userProfiles: mergedProfiles, shoppingList: mergedShop, updatedAtMs: ts }
       });
     }
 
@@ -1232,6 +1263,17 @@ function registerOfflineServiceWorker() {
 }
 
 const PATCH_NOTES_HISTORY = [
+  {
+    version: 'v1.2',
+    date: 'Nov 2026',
+    headline: 'Multi-Timer en cabecera, Súper sincronizado y Pegado rápido de recetas',
+    items: [
+      { tag: 'Nuevo', cls: 'is-new', title: 'Cuenta atrás del Multi-Timer en la barra superior', desc: 'Al iniciar cualquier temporizador desde un paso o desde el Centro de Cocina, verás la cuenta atrás en vivo arriba para abrirlo en 1 toque.' },
+      { tag: 'Nuevo', cls: 'is-new', title: 'Lista del súper sincronizada con Google Sheets', desc: 'Tus recetas en la lista, artículos sueltos y tachados se sincronizan entre móviles automáticamente.' },
+      { tag: 'Nuevo', cls: 'is-new', title: 'Pegado rápido en Nueva receta', desc: 'Pega el texto copiado de TikTok, WhatsApp o una web y la app separa sola ingredientes y pasos.' },
+      { tag: 'Mejora', cls: 'is-fix', title: 'Apertura instantánea del Recetario', desc: 'Paginación de 24 en 24 recetas e indexado rápido para entrar al Recetario sin esperas.' },
+    ],
+  },
   {
     version: 'v1.1',
     date: 'Nov 2026',

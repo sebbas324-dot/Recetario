@@ -1,5 +1,5 @@
 // =========================================================================
-// RECETARIO v1.1 — Módulo Recetario (Catálogo, Podio, Ficha, Valoraciones y CRUD)
+// RECETARIO v1.2 — Módulo Recetario (Catálogo, Podio, Ficha, Valoraciones y CRUD)
 // =========================================================================
 
 let recipeMethodFilterOpen = false;
@@ -9,15 +9,19 @@ function buildRecipesGridHtml() {
   const isHome = isShelfHomeMode();
   const activeProfile = getActiveShelfProfile();
 
+  const logsByRec = new Map();
+  cookHistory.forEach((l) => {
+    if (!l || !l.recipeId) return;
+    if (!isHome && !(l.diners || []).some((d) => normName(d) === activeProfile.key)) return;
+    let bucket = logsByRec.get(l.recipeId);
+    if (!bucket) { bucket = { count: 0, lastLog: l }; logsByRec.set(l.recipeId, bucket); }
+    bucket.count += 1;
+  });
+
   const enriched = recipes.map((r, origIdx) => {
-    const rLogs = isHome
-      ? cookHistory.filter((l) => l.recipeId === r.id)
-      : cookHistory.filter((l) =>
-          l.recipeId === r.id
-          && (l.diners || []).some((d) => normName(d) === activeProfile.key)
-        );
-    const cookCount = rLogs.length;
-    const lastLog = rLogs[0] || null;
+    const bucket = logsByRec.get(r.id);
+    const cookCount = bucket ? bucket.count : 0;
+    const lastLog = bucket ? bucket.lastLog : null;
 
     const raters = profiles
       .map((sp) => ({ key: sp.key, name: sp.name, color: sp.color, rating: getRecipeRatingFor(r, sp.key) }))
@@ -93,7 +97,11 @@ function buildRecipesGridHtml() {
     `;
   }
 
-  return list.map(({ r, cookCount, lastLog, ratingLabel, ratingTitle, favorite, raters, ratingSpread, totalMin }) => {
+  const limit = Math.max(24, Number(uiState.recipesLimit) || 24);
+  const visibleList = list.slice(0, limit);
+  const remainingCount = Math.max(0, list.length - visibleList.length);
+
+  const cardsHtml = visibleList.map(({ r, cookCount, lastLog, ratingLabel, ratingTitle, favorite, raters, ratingSpread, totalMin }) => {
     const hasPhoto = hasPhotoRef(r.coverPhoto);
     const linksCount = Array.isArray(r.links) ? r.links.length : 0;
     const ingCount = Array.isArray(r.ingredients) ? r.ingredients.length : 0;
@@ -220,6 +228,18 @@ function buildRecipesGridHtml() {
       </article>
     `;
   }).join('');
+
+  const loadMoreHtml = remainingCount > 0 ? `
+    <div class="col-span-full pt-1 text-center">
+      <button type="button" data-action="load-more-recipes"
+        class="btn-tap card-pro inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-extrabold text-ink dark:text-white hover:border-terracotta">
+        <span>Mostrar más recetas</span>
+        <span class="px-2 py-0.5 rounded-full bg-terracotta/12 text-terracotta text-[10.5px] tabular-nums">+${remainingCount}</span>
+      </button>
+    </div>
+  ` : '';
+
+  return cardsHtml + loadMoreHtml;
 }
 
 function updateRecipesGridOnly() {
@@ -236,10 +256,15 @@ function renderRecipesTab() {
   const isHome = isShelfHomeMode();
   const activeProfile = getActiveShelfProfile();
 
+  const summaryLogsByRec = new Map();
+  cookHistory.forEach((l) => {
+    if (!l || !l.recipeId) return;
+    if (!isHome && !(l.diners || []).some((d) => normName(d) === activeProfile.key)) return;
+    summaryLogsByRec.set(l.recipeId, (summaryLogsByRec.get(l.recipeId) || 0) + 1);
+  });
+
   const summaryItems = recipes.map((r) => {
-    const rLogs = isHome
-      ? cookHistory.filter((l) => l.recipeId === r.id)
-      : cookHistory.filter((l) => l.recipeId === r.id && (l.diners || []).some((d) => normName(d) === activeProfile.key));
+    const rCookCount = summaryLogsByRec.get(r.id) || 0;
     const avgInfo = isHome ? getRecipeAverageRating(r) : null;
     const rating = isHome ? avgInfo.avg : getRecipeRatingFor(r, activeProfile.key);
     const ratingLabel = isHome
@@ -248,7 +273,7 @@ function renderRecipesTab() {
     const ratingCount = isHome ? avgInfo.count : (rating > 0 ? 1 : 0);
     const favorite = isHome ? isRecipeFavoriteByAny(r) : isRecipeFavoriteFor(r, activeProfile.key);
     const ratersCount = profiles.filter((sp) => getRecipeRatingFor(r, sp.key) > 0).length;
-    return { r, cookCount: rLogs.length, rating, ratingLabel, ratingCount, favorite, hasSpread: ratersCount >= 2 };
+    return { r, cookCount: rCookCount, rating, ratingLabel, ratingCount, favorite, hasSpread: ratersCount >= 2 };
   });
 
   const sharedRatedCount = summaryItems.filter((x) => x.hasSpread).length;
@@ -473,6 +498,7 @@ function renderRecipesTab() {
   if (searchEl) {
     searchEl.addEventListener('input', (e) => {
       uiState.recipesSearch = e.target.value;
+      uiState.recipesLimit = 24;
       updateRecipesGridOnly();
     });
   }
@@ -1372,6 +1398,58 @@ function openQuickRateModal(recipeId, opts = {}) {
 // =========================================================================
 // FORMULARIO CREAR / EDITAR RECETA (CON FOTO COMPRIMIDA + ENLACES)
 // =========================================================================
+function parseQuickPasteRecipeText(rawText) {
+  const lines = String(rawText || '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  let mode = 'auto'; // 'auto' | 'ing' | 'steps'
+  let detectedName = '';
+  const ingLines = [];
+  const stepLines = [];
+
+  const isIngHeader = /^(?:[\p{Emoji}\s•\-*]*)?(?:ingredientes|necesitas|para la masa|para el relleno|para la salsa)\s*:?$/iu;
+  const isStepHeader = /^(?:[\p{Emoji}\s•\-*]*)?(?:preparaci[oó]n|pasos|elaboraci[oó]n|instrucciones|c[oó]mo hacerlo|modo de preparaci[oó]n|receta)\s*:?$/iu;
+  const looksLikeQty = /^(?:[•\-*✓✅▫▪–—]\s*)?(?:\d+(?:[.,\/]\d+)?|un[ao]?|medi[oa]|pizca|chorrito)\b/i;
+  const looksLikeNumberedStep = /^(?:paso\s*)?\d+\s*[.)\-:]\s+/i;
+
+  lines.forEach((raw, idx) => {
+    if (isIngHeader.test(raw)) { mode = 'ing'; return; }
+    if (isStepHeader.test(raw)) { mode = 'steps'; return; }
+
+    // Primera línea corta sin cantidad ni número de paso suele ser el título
+    if (idx === 0 && mode === 'auto' && raw.length <= 58 && !looksLikeQty.test(raw) && !looksLikeNumberedStep.test(raw) && !raw.endsWith('.')) {
+      detectedName = raw.replace(/^[•\-*#\s]+/, '').trim();
+      return;
+    }
+
+    if (mode === 'ing') {
+      const clean = raw.replace(/^[•\-*✓✅▫▪–—]\s*/, '').trim();
+      if (clean) ingLines.push(clean);
+    } else if (mode === 'steps') {
+      const clean = raw.replace(/^(?:paso\s*)?\d+\s*[.)\-:]\s*/i, '').replace(/^[•\-*–—]\s*/, '').trim();
+      if (clean) stepLines.push(clean);
+    } else {
+      if (looksLikeNumberedStep.test(raw) || raw.length >= 68) {
+        stepLines.push(raw.replace(/^(?:paso\s*)?\d+\s*[.)\-:]\s*/i, '').replace(/^[•\-*–—]\s*/, '').trim());
+      } else if (looksLikeQty.test(raw) || raw.startsWith('-') || raw.startsWith('•') || raw.startsWith('*')) {
+        ingLines.push(raw.replace(/^[•\-*✓✅▫▪–—]\s*/, '').trim());
+      } else {
+        stepLines.push(raw);
+      }
+    }
+  });
+
+  return {
+    name: detectedName,
+    ingredientsText: ingLines.join('\n'),
+    stepsText: stepLines.join('\n'),
+    ingCount: ingLines.length,
+    stepCount: stepLines.length,
+  };
+}
+
 function openRecipeFormModal(existingRecipe = null) {
   const isEdit = Boolean(existingRecipe);
   let chosenColor = isEdit
@@ -1402,6 +1480,8 @@ function openRecipeFormModal(existingRecipe = null) {
   let photoUrlInputVal = currentPhoto && currentPhoto.type === 'url' ? (currentPhoto.url || '') : '';
   let linkUrlDraft = '';
   let linkLabelDraft = '';
+  let quickPasteOpen = false;
+  let quickPasteDraft = '';
 
   const syncDom = () => {
     const valOf = (id) => document.getElementById(id)?.value;
@@ -1416,6 +1496,7 @@ function openRecipeFormModal(existingRecipe = null) {
     if (valOf('rf-photo-url') !== undefined) photoUrlInputVal = valOf('rf-photo-url');
     if (valOf('rf-link-url') !== undefined) linkUrlDraft = valOf('rf-link-url');
     if (valOf('rf-link-label') !== undefined) linkLabelDraft = valOf('rf-link-label');
+    if (valOf('rf-quick-paste') !== undefined) quickPasteDraft = valOf('rf-quick-paste');
   };
 
   const renderForm = () => {
@@ -1424,6 +1505,27 @@ function openRecipeFormModal(existingRecipe = null) {
 
     const bodyHtml = `
       <div class="space-y-4">
+        <!-- Pegado rápido (TikTok / Web / WhatsApp) -->
+        <div class="p-3 rounded-2xl bg-amber-50/75 dark:bg-amber-500/10 border border-amber-400/35 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-amber-950 dark:text-amber-200">📋 Pegado rápido (TikTok, Web, WhatsApp)</div>
+            <button type="button" data-rf="toggle-quick-paste"
+              class="btn-tap px-2.5 py-1 rounded-xl bg-white dark:bg-surfaceDark border border-amber-400/35 text-[11px] font-extrabold text-amber-900 dark:text-amber-200">
+              ${quickPasteOpen ? 'Ocultar' : 'Pegar texto'}
+            </button>
+          </div>
+          ${quickPasteOpen ? `
+            <div class="space-y-2 anim-in">
+              <textarea id="rf-quick-paste" rows="5" maxlength="5000" placeholder="Pega aquí la receta copiada (ej. Ingredientes: ... Preparación: ...) y la separaré sola."
+                class="w-full input-pro rounded-xl p-2.5 text-xs leading-relaxed text-ink dark:text-white outline-none resize-none">${esc(quickPasteDraft)}</textarea>
+              <button type="button" data-rf="apply-quick-paste"
+                class="btn-tap w-full py-2 px-3 rounded-xl bg-pine dark:bg-terracotta text-white text-xs font-extrabold">
+                Separar ingredientes y pasos
+              </button>
+            </div>
+          ` : ''}
+        </div>
+
         <!-- Foto de portada -->
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -1756,7 +1858,21 @@ function openRecipeFormModal(existingRecipe = null) {
       if (!btn) return;
       syncDom();
       const act = btn.dataset.rf;
-      if (act === 'remove-photo') {
+      if (act === 'toggle-quick-paste') {
+        quickPasteOpen = !quickPasteOpen;
+        renderForm();
+      } else if (act === 'apply-quick-paste') {
+        const raw = (quickPasteDraft || '').trim();
+        if (!raw) { showToast('Pega primero el texto de la receta', 'danger'); return; }
+        const parsed = parseQuickPasteRecipeText(raw);
+        if (parsed.name && !currentName.trim()) currentName = parsed.name;
+        if (parsed.ingredientsText) currentIngText = parsed.ingredientsText;
+        if (parsed.stepsText) currentStepsText = parsed.stepsText;
+        quickPasteOpen = false;
+        quickPasteDraft = '';
+        renderForm();
+        showToast(`Separados ${parsed.ingCount} ing. y ${parsed.stepCount} pasos`, 'success');
+      } else if (act === 'remove-photo') {
         pendingNewPhotoData = null;
         currentPhoto = null;
         photoUrlInputVal = '';
