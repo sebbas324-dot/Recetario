@@ -1892,6 +1892,2990 @@ const DEFAULT_RECIPES = [
     "notes": "Al sacarla el centro debe temblar como un flan; termina de cuajar en la nevera.",
     "coverPhoto": null,
     "links": []
+  },
+  {
+    "id": "pisto_manchego_huevo",
+    "name": "Pisto manchego con huevo frito",
+    "category": "Comidas",
+    "methods": [
+      "Sartén",
+      "Olla"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "pan",
+    "prepMin": 15,
+    "cookMin": 30,
+    "defaultDuration": 45,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Clásico manchego de verduras pochadas lento con yema para mojar pan",
+    "ingredients": [
+      {
+        "item": "Pimiento verde italiano en dados",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Pimiento rojo en dados",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Calabacín pelado a tiras en dados",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Cebolla dulce picada",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomate natural triturado",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "Huevos L para freír o hacer a la plancha",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Sal y pizca de azúcar (para quitar acidez)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Pocha primero la cebolla y los pimientos en aceite de oliva a fuego medio-bajo durante 12 min hasta que estén muy tiernos.",
+      "Añade el calabacín y cocina 8 min más sin prisas.",
+      "Incorpora el tomate triturado, la sal y una pizquita de azúcar; deja reducir a fuego lento 12–15 min hasta que espese y brille el aceite.",
+      "Sirve bien caliente coronado con un huevo frito con puntilla y buen pan para mojar."
+    ],
+    "notes": "En Albacete el pisto se disfruta tanto caliente con huevo como templado con unas lascas de queso manchego o lomo de orza.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "atascaburras_manchego",
+    "name": "Atascaburras manchego",
+    "category": "Comidas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "bowl",
+    "prepMin": 15,
+    "cookMin": 25,
+    "defaultDuration": 40,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Tradición pura de Albacete: patata, bacalao, ajo, AOVE, huevo y nueces",
+    "ingredients": [
+      {
+        "item": "Patatas harinosas peladas en trozos",
+        "qty": 600,
+        "unit": "g"
+      },
+      {
+        "item": "Bacalao desalado desmigado",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Dientes de ajo",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 120,
+        "unit": "ml"
+      },
+      {
+        "item": "Huevos cocidos (duros)",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Nueces peladas troceadas",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Agua de cocción del bacalao y sal",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Cuece las patatas en agua con poca sal unos 20 min; los últimos 4 min añade el bacalao desalado para escaldarlo y reserva medio vaso del caldo.",
+      "Maja los ajos en mortero (o bate) y ve machacando las patatas calientes con el bacalao bien escurrido.",
+      "Incorpora el aceite de oliva virgen extra en hilo fino mientras trabajas la mezcla (añadiendo un chorrito de caldo si hace falta) hasta lograr un puré untuoso y ligado.",
+      "Sirve templado o frío en fuente con huevo duro picado, nueces por encima y un hilo final de AOVE."
+    ],
+    "notes": "Clásico manchego de días fríos (dice la tradición que hay que hacerlo cuando nieva). Queda espectacular sobre rebanadas de pan de pueblo tostado.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "miguelitos_la_roda",
+    "name": "Miguelitos de La Roda caseros",
+    "category": "Postres",
+    "methods": [
+      "Horno",
+      "Air fryer"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "cake",
+    "prepMin": 25,
+    "cookMin": 15,
+    "defaultDuration": 40,
+    "servings": 6,
+    "difficulty": "Media",
+    "tagline": "Hojaldre crujiente relleno de crema pastelera fina y azúcar glas",
+    "ingredients": [
+      {
+        "item": "Lámina de hojaldre rectangular con mantequilla",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Leche entera (para la crema)",
+        "qty": 350,
+        "unit": "ml"
+      },
+      {
+        "item": "Yemas de huevo M",
+        "qty": 3,
+        "unit": "ud"
+      },
+      {
+        "item": "Azúcar blanco",
+        "qty": 75,
+        "unit": "g"
+      },
+      {
+        "item": "Maicena",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "Piel de limón, rama de canela y esencia de vainilla",
+        "qty": null,
+        "unit": ""
+      },
+      {
+        "item": "Azúcar glas abundante para espolvorear",
+        "qty": 3,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Infusiona la leche con la piel de limón y la canela; bate yemas, azúcar y maicena, cuela la leche encima y cuece a fuego medio removiendo hasta espesar. Deja enfriar tapada a piel.",
+      "Corta la lámina de hojaldre frío en cuadrados de unos 6×6 cm sin pinchar la masa.",
+      "Hornea a 200 °C durante 13–15 min (o 10 min en air fryer a 190 °C) hasta que suban mucho y queden dorados.",
+      "Ábrelos por la mitad con cuidado en cuanto enfríen, rellena generosamente con manga pastelera y cubre con una nevada de azúcar glas."
+    ],
+    "notes": "Orgullo de La Roda (Albacete). Rellénalos justo antes de servir para que el hojaldre esté súper crujiente al morder; también admiten baño de chocolate.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "patatas_a_la_riojana",
+    "name": "Patatas a la riojana con chorizo",
+    "category": "Comidas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "pot",
+    "prepMin": 15,
+    "cookMin": 30,
+    "defaultDuration": 45,
+    "servings": 3,
+    "difficulty": "Fácil",
+    "tagline": "Guiso tradicional de La Rioja con chorizo, pimentón y caldo trabado",
+    "ingredients": [
+      {
+        "item": "Patatas chascadas en trozos medianos",
+        "qty": 700,
+        "unit": "g"
+      },
+      {
+        "item": "Chorizo riojano dulce o picante en rodajas",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Cebolla picada fina",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Pimiento verde o pimiento choricero",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Dientes de ajo laminados",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Pimentón dulce de la Vera",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Hoja de laurel, AOVE, agua o caldo y sal",
+        "qty": 1,
+        "unit": "hoja"
+      }
+    ],
+    "steps": [
+      "Sofríe en una cazuela la cebolla, el ajo y el pimiento con un chorrito de AOVE durante 8 min.",
+      "Añade las rodajas de chorizo y rehoga 2 min para que suelten su aroma; agrega el pimentón fuera del fuego y remueve rápido.",
+      "Incorpora las patatas chascadas (rompiendo el corte al final para que suelten almidón), el laurel y cubre justo con agua caliente.",
+      "Cuece a fuego medio-suave 25–28 min moviendo la cazuela en vaivén sin meter cuchara hasta que el caldo quede rojo y espesito."
+    ],
+    "notes": "El secreto riojano es chascar las patatas y dejar reposar el guiso 10 min apagado antes de servir.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pimientos_piquillo_rellenos",
+    "name": "Pimientos del piquillo rellenos cremosos",
+    "category": "Cenas",
+    "methods": [
+      "Sartén",
+      "Horno"
+    ],
+    "color": "#9D174D",
+    "color2": "#500724",
+    "icon": "chili",
+    "prepMin": 20,
+    "cookMin": 20,
+    "defaultDuration": 40,
+    "servings": 2,
+    "difficulty": "Media",
+    "tagline": "Rellenos de bechamel con atún, bacalao o pollo y salsa de piquillos",
+    "ingredients": [
+      {
+        "item": "Pimientos del piquillo enteros en conserva (reserva 3 para la salsa)",
+        "qty": 12,
+        "unit": "ud"
+      },
+      {
+        "item": "Bacalao desmigado, atún o pollo picado fino",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Cebolla picada muy fina",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Harina de trigo (bechamel del relleno)",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "Leche entera",
+        "qty": 250,
+        "unit": "ml"
+      },
+      {
+        "item": "Nata para cocinar (para la salsa)",
+        "qty": 100,
+        "unit": "ml"
+      },
+      {
+        "item": "Mantequilla o AOVE, nuez moscada y sal",
+        "qty": 2,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Pocha la cebolla 8 min, añade el bacalao/atún/pollo, rehoga 2 min, incorpora la harina y ve añadiendo la leche caliente hasta tener una bechamel espesa. Deja templar.",
+      "Tritura los 3 pimientos reservados con su jugo, la nata y un poco de sal para hacer la salsa suave.",
+      "Rellena el resto de pimientos con una cucharilla o manga y colócalos en una cazuela baja o fuente.",
+      "Cubre con la salsa de piquillos y cocina 10 min a fuego lento (o 12 min al horno a 180 °C)."
+    ],
+    "notes": "Un clásico del norte y La Rioja que queda de restaurante con muy poco esfuerzo; si sobra relleno, haz croquetas.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "migas_extremenas",
+    "name": "Migas extremeñas con chorizo y huevo",
+    "category": "Comidas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "pan",
+    "prepMin": 20,
+    "cookMin": 25,
+    "defaultDuration": 45,
+    "servings": 3,
+    "difficulty": "Media",
+    "tagline": "Sabor de Trujillo: pan dorado y suelto con panceta, chorizo, pimientos y huevo",
+    "ingredients": [
+      {
+        "item": "Pan de pueblo duro (de 2 días) cortado en migas pequeñas",
+        "qty": 350,
+        "unit": "g"
+      },
+      {
+        "item": "Panceta fresca o tocino en trocitos",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Chorizo ibérico en rodajas",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Pimiento verde en tiras",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Dientes de ajo con piel machacados",
+        "qty": 5,
+        "unit": "ud"
+      },
+      {
+        "item": "Pimentón dulce de la Vera",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "item": "Agua con sal para humedecer y 2 huevos fritos",
+        "qty": 120,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Salpica el pan picado con el agua templada con sal y déjalo reposar tapado con un paño húmedo mínimo 1 hora para que quede húmedo pero no empapado.",
+      "Fríe los ajos con piel y el pimiento verde en el AOVE y retira; dora luego la panceta y el chorizo y retira dejando la grasa aromática en la sartén.",
+      "Añade el pimentón de la Vera fuera del fuego, vuelca las migas y cocínalas a fuego medio removiendo y picando con la espumadera 18–20 min hasta que queden sueltas y doradas.",
+      "Devuelve los ajos, pimiento, panceta y chorizo, mezcla 2 min y sirve con huevos fritos (y uvas o melón si te gusta el contraste)."
+    ],
+    "notes": "Paciencia al mover las migas: cuando suenan ligeramente crujientes contra la sartén y están completamente sueltas, están en su punto exacto.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "zorongollo_extremeno",
+    "name": "Zorongollo extremeño de pimientos asados",
+    "category": "Cenas",
+    "methods": [
+      "Horno",
+      "Air fryer"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "salad",
+    "prepMin": 15,
+    "cookMin": 30,
+    "defaultDuration": 45,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Ensalada templada de Extremadura con pimientos asados, tomate, ajo y AOVE",
+    "ingredients": [
+      {
+        "item": "Pimientos rojos carnosos",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomates maduros (o asados con el pimiento)",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Cebolleta en juliana fina",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Diente de ajo picado muy fino",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevos cocidos (o ventresca de atún opcional)",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de oliva virgen extra, vinagre de vino y sal",
+        "qty": 3,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Asa los pimientos enteros (y los tomates si los prefieres asados) a 200 °C durante 30 min al horno o 20 min en air fryer hasta que la piel se tueste.",
+      "Déjalos sudar tapados 10 min para pelarlos fácil, quita semillas y desgarra la carne en tiras reservando su jugo.",
+      "Mezcla las tiras de pimiento, el tomate troceado, la cebolleta y el ajo; aliña con el jugo del asado, AOVE generoso, un toque de vinagre y sal.",
+      "Corona con huevo duro en cuartos (o atún) y deja reposar 15 min antes de comer con buen pan."
+    ],
+    "notes": "Súper ligero, fresco y típico de Cáceres y Trujillo. Ideal como cena rápida si asas los pimientos con antelación.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tostas_torta_del_casar",
+    "name": "Tostas templadas de Torta del Casar y jamón",
+    "category": "Snacks",
+    "methods": [
+      "Horno",
+      "Air fryer"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "bread",
+    "prepMin": 5,
+    "cookMin": 6,
+    "defaultDuration": 11,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Pan rústico crujiente, crema de Torta del Casar, jamón ibérico y toque dulce",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan rústico o chapata",
+        "qty": 4,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso Torta del Casar (o crema de torta extremeña)",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Lonchas finas de jamón ibérico",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "Mermelada de tomate, higo o pimiento caramelizado",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Aceite de oliva virgen extra y nueces picadas",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Saca la Torta del Casar de la nevera 30 min antes para que esté bien cremosa.",
+      "Tuesta las rebanadas de pan con unas gotas de AOVE 4–5 min en air fryer a 190 °C o en horno.",
+      "Unta generosamente la Torta del Casar sobre el pan caliente para que se temple y funda ligeramente.",
+      "Corona con una cucharadita de mermelada de tomate o higo, las lonchas de jamón ibérico y un toque de nueces."
+    ],
+    "notes": "Picoteo de 10 minutos con sello extremeño que parece sacado de una taberna de la Plaza Mayor de Trujillo.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tortilla_patatas_jugosa",
+    "name": "Tortilla de patatas jugosa con cebolla",
+    "category": "Cenas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "egg",
+    "prepMin": 15,
+    "cookMin": 25,
+    "defaultDuration": 40,
+    "servings": 3,
+    "difficulty": "Media",
+    "tagline": "Patata confitada tierna, cebolla caramelizada y centro meloso",
+    "ingredients": [
+      {
+        "item": "Patatas (variedad agria o monalisa) en láminas finas",
+        "qty": 550,
+        "unit": "g"
+      },
+      {
+        "item": "Cebolla dulce en juliana fina (opcional)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevos L camperos",
+        "qty": 5,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de oliva virgen extra (para confitar)",
+        "qty": 200,
+        "unit": "ml"
+      },
+      {
+        "item": "Sal fina al gusto",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Confita las patatas con la cebolla y sal en abundante AOVE a fuego medio-suave durante 20–22 min hasta que se rompan fácilmente con la espumadera sin tostarse en exceso.",
+      "Escurre muy bien el aceite y mezcla las patatas aún calientes con los huevos batidos con sal; deja reposar 5 min para que empapen.",
+      "Calienta una sartén antiadherente de 20–22 cm con una cucharadita de aceite a fuego medio-alto, vierte la mezcla y cuaja 1–2 min moviendo ligeramente.",
+      "Da la vuelta con un plato y cocina 1 min más por el otro lado (más tiempo si os gusta bien cuajada)."
+    ],
+    "notes": "Dejar reposar la patata caliente 5 min dentro del huevo batido antes de ir a la sartén es el truco de bar para que quede súper cremosa.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "croquetas_jamon_caseras",
+    "name": "Croquetas caseras de jamón ibérico",
+    "category": "Snacks",
+    "methods": [
+      "Sartén",
+      "Air fryer"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "cookie",
+    "prepMin": 30,
+    "cookMin": 25,
+    "defaultDuration": 55,
+    "servings": 4,
+    "difficulty": "Elaborada",
+    "tagline": "Bechamel sedosa llena de jamón y rebozado crujiente dorado",
+    "ingredients": [
+      {
+        "item": "Jamón ibérico o serrano picado muy fino",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "Leche entera (mejor infusionada con hueso de jamón)",
+        "qty": 650,
+        "unit": "ml"
+      },
+      {
+        "item": "Mantequilla + 2 cdas AOVE",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "Harina de trigo",
+        "qty": 65,
+        "unit": "g"
+      },
+      {
+        "item": "Cebolleta muy picada (opcional)",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevos batidos + pan rallado o panko (rebozado)",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Nuez moscada, pimienta y sal (cuidado con el jamón)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Sofríe el jamón (y cebolleta si usas) 1 min en la mantequilla y AOVE; añade la harina y tuéstala 2–3 min removiendo para que no sepa a crudo.",
+      "Vierte la leche templada poco a poco sin dejar de remover con varillas durante 12–15 min hasta que la masa espese y se despegue sola de las paredes.",
+      "Pasa a una fuente, tapa con film a piel y refrigera mínimo 4 horas (mejor toda la noche).",
+      "Forma las croquetas, pásalas por huevo y pan rallado, y fríelas en aceite bien caliente (180 °C) en tandas pequeñas 2 min hasta dorar."
+    ],
+    "notes": "Se congelan de lujo ya rebozadas sobre una bandeja; así siempre tenéis croquetas caseras listas en 3 minutos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "huevos_rotos_jamon",
+    "name": "Huevos rotos con jamón ibérico",
+    "category": "Cenas",
+    "methods": [
+      "Air fryer",
+      "Sartén"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "egg",
+    "prepMin": 10,
+    "cookMin": 20,
+    "defaultDuration": 30,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cama de patatas panaderas/fritas, huevos camperos y jamón templado",
+    "ingredients": [
+      {
+        "item": "Patatas peladas en rodajas gruesas o bastones",
+        "qty": 450,
+        "unit": "g"
+      },
+      {
+        "item": "Huevos camperos L",
+        "qty": 3,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de jamón ibérico o serrano",
+        "qty": 80,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Sal en escamas y pizca de pimentón de la Vera",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Cocina las patatas con AOVE y sal en air fryer a 195 °C durante 18–20 min agitando a mitad (o fritas en sartén en dos tiempos para que queden tiernas dentro y crujientes fuera).",
+      "Fríe los huevos en AOVE bien caliente dejando las yemas completamente líquidas y los bordes con puntilla.",
+      "Coloca las patatas en fuente caliente, pon los huevos encima y reparte el jamón para que se temple con el calor residual.",
+      "Rompe las yemas en la mesa con cuchillo y tenedor justo antes de comer y termina con sal en escamas."
+    ],
+    "notes": "También quedan increíbles añadiendo un poco de chistorra salteada o pimientos de Padrón.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "patatas_bravas_caseras",
+    "name": "Patatas bravas con salsa brava casera",
+    "category": "Snacks",
+    "methods": [
+      "Air fryer",
+      "Sartén"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "chili",
+    "prepMin": 10,
+    "cookMin": 22,
+    "defaultDuration": 32,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Dados crujientes con auténtica salsa brava madrileña (sin tomate)",
+    "ingredients": [
+      {
+        "item": "Patatas en dados irregulares de 2–3 cm",
+        "qty": 500,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Harina de trigo (para la salsa brava)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Pimentón dulce + 0.5 cdta pimentón picante de la Vera",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Caldo de pollo o verduras",
+        "qty": 200,
+        "unit": "ml"
+      },
+      {
+        "item": "Cebolla pequeña picada, ajo y gotas de vinagre",
+        "qty": 0.5,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Seca las patatas y cocínalas con 1 cda de AOVE y sal en air fryer a 200 °C unos 20–22 min hasta que queden súper doradas y crujientes.",
+      "Para la salsa, pocha cebolla y ajo en 2 cdas de AOVE 6 min; añade la harina y tuéstala 1 min.",
+      "Retira del fuego, agrega ambos pimentones y vierte el caldo poco a poco batiendo; cuece 5 min, añade un toque de vinagre y tritura hasta dejarla fina y brillante.",
+      "Sirve las patatas bien calientes bañadas con la salsa brava (y un toque de alioli si os gusta mixto)."
+    ],
+    "notes": "Esta salsa brava tradicional sin tomate sabe exactamente a bar de tapas clásico y pica al punto que tú ajustes.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "salmorejo_cordobes",
+    "name": "Salmorejo cordobés cremoso",
+    "category": "Comidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "soup",
+    "prepMin": 12,
+    "cookMin": 0,
+    "defaultDuration": 12,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Emulsión aterciopelada de tomate maduro, pan, AOVE, jamón y huevo",
+    "ingredients": [
+      {
+        "item": "Tomates pera bien maduros",
+        "qty": 1000,
+        "unit": "g"
+      },
+      {
+        "item": "Pan blanco de miga densa (del día anterior)",
+        "qty": 180,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra suave",
+        "qty": 100,
+        "unit": "ml"
+      },
+      {
+        "item": "Diente de ajo sin el germen central",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Sal fina",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Jamón picado y 2 huevos duros (para coronar)",
+        "qty": 60,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Tritura los tomates troceados y cuélalos por un colador chino para eliminar pieles y pepitas.",
+      "Añade el pan troceado al tomate colado y deja remojar 10 min para que se ablande por completo.",
+      "Tritura a máxima potencia junto con el ajo y la sal; ve añadiendo el AOVE en hilo fino para emulsionar hasta que quede espeso y anaranjado brillante.",
+      "Enfría mínimo 2 horas en nevera y sirve con taquitos de jamón, huevo duro picado y un hilo de AOVE."
+    ],
+    "notes": "Quitar el germen del ajo evita que repita. Si quieres un toque más suave, usa solo medio diente de ajo.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "arroz_meloso_pollo",
+    "name": "Arroz meloso de pollo y setas",
+    "category": "Comidas",
+    "methods": [
+      "Olla",
+      "Sartén"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "rice",
+    "prepMin": 15,
+    "cookMin": 25,
+    "defaultDuration": 40,
+    "servings": 3,
+    "difficulty": "Media",
+    "tagline": "Grano suelto en caldo sabroso con sofrito casero, setas y romero",
+    "ingredients": [
+      {
+        "item": "Arroz redondo (bomba o senia)",
+        "qty": 240,
+        "unit": "g"
+      },
+      {
+        "item": "Contramuslos de pollo deshuesados en dados",
+        "qty": 300,
+        "unit": "g"
+      },
+      {
+        "item": "Setas variadas o champiñones laminados",
+        "qty": 180,
+        "unit": "g"
+      },
+      {
+        "item": "Caldo de pollo caliente (3 veces el arroz)",
+        "qty": 850,
+        "unit": "ml"
+      },
+      {
+        "item": "Tomate rallado + 0.5 cebolla + 2 dientes ajo",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Vino blanco seco",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "item": "Pimentón dulce, azafrán/colorante, AOVE y sal",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Dora bien el pollo salpimentado en una cazuela ancha con AOVE y retira; saltea las setas 3 min y retira.",
+      "Pocha cebolla y ajo 6 min, añade tomate rallado y pimentón y sofríe 4 min; desglasa con el vino blanco y deja evaporar el alcohol.",
+      "Reincorpora el pollo, nacara el arroz 1 min y añade el caldo caliente con azafrán.",
+      "Cuece 16–18 min a fuego medio (añadiendo las setas en los últimos 5 min) hasta que quede meloso; reposa 3 min y sirve."
+    ],
+    "notes": "Para arroz meloso la proporción es unas 3,5 partes de caldo caliente por 1 de arroz y comerlo recién hecho.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pollo_al_ajillo",
+    "name": "Pollo al ajillo tradicional",
+    "category": "Comidas",
+    "methods": [
+      "Sartén",
+      "Olla"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "meat",
+    "prepMin": 10,
+    "cookMin": 22,
+    "defaultDuration": 32,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Dorado y jugoso en salsita de ajo, vino blanco, laurel y perejil",
+    "ingredients": [
+      {
+        "item": "Pollo troceado (muslos y contramuslos)",
+        "qty": 600,
+        "unit": "g"
+      },
+      {
+        "item": "Dientes de ajo con piel ligeramente aplastados",
+        "qty": 7,
+        "unit": "ud"
+      },
+      {
+        "item": "Vino blanco seco",
+        "qty": 120,
+        "unit": "ml"
+      },
+      {
+        "item": "Caldo de pollo o agua",
+        "qty": 80,
+        "unit": "ml"
+      },
+      {
+        "item": "Hoja de laurel, tomillo o romero y perejil fresco",
+        "qty": 1,
+        "unit": "hoja"
+      },
+      {
+        "item": "Aceite de oliva virgen extra, sal y pimienta",
+        "qty": 3,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Dora los ajos con piel a fuego medio en el AOVE hasta que perfumen y retíralos para que no se quemen.",
+      "Sube el fuego y dora muy bien los trozos de pollo salpimentados por todas sus caras (8–10 min).",
+      "Devuelve los ajos, añade el laurel y vierte el vino blanco; deja hervir 2 min para evaporar el alcohol.",
+      "Agrega el caldo, baja el fuego y guisa 10–12 min hasta que la salsa reduzca y brille; espolvorea perejil y sirve con patatas."
+    ],
+    "notes": "Aplastar los ajos con piel perfuma toda la salsa sin dejar sabor amargo; obligatorio tener pan cerca.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "salsa_alioli_brava",
+    "name": "Alioli suave casero (en 1 minuto)",
+    "category": "Salsas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "bowl",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Cremoso, no se corta y perfecto para bravas, arroces y carne",
+    "ingredients": [
+      {
+        "item": "Huevo a temperatura ambiente (o 70 ml leche para lactonesa)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de girasol o oliva suave",
+        "qty": 180,
+        "unit": "ml"
+      },
+      {
+        "item": "Diente de ajo pequeño sin germen",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Zumo de limón o vinagre suave",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Sal fina",
+        "qty": 0.5,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Pon en el vaso de la batidora el huevo, la sal, el limón, el ajo troceado y encima el aceite.",
+      "Apoya la batidora completamente en el fondo sin moverla y bate a velocidad media 10–15 segundos hasta que empiece a emulsionar blanco.",
+      "Sube y baja suavemente el brazo de la batidora 5 segundos hasta integrar todo el aceite en una crema firme."
+    ],
+    "notes": "Si lo prefieres aún más suave o sin huevo crudo, sustituye el huevo por 70 ml de leche entera fría.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "torrijas_caramelizadas",
+    "name": "Torrijas caramelizadas de leche y canela",
+    "category": "Postres",
+    "methods": [
+      "Sartén",
+      "Air fryer"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "bread",
+    "prepMin": 15,
+    "cookMin": 12,
+    "defaultDuration": 27,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Brioche empapado en leche infusionada con costra crujiente de canela",
+    "ingredients": [
+      {
+        "item": "Rebanadas gruesas de pan de torrijas o brioche",
+        "qty": 6,
+        "unit": "ud"
+      },
+      {
+        "item": "Leche entera",
+        "qty": 500,
+        "unit": "ml"
+      },
+      {
+        "item": "Azúcar (mitad para la leche, mitad para rebozar)",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Huevos M batidos",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Rama de canela, piel de limón y piel de naranja",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Canela molida y aceite suave o mantequilla",
+        "qty": 1,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Calienta la leche con 50 g de azúcar, la rama de canela y las pieles cítricas sin parte blanca; apaga al hervir y deja templar 15 min.",
+      "Cuela la leche y empapa las rebanadas de pan 1–2 min por cada lado hasta que estén bien jugosas.",
+      "Pásalas por huevo batido y dóralas en sartén con aceite suave o mantequilla 2 min por lado (o en air fryer 8 min a 190 °C pinceladas con mantequilla).",
+      "Reboza aún calientes en mezcla de azúcar y canela molida."
+    ],
+    "notes": "Con pan brioche grueso y doradas a la mantequilla quedan jugosas como un flan por dentro y nada aceitosas.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "arroz_con_leche_cremoso",
+    "name": "Arroz con leche cremoso con canela",
+    "category": "Postres",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "bowl",
+    "prepMin": 5,
+    "cookMin": 40,
+    "defaultDuration": 45,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Cocción lenta al estilo tradicional con toque de limón, mantequilla y canela",
+    "ingredients": [
+      {
+        "item": "Arroz redondo",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Leche entera",
+        "qty": 1000,
+        "unit": "ml"
+      },
+      {
+        "item": "Azúcar blanco",
+        "qty": 85,
+        "unit": "g"
+      },
+      {
+        "item": "Mantequilla sin sal",
+        "qty": 20,
+        "unit": "g"
+      },
+      {
+        "item": "Rama de canela y piel de medio limón",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Canela molida para espolvorear y pizca de sal",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Lava el arroz bajo el grifo 15 seg y ponlo en una olla con la leche, la rama de canela, la piel de limón y una pizquita de sal.",
+      "Lleva casi a ebullición y baja al mínimo; cuece 35–40 min removiendo a menudo para que suelte el almidón sin pegarse.",
+      "Cuando el grano esté muy tierno y la leche cremosa, retira canela y limón, añade el azúcar y cuece 5 min más.",
+      "Apaga el fuego, integra la mantequilla para dar brillo, reparte en cuencos, deja enfriar y espolvorea canela (o quema azúcar con soplete)."
+    ],
+    "notes": "Apágalo cuando aún se vea un poquito caldoso: al enfriar en la nevera espesa justo al punto perfecto.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "flan_huevo_casero",
+    "name": "Flan de huevo casero al caramelo",
+    "category": "Postres",
+    "methods": [
+      "Horno",
+      "Air fryer"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "cake",
+    "prepMin": 10,
+    "cookMin": 35,
+    "defaultDuration": 45,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Textura fina sin agujeros con caramelo dorado y vainilla",
+    "ingredients": [
+      {
+        "item": "Huevos M",
+        "qty": 4,
+        "unit": "ud"
+      },
+      {
+        "item": "Leche entera",
+        "qty": 500,
+        "unit": "ml"
+      },
+      {
+        "item": "Azúcar (para el flan)",
+        "qty": 90,
+        "unit": "g"
+      },
+      {
+        "item": "Azúcar + 2 cdas agua (para el caramelo)",
+        "qty": 80,
+        "unit": "g"
+      },
+      {
+        "item": "Esencia de vainilla o ralladura de limón",
+        "qty": 1,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Haz el caramelo calentando los 80 g de azúcar con el agua sin remover hasta que tome color ámbar y repártelo en el fondo de la flanera.",
+      "Mezcla los huevos con el azúcar, la vainilla y la leche con varillas suaves sin meter espuma; cuela la mezcla sobre el molde caramelizado.",
+      "Cocina al baño María en el horno a 165 °C unos 35–40 min (o tapado con aluminio en air fryer a 150 °C unos 25–30 min) hasta que cuaje.",
+      "Deja enfriar por completo y refrigera mínimo 4 horas antes de desmoldar."
+    ],
+    "notes": "No batir fuerte ni pasar de 165 °C es el secreto para que quede liso como seda y sin burbujas.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "leche_frita_casera",
+    "name": "Leche frita crujiente con canela",
+    "category": "Postres",
+    "methods": [
+      "Olla",
+      "Sartén"
+    ],
+    "color": "#9D174D",
+    "color2": "#500724",
+    "icon": "cookie",
+    "prepMin": 20,
+    "cookMin": 15,
+    "defaultDuration": 35,
+    "servings": 6,
+    "difficulty": "Media",
+    "tagline": "Bocaditos cremosos por dentro y dorados en azúcar y canela",
+    "ingredients": [
+      {
+        "item": "Leche entera",
+        "qty": 500,
+        "unit": "ml"
+      },
+      {
+        "item": "Maicena",
+        "qty": 65,
+        "unit": "g"
+      },
+      {
+        "item": "Azúcar (crema + rebozado final)",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Rama de canela y piel de limón",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Harina + 1 huevo batido (para rebozar)",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Canela molida y aceite suave para freír",
+        "qty": 1,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Disuelve la maicena en 100 ml de leche fría; calienta el resto de leche con 70 g de azúcar, canela y piel de limón.",
+      "Cuela la leche aromatizada sobre la maicena disuelta y cuece a fuego medio sin dejar de remover hasta obtener una crema muy espesa.",
+      "Extiende en un táper engrasado (2 cm de grosor), tapa a piel y refrigera mínimo 4 horas hasta que cuaje firme.",
+      "Corta en cuadrados, pasa por harina y huevo batido, fríe 1 min por lado en aceite caliente y reboza en azúcar con canela."
+    ],
+    "notes": "Postre tradicional infalible en toda Castilla, La Rioja y Extremadura. Recién hecha templadita vuela del plato.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tinto_de_verano_casero",
+    "name": "Tinto de verano casero con limón",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#9D174D",
+    "color2": "#500724",
+    "icon": "coffee",
+    "prepMin": 3,
+    "cookMin": 0,
+    "defaultDuration": 3,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Refrescante, con vino tinto joven (mejor un Rioja), gaseosa y cítricos",
+    "ingredients": [
+      {
+        "item": "Vino tinto joven frío (ej. Rioja o manchego)",
+        "qty": 250,
+        "unit": "ml"
+      },
+      {
+        "item": "Refresco de limón o gaseosa muy fría",
+        "qty": 250,
+        "unit": "ml"
+      },
+      {
+        "item": "Vermut rojo (opcional, toque de bar)",
+        "qty": 30,
+        "unit": "ml"
+      },
+      {
+        "item": "Rodajas de limón y naranja",
+        "qty": 4,
+        "unit": "ud"
+      },
+      {
+        "item": "Hielo grande abundante",
+        "qty": 8,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Llena dos copas anchas o vasos de tubo con mucho hielo para que no se agüe.",
+      "Añade las rodajas de limón y naranja y el chorrito opcional de vermut rojo.",
+      "Vierte primero el vino tinto frío y completa con el refresco de limón o gaseosa; da media vuelta suave con cuchara."
+    ],
+    "notes": "El chorrito de vermut rojo es el truco de terraza española que le da cuerpo y aroma.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "sangria_frutas_casera",
+    "name": "Sangría española de frutas y canela",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#9D174D",
+    "color2": "#500724",
+    "icon": "coffee",
+    "prepMin": 10,
+    "cookMin": 0,
+    "defaultDuration": 10,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Jarra aromática con melocotón, manzana, naranja, canela y tinto",
+    "ingredients": [
+      {
+        "item": "Vino tinto joven afrutado",
+        "qty": 750,
+        "unit": "ml"
+      },
+      {
+        "item": "Zumo de naranja natural recién exprimido",
+        "qty": 150,
+        "unit": "ml"
+      },
+      {
+        "item": "Refresco de naranja o limón (al servir)",
+        "qty": 200,
+        "unit": "ml"
+      },
+      {
+        "item": "Melocotón, manzana y naranja troceados",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Azúcar y 1 rama de canela",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Chorro de brandy o Cointreau (opcional) y hielo",
+        "qty": 30,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Disuelve el azúcar en el zumo de naranja templado o en el chorro de licor.",
+      "Coloca la fruta troceada y la rama de canela en una jarra grande, vierte el zumo y el vino tinto y deja macerar en nevera 1–2 horas.",
+      "Justo antes de servir añade abundante hielo y el refresco frío para mantener la chispa."
+    ],
+    "notes": "Macerar la fruta mínimo una hora en nevera marca la diferencia entre una sangría normal y una inolvidable.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "agua_de_valencia",
+    "name": "Agua de Valencia (cava y naranja natural)",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "coffee",
+    "prepMin": 8,
+    "cookMin": 0,
+    "defaultDuration": 8,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Cóctel mediterráneo chispeante para noches especiales",
+    "ingredients": [
+      {
+        "item": "Zumo de naranja natural colado y muy frío",
+        "qty": 300,
+        "unit": "ml"
+      },
+      {
+        "item": "Cava brut muy frío",
+        "qty": 300,
+        "unit": "ml"
+      },
+      {
+        "item": "Ginebra",
+        "qty": 45,
+        "unit": "ml"
+      },
+      {
+        "item": "Vodka (o Cointreau si se prefiere más cítrico)",
+        "qty": 45,
+        "unit": "ml"
+      },
+      {
+        "item": "Azúcar al gusto y piel de naranja",
+        "qty": 2,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Mezcla en una jarra fría el zumo de naranja colado con el azúcar hasta disolverlo por completo.",
+      "Añade la ginebra y el vodka (o Cointreau) y remueve suave.",
+      "Incorpora el cava despacio inclinando la jarra para conservar la burbuja, enfría con hielo o sirve en copas heladas con piel de naranja."
+    ],
+    "notes": "Pruébalo también en versión sin alcohol sustituyendo el cava y licores por agua con gas + un toque de granadina.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "cafe_bombon_iced",
+    "name": "Café bombón helado con leche condensada",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#7C2D12",
+    "color2": "#431407",
+    "icon": "coffee",
+    "prepMin": 4,
+    "cookMin": 0,
+    "defaultDuration": 4,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Capas bonitas de leche condensada, espresso recién hecho y hielo",
+    "ingredients": [
+      {
+        "item": "Leche condensada",
+        "qty": 35,
+        "unit": "ml"
+      },
+      {
+        "item": "Café espresso doble o café fuerte",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "item": "Leche fría espumada (opcional, para versión latte)",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "item": "Cubitos de hielo y pizca de canela",
+        "qty": 4,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Vierte la leche condensada en el fondo de un vaso de cristal transparente.",
+      "Añade los cubitos de hielo con cuidado encima para mantener las capas separadas.",
+      "Vierte lentamente el café espresso sobre el hielo (y la espuma de leche si te apetece versión iced latte) y sirve con cucharilla larga."
+    ],
+    "notes": "Muy típico en toda la zona de Levante y Albacete; el contraste del café caliente cayendo sobre el hielo y la leche condensada es top.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "batido_lotus_cremoso",
+    "name": "Batido cremoso de galleta Lotus Biscoff",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Milkshake de helado de vainilla, galletas caramelizadas y nata",
+    "ingredients": [
+      {
+        "item": "Helado de vainilla cremoso",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Leche muy fría",
+        "qty": 220,
+        "unit": "ml"
+      },
+      {
+        "item": "Galletas Lotus Biscoff (guarda 2 para decorar)",
+        "qty": 6,
+        "unit": "ud"
+      },
+      {
+        "item": "Crema de galleta Lotus (opcional)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Nata montada para coronar (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Tritura en batidora la leche fría, el helado de vainilla, 4 galletas Lotus y la cucharada de crema hasta obtener un batido espeso y espumoso.",
+      "Sirve en vasos fríos (puedes decorar las paredes del vaso con crema Lotus templada 10 seg en microondas).",
+      "Corona con nata montada y las galletas restantes desmigadas por encima."
+    ],
+    "notes": "Mismo truco sirve con galletas Oreo o con una cucharada de tu Nocilla casera sin aceite.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "horchata_mexicana",
+    "name": "Horchata mexicana de arroz y canela",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "coffee",
+    "prepMin": 15,
+    "cookMin": 0,
+    "defaultDuration": 15,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Dulce, especiada y súper cremosa con arroz, canela, vainilla y leche",
+    "ingredients": [
+      {
+        "item": "Arroz blanco de grano largo o redondo (lavado)",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "Ramas de canela",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Agua (para remojar y licuar)",
+        "qty": 750,
+        "unit": "ml"
+      },
+      {
+        "item": "Leche evaporada (o leche entera)",
+        "qty": 200,
+        "unit": "ml"
+      },
+      {
+        "item": "Leche condensada (ajustar dulzor al gusto)",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Esencia de vainilla",
+        "qty": 1.5,
+        "unit": "cdta"
+      },
+      {
+        "item": "Hielo abundante y canela molida para servir",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Lava bien el arroz y déjalo en remojo con las ramas de canela y 400 ml de agua tibia durante al menos 3 horas (mejor toda la noche en nevera).",
+      "Licúa el arroz junto con las ramas de canela y el agua del remojo a máxima potencia 1–2 min hasta triturar muy fino.",
+      "Cuela la mezcla dos veces usando un colador fino o gasa/tela de queso para que quede completamente sedosa y sin arenilla.",
+      "Añade el resto del agua fría, la leche evaporada, la leche condensada y la vainilla; mezcla bien y sirve con mucho hielo y canela espolvoreada."
+    ],
+    "notes": "Remueve siempre antes de servir porque el almidón natural del arroz tiende a asentarse en el fondo de la jarra.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "horchata_chufa_espanola",
+    "name": "Horchata de chufa valenciana (española)",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "coffee",
+    "prepMin": 20,
+    "cookMin": 0,
+    "defaultDuration": 20,
+    "servings": 4,
+    "difficulty": "Media",
+    "tagline": "Auténtica horchata española de chufa fresca, dulce y helada",
+    "ingredients": [
+      {
+        "item": "Chufas secas (bien lavadas)",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Agua muy fría",
+        "qty": 1000,
+        "unit": "ml"
+      },
+      {
+        "item": "Azúcar blanco (ajustar al gusto)",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Piel de medio limón (solo parte amarilla, opcional)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Pizca de canela molida (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Lava muy bien las chufas y déjalas en remojo cubiertas de agua en la nevera durante 24 horas, cambiando el agua al menos una vez.",
+      "Escurre y enjuaga las chufas hidratadas; tritúralas en batidora potente con 400 ml de agua muy fría hasta obtener una pasta espesa.",
+      "Añade los 600 ml de agua fría restantes (y la piel de limón si usas), deja reposar 20 min en nevera y cuela exprimiendo con fuerza a través de una bolsa de leches vegetales o paño limpio.",
+      "Disuelve el azúcar en el líquido colado y guarda en la nevera hasta que esté helada (casi granizada); sirve sin hielo para no aguarla."
+    ],
+    "notes": "Al ser 100 % natural sin conservantes, consúmela en 2–3 días bien fría. Ideal acompañada de fartons o bizcochos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "limonada_hierbabuena_casera",
+    "name": "Limonada fresca de lima y hierbabuena",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "coffee",
+    "prepMin": 6,
+    "cookMin": 0,
+    "defaultDuration": 6,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cítrica, vibrante y súper refrescante estilo restaurante",
+    "ingredients": [
+      {
+        "item": "Limones o limas frescas (zumo recién exprimido)",
+        "qty": 3,
+        "unit": "ud"
+      },
+      {
+        "item": "Agua fría (sin gas o con gas)",
+        "qty": 500,
+        "unit": "ml"
+      },
+      {
+        "item": "Hojas frescas de hierbabuena o menta",
+        "qty": 12,
+        "unit": "hojas"
+      },
+      {
+        "item": "Azúcar o miel al gusto",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Hielo abundante",
+        "qty": 10,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Disuelve el azúcar o la miel en un chorrito de agua templada para que no quede granulado en el fondo.",
+      "Tritura 10 segundos en batidora el zumo de limón/lima, el agua fría, el almíbar, las hojas de hierbabuena y el hielo (o mezcla directamente en jarra machacando suave la menta).",
+      "Cuela si prefieres sin trocitos de hoja y sirve bien fría con una rodaja de lima."
+    ],
+    "notes": "Si la licúas 5 segundos con hielo y hierbabuena queda verde brillante, espumosa y con aroma brutal.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "agua_de_jamaica",
+    "name": "Agua fresca de jamaica (flor de hibisco)",
+    "category": "Bebidas",
+    "methods": [
+      "Olla",
+      "Sin fuego"
+    ],
+    "color": "#9D174D",
+    "color2": "#500724",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 10,
+    "defaultDuration": 15,
+    "servings": 4,
+    "difficulty": "Fácil",
+    "tagline": "Infusión fría rubí con toque ácido, canela y zumo de lima",
+    "ingredients": [
+      {
+        "item": "Flores secas de jamaica (hibisco)",
+        "qty": 50,
+        "unit": "g"
+      },
+      {
+        "item": "Agua (mitad para infusionar, mitad fría)",
+        "qty": 1200,
+        "unit": "ml"
+      },
+      {
+        "item": "Azúcar o miel al gusto",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "Rama de canela (opcional)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Zumo de media lima y hielo abundante",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Enjuaga brevemente las flores de jamaica y ponlas en un cazo con 500 ml de agua y la rama de canela.",
+      "Hierve 5 min a fuego medio, apaga y deja reposar 10 min para extraer todo el color y sabor.",
+      "Cuela el concentrado sobre una jarra, disuelve el azúcar en caliente y completa con los 700 ml de agua muy fría y un chorrito de lima.",
+      "Sirve en vasos con mucho hielo."
+    ],
+    "notes": "El toque de canela y unas gotas de lima al final elevan el agua de jamaica a otro nivel.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "mojito_sin_alcohol",
+    "name": "Mojito sin alcohol (Virgin Mojito)",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#0F766E",
+    "color2": "#115E59",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Lima machacada, hierbabuena fresca, azúcar moreno y burbujas",
+    "ingredients": [
+      {
+        "item": "Limas frescas cortadas en cuartos",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Hojas frescas de hierbabuena",
+        "qty": 16,
+        "unit": "hojas"
+      },
+      {
+        "item": "Azúcar moreno",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Agua con gas, soda o refresco de lima-limón",
+        "qty": 400,
+        "unit": "ml"
+      },
+      {
+        "item": "Hielo picado abundante",
+        "qty": 200,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Reparte los cuartos de lima y el azúcar moreno en dos vasos altos y machaca suavemente con mortero para sacar el jugo sin destrozar la cáscara.",
+      "Da una palmada a las hojas de hierbabuena entre las manos para liberar su aceite esencial y añádelas al vaso.",
+      "Llena los vasos hasta arriba de hielo picado, completa con agua con gas o soda y remueve de abajo hacia arriba."
+    ],
+    "notes": "No tritures la hierbabuena con el mortero porque amarga; basta con presionarla suave. Puedes añadir fresas o mango machacado para variar.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pina_colada_casera",
+    "name": "Piña colada cremosa (con o sin alcohol)",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Batido tropical helado de piña dulce y leche de coco",
+    "ingredients": [
+      {
+        "item": "Piña natural congelada (o en su jugo bien fría)",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Leche o crema de coco fría",
+        "qty": 160,
+        "unit": "ml"
+      },
+      {
+        "item": "Zumo de piña frío",
+        "qty": 150,
+        "unit": "ml"
+      },
+      {
+        "item": "Ron blanco (opcional; omitir para 0,0)",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "item": "Hielo y chorrito de zumo de lima",
+        "qty": 6,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Pon la piña troceada, la leche de coco, el zumo de piña, el hielo y el ron opcional en la batidora.",
+      "Tritura a alta velocidad 30–40 segundos hasta que quede una textura cremosa tipo sorbete.",
+      "Sirve en copas frías decorando con un triangulito de piña."
+    ],
+    "notes": "Si usas piña congelada casi no necesitas hielo y el sabor queda súper concentrado y cremoso.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "smoothie_mango_cremoso",
+    "name": "Smoothie cremoso de mango y lima",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Textura aterciopelada de mango maduro, yogur griego y toque cítrico",
+    "ingredients": [
+      {
+        "item": "Mango maduro en cubos (fresco o congelado)",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Yogur griego natural frío",
+        "qty": 125,
+        "unit": "g"
+      },
+      {
+        "item": "Leche, bebida vegetal o zumo de naranja",
+        "qty": 150,
+        "unit": "ml"
+      },
+      {
+        "item": "Miel o sirope al gusto",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Unas gotas de lima y hielo",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Coloca todos los ingredientes en el vaso de la batidora.",
+      "Tritura 30 segundos hasta lograr una crema lisa y fría; ajusta con un poco más de leche si lo quieres más ligero.",
+      "Sirve inmediatamente bien frío."
+    ],
+    "notes": "Con una pizca de cardamomo molido se convierte en un Mango Lassi de restaurante indio.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "batido_fresa_platano",
+    "name": "Batido clásico de fresa y plátano",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#9D174D",
+    "color2": "#500724",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Dulce natural, suave y perfecto para desayuno o merienda",
+    "ingredients": [
+      {
+        "item": "Fresas limpias (frescas o congeladas)",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Plátano maduro",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Leche entera o bebida vegetal muy fría",
+        "qty": 300,
+        "unit": "ml"
+      },
+      {
+        "item": "Yogur natural o 1 bola de helado de vainilla (opcional)",
+        "qty": 60,
+        "unit": "g"
+      },
+      {
+        "item": "Esencia de vainilla",
+        "qty": 0.5,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Lava y corta las fresas quitando las hojas verdes y trocea el plátano.",
+      "Tritura todo junto con la leche fría y la vainilla durante 30–40 segundos hasta que espume y quede sin grumos.",
+      "Sirve recién hecho en vasos fríos."
+    ],
+    "notes": "Si congelas el plátano en rodajas la noche anterior, sale con textura de milkshake sin añadir azúcar.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "frappe_cafe_caramelo",
+    "name": "Frappé de café y caramelo (estilo cafetería)",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#7C2D12",
+    "color2": "#431407",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Café helado cremoso batido con hielo, caramelo y nube de nata",
+    "ingredients": [
+      {
+        "item": "Café espresso doble frío (o 2 cdtas café soluble)",
+        "qty": 60,
+        "unit": "ml"
+      },
+      {
+        "item": "Leche fría (o bebida de avena)",
+        "qty": 150,
+        "unit": "ml"
+      },
+      {
+        "item": "Sirope de caramelo (o 1.5 cdas azúcar moreno)",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Cubitos de hielo",
+        "qty": 8,
+        "unit": "ud"
+      },
+      {
+        "item": "Nata montada para coronar (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Pon en la batidora el café frío, la leche, 1.5 cdas de caramelo y el hielo.",
+      "Tritura a potencia alta 25–30 segundos hasta que el hielo quede fino y el frappé espumoso.",
+      "Decora las paredes del vaso con un hilo de caramelo, vierte el frappé y corona con nata montada."
+    ],
+    "notes": "Añade una bola pequeña de helado de vainilla antes de batir si lo quieres aún más espeso y cremoso.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "matcha_latte_helado",
+    "name": "Iced Matcha Latte con vainilla",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "coffee",
+    "prepMin": 4,
+    "cookMin": 0,
+    "defaultDuration": 4,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Té matcha suave en capas sobre leche fría con toque de vainilla",
+    "ingredients": [
+      {
+        "item": "Té matcha en polvo de buena calidad",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Agua caliente (no hirviendo, ~75 °C)",
+        "qty": 50,
+        "unit": "ml"
+      },
+      {
+        "item": "Leche fría o bebida de avena",
+        "qty": 180,
+        "unit": "ml"
+      },
+      {
+        "item": "Sirope de vainilla, miel o azúcar al gusto",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Cubitos de hielo",
+        "qty": 5,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Tamiza el té matcha en un cuenco o taza pequeña para evitar grumos y añade el agua caliente.",
+      "Bate enérgicamente en zig-zag con espumador de mano o batidor de bambú hasta que quede verde brillante con espuma fina.",
+      "Llena un vaso con hielo, añade el endulzante y la leche fría, y vierte lentamente el matcha por encima para formar el degradado."
+    ],
+    "notes": "Con bebida de avena queda súper dulce y cremoso; no uses agua hirviendo para que el matcha no amargue.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "chai_latte_especiado",
+    "name": "Chai Latte especiado (caliente o con hielo)",
+    "category": "Bebidas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 8,
+    "defaultDuration": 13,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Té negro aromático con canela, cardamomo, jengibre y leche espumada",
+    "ingredients": [
+      {
+        "item": "Agua",
+        "qty": 200,
+        "unit": "ml"
+      },
+      {
+        "item": "Leche entera o bebida de avena",
+        "qty": 300,
+        "unit": "ml"
+      },
+      {
+        "item": "Bolsitas de té negro (o 2 cdtas en hebra)",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Rama de canela + 3 vainas cardamomo machacadas + 2 clavos",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Jengibre fresco (2 rodajas) o 0.5 cdta en polvo",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Miel o azúcar moreno al gusto",
+        "qty": 2,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Pon el agua con todas las especias en un cazo y hierve suavemente 5 min para aromatizar bien.",
+      "Añade el té negro y deja infusionar 3 min; incorpora la leche y el azúcar o miel y calienta sin hervir fuerte.",
+      "Cuela en dos tazas y espuma un poco por encima con canela molida (o déjalo enfriar y sírvelo sobre hielo para Iced Chai Latte)."
+    ],
+    "notes": "Queda espectacular en tardes frías de invierno y también helado en verano; si tienes anís estrellado, pon media estrella.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "chocolate_a_la_taza",
+    "name": "Chocolate a la taza espeso español",
+    "category": "Bebidas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#7C2D12",
+    "color2": "#431407",
+    "icon": "coffee",
+    "prepMin": 3,
+    "cookMin": 8,
+    "defaultDuration": 11,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Brillante, intenso y espeso al punto exacto para mojar churros",
+    "ingredients": [
+      {
+        "item": "Leche entera",
+        "qty": 400,
+        "unit": "ml"
+      },
+      {
+        "item": "Chocolate negro 55–70 % troceado",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Maicena (ajustar espesor)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Azúcar al gusto (opcional según el chocolate)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Pizca de sal y opcional pizca de canela",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Disuelve bien la maicena en 60 ml de la leche fría para que no haga grumos.",
+      "Calienta el resto de la leche con el azúcar y la pizca de sal; cuando humee, añade el chocolate troceado y remueve hasta fundir por completo.",
+      "Agrega la maicena disuelta y cuece a fuego medio-bajo 3–4 min sin dejar de remover con varillas hasta que espese y brille.",
+      "Sirve bien caliente en tazas."
+    ],
+    "notes": "Una pizca diminuta de sal potencia muchísimo el sabor del cacao sin notarse salado.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "granizado_limon_casero",
+    "name": "Granizado de limón natural",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "coffee",
+    "prepMin": 6,
+    "cookMin": 0,
+    "defaultDuration": 6,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Clásico helado de terraza española en 5 minutos con batidora",
+    "ingredients": [
+      {
+        "item": "Zumo de limón recién exprimido",
+        "qty": 120,
+        "unit": "ml"
+      },
+      {
+        "item": "Ralladura de medio limón (solo parte amarilla)",
+        "qty": 0.5,
+        "unit": "cdta"
+      },
+      {
+        "item": "Agua muy fría",
+        "qty": 120,
+        "unit": "ml"
+      },
+      {
+        "item": "Azúcar blanco",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "Cubitos de hielo",
+        "qty": 300,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Disuelve el azúcar con el zumo de limón, el agua fría y la ralladura.",
+      "Añade todo el hielo en una batidora potente y tritura a pulsos hasta conseguir textura de nieve fina uniforme.",
+      "Sirve al instante con pajita ancha o cucharilla."
+    ],
+    "notes": "También puedes congelar la mezcla sin hielo en un táper plano y rasparla con un tenedor cada 45 min para un granizado tradicional.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "batido_oreo_clasico",
+    "name": "Batido cremoso de Oreo y vainilla",
+    "category": "Bebidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#475569",
+    "color2": "#1E293B",
+    "icon": "coffee",
+    "prepMin": 5,
+    "cookMin": 0,
+    "defaultDuration": 5,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Milkshake de galletas Oreo, helado de vainilla y trocitos crujientes",
+    "ingredients": [
+      {
+        "item": "Helado de vainilla (o nata)",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Leche entera muy fría",
+        "qty": 220,
+        "unit": "ml"
+      },
+      {
+        "item": "Galletas Oreo (guarda 2 para trocear encima)",
+        "qty": 8,
+        "unit": "ud"
+      },
+      {
+        "item": "Nata montada y sirope de chocolate (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Tritura la leche fría, el helado y 6 galletas Oreo durante 20 segundos (sin pasarte para que queden motitas crujientes).",
+      "Sirve en vasos fríos decorados con un poco de sirope de chocolate.",
+      "Corona con nata montada y las 2 Oreo restantes partidas por encima."
+    ],
+    "notes": "Si lo prefieres menos dulce, cambia 2 cucharadas de helado por hielo o añade un poquito más de leche fría.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "quesadillas_pollo_queso_10m",
+    "name": "Quesadillas crujientes de pollo y queso",
+    "category": "Cenas",
+    "methods": [
+      "Sartén",
+      "Plancha"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "taco",
+    "prepMin": 4,
+    "cookMin": 6,
+    "defaultDuration": 10,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Lista en 10 min: tortilla dorada, queso fundido, pollo y toque picante",
+    "ingredients": [
+      {
+        "item": "Tortillas de trigo medianas",
+        "qty": 4,
+        "unit": "ud"
+      },
+      {
+        "item": "Queso rallado para fundir (mozzarella/cheddar)",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Pollo cocido/asado desmigado o pechuga de pavo en tiras",
+        "qty": 160,
+        "unit": "g"
+      },
+      {
+        "item": "Maíz dulce o pimiento picado (opcional)",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Orégano, pimentón y unas gotas de salsa picante",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Reparte queso, pollo, maíz y especias sobre la mitad de cada tortilla y dóblalas en media luna.",
+      "Tuéstalas en sartén seca a fuego medio 2–3 min por cada lado presionando suave con la espátula hasta que doren y el queso se derrita.",
+      "Corta en triángulos y sirve con guacamole, yogur o salsa rosada."
+    ],
+    "notes": "Si tienes pollo sobrante del día anterior o latas de atún, te salva la cena en 7 minutos exactos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pizzadilla_sarten_8m",
+    "name": "Pizzadilla exprés en sartén (o air fryer)",
+    "category": "Cenas",
+    "methods": [
+      "Sartén",
+      "Air fryer"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "pizza",
+    "prepMin": 3,
+    "cookMin": 6,
+    "defaultDuration": 9,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Antojo de pizza en 9 min usando tortilla de trigo como base fina",
+    "ingredients": [
+      {
+        "item": "Tortilla de trigo grande",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomate frito o salsa marinara",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Mozzarella rallada",
+        "qty": 70,
+        "unit": "g"
+      },
+      {
+        "item": "Pepperoni, jamón york o atún",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Orégano seco y pizca de ajo en polvo",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Extiende el tomate sobre la tortilla dejando 1 cm de borde, reparte la mozzarella, los toppings y el orégano.",
+      "Cocina en air fryer a 195 °C durante 5–6 min (o en sartén tapada a fuego medio-bajo 5 min) hasta que el borde esté crujiente y el queso burbujee.",
+      "Corta en 4 porciones y come al momento."
+    ],
+    "notes": "Si pones dos tortillas con queso entre medias haces una base rellena de queso súper crujiente.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pasta_ajo_aceite_gambas",
+    "name": "Espaguetis al ajillo con gambas (12 min)",
+    "category": "Comidas",
+    "methods": [
+      "Olla",
+      "Sartén"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "pasta",
+    "prepMin": 3,
+    "cookMin": 10,
+    "defaultDuration": 13,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Aglio e olio con gambas jugosas, guindilla y perejil fresco",
+    "ingredients": [
+      {
+        "item": "Espaguetis o tallarines",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Gambas peladas (frescas o descongeladas)",
+        "qty": 180,
+        "unit": "g"
+      },
+      {
+        "item": "Dientes de ajo laminados",
+        "qty": 3,
+        "unit": "ud"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Guindilla cayena (opcional), perejil y zumo de limón",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Cuece la pasta en agua con sal al dente (8–9 min) y reserva medio vaso del agua de cocción.",
+      "Mientras termina la pasta, dora suavemente el ajo laminado y la cayena en el AOVE; sube el fuego y saltea las gambas 90 segundos hasta que cambien de color.",
+      "Vuelca la pasta escurrida en la sartén con un chorrito del agua de cocción, perejil y unas gotas de limón; saltea 1 min y sirve."
+    ],
+    "notes": "Sin gambas es un aglio e olio clásico igual de brutal; añade parmesano si va sin marisco.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pasta_pesto_burrata_cherry",
+    "name": "Pasta al pesto con tomatitos cherry",
+    "category": "Comidas",
+    "methods": [
+      "Olla"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "pasta",
+    "prepMin": 3,
+    "cookMin": 10,
+    "defaultDuration": 13,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cero complicaciones: pasta al dente, pesto verde, cherrys y queso fresco",
+    "ingredients": [
+      {
+        "item": "Pasta corta o espaguetis",
+        "qty": 200,
+        "unit": "g"
+      },
+      {
+        "item": "Salsa pesto genovés",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Tomates cherry partidos por la mitad",
+        "qty": 120,
+        "unit": "g"
+      },
+      {
+        "item": "Burrata, mozzarella fresca o parmesano",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Pimienta negra recién molida",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Cuece la pasta al dente en agua con sal y guarda 3 cucharadas del agua de cocción.",
+      "En la misma olla ya escurrida y fuera del fuego, mezcla el pesto con el agua reservada para aligerarlo y añade la pasta.",
+      "Incorpora los tomates cherry, la burrata o mozzarella rota con las manos y pimienta negra."
+    ],
+    "notes": "Nunca cocines el pesto al fuego directo porque pierde el verde vivo; el calor de la pasta basta.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "noodles_soja_huevo_10m",
+    "name": "Fideos salteados con soja y huevo (10 min)",
+    "category": "Cenas",
+    "methods": [
+      "Olla",
+      "Sartén"
+    ],
+    "color": "#7C2D12",
+    "color2": "#431407",
+    "icon": "bowl",
+    "prepMin": 3,
+    "cookMin": 7,
+    "defaultDuration": 10,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Noodles rápidos tipo callejero con salsa de soja, ajo, miel y huevo",
+    "ingredients": [
+      {
+        "item": "Fideos asiáticos rápidos o noodles de ramen (sin sobre)",
+        "qty": 100,
+        "unit": "g"
+      },
+      {
+        "item": "Huevo M",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Salsa de soja",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Miel o azúcar moreno",
+        "qty": 1,
+        "unit": "cdta"
+      },
+      {
+        "item": "Diente de ajo picado, sésamo y cebolleta verde",
+        "qty": 1,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Cuece los fideos 3 min en agua hirviendo y escúrrelos.",
+      "En una sartén con un chorrito de aceite sofríe el ajo 30 seg, casca el huevo y hazlo revuelto o a la plancha.",
+      "Añade los fideos, la salsa de soja y la miel; saltea a fuego fuerte 2 min y termina con sésamo y cebolleta."
+    ],
+    "notes": "Si le echas una cucharadita de mantequilla de cacahuete y un chorrito de agua de cocción tienes noodles cremosos estilo satay.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "wrap_pollo_cesar_10m",
+    "name": "Wrap crujiente de pollo César",
+    "category": "Comidas",
+    "methods": [
+      "Sartén",
+      "Plancha"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "taco",
+    "prepMin": 5,
+    "cookMin": 7,
+    "defaultDuration": 12,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Tortilla tostada con pollo a la plancha, lechuga, parmesano y salsa César",
+    "ingredients": [
+      {
+        "item": "Tortillas de trigo grandes",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Pechuga de pollo en tiras finas",
+        "qty": 220,
+        "unit": "g"
+      },
+      {
+        "item": "Lechuga romana o iceberg picada",
+        "qty": 80,
+        "unit": "g"
+      },
+      {
+        "item": "Queso parmesano en lascas o rallado",
+        "qty": 30,
+        "unit": "g"
+      },
+      {
+        "item": "Salsa César (o yogur + limón + ajo + parmesano)",
+        "qty": 3,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Salpimienta el pollo con ajo en polvo y hazlo a la plancha 5 min a fuego fuerte hasta dorar.",
+      "Mezcla la lechuga con el parmesano y la salsa César; reparte sobre las tortillas junto al pollo caliente.",
+      "Enrolla bien apretado y dora 1 min por cada lado en la sartén seca para sellar."
+    ],
+    "notes": "Ideal para llevar en táper o cenar ligero sin encender el horno.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tosta_aguacate_huevo_jamon",
+    "name": "Tosta de aguacate, huevo y jamón",
+    "category": "Cenas",
+    "methods": [
+      "Plancha",
+      "Sartén"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "bread",
+    "prepMin": 5,
+    "cookMin": 5,
+    "defaultDuration": 10,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Pan crujiente, aguacate con lima, huevo a la plancha y jamón serrano",
+    "ingredients": [
+      {
+        "item": "Rebanadas grandes de pan de masa madre o pueblo",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Aguacate maduro",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de jamón serrano o pavo",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Zumo de lima, AOVE, sal en escamas y pimienta",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Tuesta bien el pan hasta que quede crujiente.",
+      "Machaca el aguacate con un tenedor, unas gotas de lima, sal y pimienta y úntalo sobre las tostas.",
+      "Haz los huevos a la plancha o revueltos 3 min, colócalos encima junto al jamón y termina con un hilo de AOVE."
+    ],
+    "notes": "Con unos tomates cherry partidos o queso feta desmigado por encima sube todavía más de nivel.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "sandwich_bikini_trufado",
+    "name": "Sándwich mixto crujiente a la mantequilla",
+    "category": "Cenas",
+    "methods": [
+      "Sartén",
+      "Plancha"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "bread",
+    "prepMin": 3,
+    "cookMin": 6,
+    "defaultDuration": 9,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Pan dorado a la mantequilla, doble queso fundido y jamón cocido",
+    "ingredients": [
+      {
+        "item": "Rebanadas de pan de molde grueso o brioche",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de jamón cocido de buena calidad",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lonchas de queso havarti, cheddar o emmental",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Mantequilla blanda",
+        "qty": 15,
+        "unit": "g"
+      },
+      {
+        "item": "Pizca de mostaza Dijon o orégano (opcional)",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Unta ligeramente el exterior de ambas rebanadas con mantequilla.",
+      "Monta el sándwich con el queso tocando el pan y el jamón en el centro.",
+      "Dora en sartén a fuego medio-bajo 3 min por cada lado tapado (para que el queso funda al 100 % sin quemar el pan)."
+    ],
+    "notes": "Si le pones un huevo a la plancha encima lo conviertes en un Croque Madame exprés.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "huevos_revueltos_cremosos_jamon",
+    "name": "Huevos revueltos cremosos con jamón y queso",
+    "category": "Cenas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "egg",
+    "prepMin": 3,
+    "cookMin": 5,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Textura súper melosa en 5 minutos con taquitos de jamón y cebollino",
+    "ingredients": [
+      {
+        "item": "Huevos L",
+        "qty": 3,
+        "unit": "ud"
+      },
+      {
+        "item": "Taquitos de jamón serrano o pavo",
+        "qty": 40,
+        "unit": "g"
+      },
+      {
+        "item": "Queso crema o queso rallado (opcional)",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Mantequilla o AOVE",
+        "qty": 10,
+        "unit": "g"
+      },
+      {
+        "item": "Sal, pimienta negra y cebollino o perejil",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Bate los huevos ligeramente con pimienta y muy poca sal.",
+      "Saltea 30 seg los taquitos de jamón con la mantequilla en sartén a fuego medio-bajo y vierte los huevos.",
+      "Remueve suavemente con espátula formando pliegues y aparta del fuego cuando aún estén ligeramente húmedos; añade el queso crema y sirve sobre pan tostado."
+    ],
+    "notes": "El truco para que nunca queden secos es retirarlos del fuego 15 segundos antes de que parezcan hechos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "tortilla_francesa_rellena",
+    "name": "Tortilla francesa rellena de atún y queso",
+    "category": "Cenas",
+    "methods": [
+      "Sartén"
+    ],
+    "color": "#B45309",
+    "color2": "#78350F",
+    "icon": "egg",
+    "prepMin": 3,
+    "cookMin": 5,
+    "defaultDuration": 8,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Cena alta en proteína en 8 min, jugosa y con corazón fundente",
+    "ingredients": [
+      {
+        "item": "Huevos M",
+        "qty": 2,
+        "unit": "ud"
+      },
+      {
+        "item": "Lata de atún al natural o en AOVE escurrida",
+        "qty": 1,
+        "unit": "lata"
+      },
+      {
+        "item": "Queso rallado o en lonchas",
+        "qty": 35,
+        "unit": "g"
+      },
+      {
+        "item": "Tomate frito (1 cda opcional) y orégano",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Gotas de AOVE y sal",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Bate los huevos con una pizca de sal y viértelos en una sartén antiadherente caliente con unas gotas de aceite.",
+      "Cuando la base cuaje, reparte en el centro el atún escurrido, el queso y un toque de tomate con orégano.",
+      "Dobla los bordes hacia el centro, cocina 40 seg más y desliza al plato."
+    ],
+    "notes": "Funciona igual de bien rellena de espinacas con queso de cabra o de jamón y champiñones.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "arroz_cubana_express",
+    "name": "Arroz a la cubana exprés (10 min)",
+    "category": "Comidas",
+    "methods": [
+      "Sartén",
+      "Microondas"
+    ],
+    "color": "#C2412D",
+    "color2": "#7F2316",
+    "icon": "rice",
+    "prepMin": 2,
+    "cookMin": 8,
+    "defaultDuration": 10,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "El salvavidas universal: arroz con ajo, tomate frito, huevo y plátano",
+    "ingredients": [
+      {
+        "item": "Arroz blanco cocido (o 1 vasito de arroz listo)",
+        "qty": 150,
+        "unit": "g"
+      },
+      {
+        "item": "Huevo L",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Tomate frito casero o de bote bueno",
+        "qty": 4,
+        "unit": "cda"
+      },
+      {
+        "item": "Plátano maduro en mitades (opcional)",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Diente de ajo y aceite de oliva",
+        "qty": 1,
+        "unit": "ud"
+      }
+    ],
+    "steps": [
+      "Saltea el arroz 2 min en sartén con un chorrito de aceite y el ajo picado (o calienta el vasito 1 min en microondas y saltea).",
+      "En la misma sartén dora el plátano 1 min por lado y fríe el huevo con puntilla.",
+      "Calienta el tomate frito y monta el plato con el arroz, tomate abundante, el huevo encima y el plátano dorado."
+    ],
+    "notes": "Un par de salchichas doradas a la vez que el huevo lo convierten en comida de domingo en 10 minutos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "ensalada_garbanzos_atun",
+    "name": "Ensalada completa de garbanzos y atún (sin fuego)",
+    "category": "Comidas",
+    "methods": [
+      "Sin fuego"
+    ],
+    "color": "#3F6B43",
+    "color2": "#234226",
+    "icon": "salad",
+    "prepMin": 8,
+    "cookMin": 0,
+    "defaultDuration": 8,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Fresca, saciante y sin encender la cocina: lista en 8 minutos",
+    "ingredients": [
+      {
+        "item": "Garbanzos cocidos de bote bien enjuagados",
+        "qty": 250,
+        "unit": "g"
+      },
+      {
+        "item": "Latas de atún en aceite de oliva",
+        "qty": 2,
+        "unit": "latas"
+      },
+      {
+        "item": "Tomate en dados y medio pepino picado",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "Cebolleta o cebolla morada picada fina",
+        "qty": 0.5,
+        "unit": "ud"
+      },
+      {
+        "item": "Huevo cocido o queso fresco en dados (opcional)",
+        "qty": 1,
+        "unit": "ud"
+      },
+      {
+        "item": "AOVE, vinagre o limón, comino y sal",
+        "qty": 2,
+        "unit": "cda"
+      }
+    ],
+    "steps": [
+      "Enjuaga muy bien los garbanzos bajo el grifo y escúrrelos por completo.",
+      "Pica el tomate, el pepino y la cebolleta en dados pequeños y mézclalos en un bol con los garbanzos y el atún.",
+      "Aliña con AOVE, limón o vinagre, una pizca de comino y sal; sirve fría."
+    ],
+    "notes": "Aguanta genial en la nevera para llevar a la universidad o al trabajo al día siguiente.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "pechuga_plancha_limon_airfryer",
+    "name": "Pechuga jugosa al limón y hierbas en air fryer",
+    "category": "Comidas",
+    "methods": [
+      "Air fryer",
+      "Plancha"
+    ],
+    "color": "#0F766E",
+    "color2": "#115E59",
+    "icon": "airfryer",
+    "prepMin": 3,
+    "cookMin": 11,
+    "defaultDuration": 14,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cero seca: tierna por dentro y aromática con ajo, orégano y limón",
+    "ingredients": [
+      {
+        "item": "Filetes gruesos de pechuga de pollo",
+        "qty": 320,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Zumo de medio limón",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Ajo en polvo, orégano, pimentón dulce, sal y pimienta",
+        "qty": 1.5,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Unta las pechugas con el aceite, el zumo de limón y las especias por ambos lados.",
+      "Cocina en air fryer a 190 °C durante 10–11 min dándoles la vuelta a mitad de tiempo (o en plancha 3–4 min por lado).",
+      "Deja reposar 2 min antes de cortar en tiras para que no pierda sus jugos."
+    ],
+    "notes": "Ideal con un vasito de arroz, ensalada rápida o dentro de un wrap.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "patatas_gajo_airfryer_14m",
+    "name": "Patatas gajo especiadas exprés",
+    "category": "Snacks",
+    "methods": [
+      "Air fryer"
+    ],
+    "color": "#D98A1C",
+    "color2": "#8F5609",
+    "icon": "airfryer",
+    "prepMin": 4,
+    "cookMin": 11,
+    "defaultDuration": 15,
+    "servings": 2,
+    "difficulty": "Fácil",
+    "tagline": "Cortadas finas con piel, pimentón, ajo y orégano listas en 15 min",
+    "ingredients": [
+      {
+        "item": "Patatas medianas bien lavadas en gajos finos",
+        "qty": 350,
+        "unit": "g"
+      },
+      {
+        "item": "Aceite de oliva virgen extra",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Pimentón dulce, ajo en polvo, orégano y sal",
+        "qty": 1.5,
+        "unit": "cdta"
+      }
+    ],
+    "steps": [
+      "Corta las patatas en gajos finos (cuanto más finos, más rápido crujen) y sécalas con papel.",
+      "Mezcla en un bol con el aceite y las especias hasta impregnar todos los gajos.",
+      "Cocina en air fryer a 200 °C durante 11–12 min sacudiendo la cesta a mitad de cocción; sirve con alioli o salsa brava."
+    ],
+    "notes": "Acompañamiento comodín para burgers, pollo o huevos rotos.",
+    "coverPhoto": null,
+    "links": []
+  },
+  {
+    "id": "mug_cake_chocolate_3m",
+    "name": "Mug Cake de chocolate fundente (2 min)",
+    "category": "Postres",
+    "methods": [
+      "Microondas"
+    ],
+    "color": "#7C2D12",
+    "color2": "#431407",
+    "icon": "cake",
+    "prepMin": 2,
+    "cookMin": 2,
+    "defaultDuration": 4,
+    "servings": 1,
+    "difficulty": "Fácil",
+    "tagline": "Bizcocho en taza con centro de chocolate derretido en 2 minutos",
+    "ingredients": [
+      {
+        "item": "Harina de trigo (o avena molida)",
+        "qty": 3,
+        "unit": "cda"
+      },
+      {
+        "item": "Cacao puro en polvo",
+        "qty": 1.5,
+        "unit": "cda"
+      },
+      {
+        "item": "Azúcar (o edulcorante al gusto)",
+        "qty": 2,
+        "unit": "cda"
+      },
+      {
+        "item": "Leche",
+        "qty": 4,
+        "unit": "cda"
+      },
+      {
+        "item": "Aceite suave o mantequilla fundida",
+        "qty": 1,
+        "unit": "cda"
+      },
+      {
+        "item": "Pizca de levadura química y 1 onza de chocolate negro",
+        "qty": null,
+        "unit": ""
+      }
+    ],
+    "steps": [
+      "Mezcla directamente en una taza grande la harina, el cacao, el azúcar y la pizca de levadura.",
+      "Añade la leche y el aceite y remueve con tenedor hasta que no queden grumos.",
+      "Hunde la onza de chocolate (o 1 cdta de Nocilla) en el centro y cocina al microondas a máxima potencia (800 W) 60–75 segundos."
+    ],
+    "notes": "No te pases de 75 segundos para que quede esponjoso y con corazón volcán.",
+    "coverPhoto": null,
+    "links": []
   }
 ];
 
