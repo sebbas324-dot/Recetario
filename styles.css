@@ -2677,3 +2677,111 @@ html.dark .step-timer-chip {
   border-color: rgba(232, 117, 94, 0.34);
   color: #FDBA8C;
 }
+
+/* === Recetario v1.1 — Polish Visual (Recetario, Ficha de Receta y Cocinar Bento) === */
+.quick-bolt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16rem;
+  padding: 0.14rem 0.44rem;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.92), rgba(217, 119, 6, 0.92));
+  color: #1F120A;
+  box-shadow: 0 2px 8px -2px rgba(217, 119, 6, 0.55);
+}
+.recipe-sheet-dock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+.recipe-dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.52rem 0.35rem;
+  border-radius: 0.95rem;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(45, 28, 20, 0.085);
+  color: #1D1714;
+  box-shadow: 0 1px 4px rgba(36, 21, 16, 0.05);
+  transition: transform 0.13s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+.recipe-dock-btn:hover {
+  border-color: rgba(194, 65, 45, 0.38);
+}
+html.dark .recipe-dock-btn {
+  background-color: #231A16;
+  border-color: rgba(255, 255, 255, 0.095);
+  color: #F6F0E8;
+}
+.recipe-dock-btn.is-active {
+  background: linear-gradient(135deg, #3F6B43, #2E5432);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px -6px rgba(63, 107, 67, 0.55);
+}
+.step-progress-track {
+  height: 4px;
+  width: 100%;
+  border-radius: 999px;
+  background-color: rgba(45, 28, 20, 0.08);
+  overflow: hidden;
+}
+html.dark .step-progress-track {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+.step-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C2412D, #D98A1C, #3F6B43);
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.step-timer-chip:hover {
+  background: rgba(194, 65, 45, 0.18);
+  border-color: rgba(194, 65, 45, 0.45);
+}
+html.dark .step-timer-chip:hover {
+  background: rgba(232, 117, 94, 0.26);
+}
+.cook-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.cook-bento-cell {
+  border-radius: 1.15rem;
+  padding: 0.72rem 0.78rem;
+  background-color: rgba(250, 246, 240, 0.78);
+  border: 1px solid rgba(45, 28, 20, 0.075);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-width: 0;
+}
+html.dark .cook-bento-cell {
+  background-color: #231A16;
+  border-color: rgba(255, 255, 255, 0.085);
+}
+.card-pro {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.18s ease;
+}
+article.card-pro:hover {
+  border-color: rgba(194, 65, 45, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 2px 6px rgba(36, 21, 16, 0.06),
+    0 16px 32px -14px rgba(36, 21, 16, 0.16);
+}
+html.dark article.card-pro:hover {
+  border-color: rgba(232, 117, 94, 0.26);
+}
