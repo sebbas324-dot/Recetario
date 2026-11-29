@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- PWA / iOS App Nativa -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Recetario" />
+  <meta name="application-name" content="Recetario" />
+  <meta id="meta-theme-color" name="theme-color" content="#1D120E" />
+  <meta name="description" content="Libro personal de recetas con valoraciones, fotos, enlaces, diario de cocinados y sincronización en Google Sheets." />
+
+  <title>Recetario — Cuaderno de Cocina</title>
+
+  <!-- Iconos y Manifest estáticos para iOS / Android -->
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link id="dynamic-manifest" rel="manifest" href="./manifest.json" />
+
+  <!-- Tipografías: Plus Jakarta Sans (Display) + Inter (UI/Tabulares) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos estática compilada -->
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Chart.js para gráficas interactivas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/20">
+<div id="app-bg">
+
+    <!-- ==================== TOP BAR EDITORIAL DE COCINA ==================== -->
+    <header class="shrink-0 z-20 header-pro text-white">
+      <div class="max-w-4xl mx-auto px-4 pb-2.5 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-[11px] bg-gradient-to-br from-amber-400/30 via-terracotta/30 to-white/10 border border-white/20 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M5 17.5a9 9 0 0 1 18 0H5Z" fill="rgba(255,255,255,0.16)" stroke="#FAF6F0" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M3.5 21h21" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="14" cy="6.2" r="2.1" fill="#FBBF24"/>
+              <path d="M10.5 14.5c1-1.3 2.1-2 3.5-2" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-display text-[15px] sm:text-base font-extrabold tracking-tight leading-none truncate">Recetario</h1>
+            <p id="header-subtitle" class="text-[10.5px] font-medium text-white/60 mt-0.5 truncate">Cuaderno de Cocina</p>
+          </div>
+        </div>
+
+        <!-- Controles: Crono en vivo + Utilidades de cocina + Tema + Sync Sheets -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-header-timer"
+            type="button"
+            data-action="focus-timer"
+            class="hidden btn-tap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold tabular-nums bg-emerald-500/22 border border-emerald-300/40 text-emerald-100"
+            title="Cronómetro de cocinado en marcha"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+            <span id="header-timer-text">00:00</span>
+          </button>
+
+          <button
+            id="btn-kitchen-tools"
+            type="button"
+            data-action="open-kitchen-tools"
+            class="btn-tap w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-amber-200"
+            title="Utilidades de cocina (¿Qué cocino hoy?, temporizador, conversor y escalador)"
+            aria-label="Utilidades de cocina"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18"/>
+              <path d="M15 3v18M15 3c2.8 0 4.5 2 4.5 5.2 0 2.7-1.4 4.8-4.5 4.8"/>
+            </svg>
+          </button>
+
+          <button
+            id="btn-theme-toggle"
+            type="button"
+            class="btn-tap w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white/90"
+            title="Cambiar tema claro/oscuro"
+            aria-label="Cambiar tema"
+          >
+            <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          <button
+            id="btn-sync-settings"
+            type="button"
+            class="btn-tap inline-flex items-center gap-1.5 pl-2.5 pr-2.5 py-1 rounded-full text-[11px] font-semibold border transition-all bg-white/10 border-white/18 text-white"
+            title="Configurar Google Sheets, Drive y copia de seguridad"
+          >
+            <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+            <span id="sync-label">Modo local</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT (SCROLL INTERNO INDEPENDIENTE) ==================== -->
+    <main id="main-scroll" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">
+      <div class="max-w-4xl w-full mx-auto px-3.5 sm:px-6 pt-4 pb-6">
+        <section id="view-recipes" class="space-y-4"></section>
+        <section id="view-cook" class="hidden space-y-4"></section>
+        <section id="view-diary" class="hidden space-y-4"></section>
+        <section id="view-stats" class="hidden space-y-4"></section>
+      </div>
+    </main>
+
+    <!-- ==================== BARRA INFERIOR ULTRA-FINA ESTILO iOS NATIVO ==================== -->
+    <nav id="bottom-nav" class="shrink-0 z-20" aria-label="Navegación principal">
+      <div class="max-w-md mx-auto px-2 grid grid-cols-4 gap-0.5">
+        <button type="button" data-nav="recipes" class="nav-btn btn-tap">
+          <span class="nav-ind"></span>
+          <span class="nav-icon-wrap">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              <path d="M9 7h6M9 11h4"/>
+            </svg>
+          </span>
+          <span class="text-[10px] sm:text-xs font-bold tracking-[-0.01em] leading-none">Recetario</span>
+        </button>
+
+        <button type="button" data-nav="cook" class="nav-btn btn-tap">
+          <span class="nav-ind"></span>
+          <span class="nav-icon-wrap">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>
+            </svg>
+          </span>
+          <span class="text-[10px] sm:text-xs font-bold tracking-[-0.01em] leading-none">Cocinar</span>
+        </button>
+
+        <button type="button" data-nav="diary" class="nav-btn btn-tap">
+          <span class="nav-ind"></span>
+          <span class="nav-icon-wrap relative">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>
+            </svg>
+            <span id="nav-diary-badge" class="hidden absolute -top-1 -right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-terracotta text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums ring-2 ring-[#FAF6F0] dark:ring-[#120C0A]">0</span>
+          </span>
+          <span class="text-[10px] sm:text-xs font-bold tracking-[-0.01em] leading-none">Diario</span>
+        </button>
+
+        <button type="button" data-nav="stats" class="nav-btn btn-tap">
+          <span class="nav-ind"></span>
+          <span class="nav-icon-wrap">
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="13" y="6" width="3" height="11" rx="1"/><rect x="19" y="13" width="2" height="4" rx="1"/>
+            </svg>
+          </span>
+          <span class="text-[10px] sm:text-xs font-bold tracking-[-0.01em] leading-none">Stats</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL / BOTTOM SHEET OVERLAY ==================== -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/55 backdrop-blur-[4px]">
+    <div id="modal-card" class="bg-canvas dark:bg-surfaceDark border-t sm:border border-black/10 dark:border-white/12 rounded-t-[28px] sm:rounded-[28px] max-w-lg w-full max-h-[88vh] flex flex-col shadow-elevated anim-sheet overflow-hidden">
+      <div class="sm:hidden flex justify-center pt-2.5 pb-0.5 shrink-0">
+        <div class="w-10 h-1 rounded-full bg-black/15 dark:bg-white/20"></div>
+      </div>
+      <div class="px-5 pt-3 sm:pt-4 pb-3 border-b border-black/[0.06] dark:border-white/10 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="modal-title" class="font-display text-base sm:text-lg font-extrabold text-ink dark:text-white truncate"></h3>
+          <p id="modal-subtitle" class="text-[11px] text-inkMuted dark:text-white/60 hidden mt-0.5"></p>
+        </div>
+        <button id="modal-close-x" type="button" class="btn-tap w-8 h-8 rounded-full bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 flex items-center justify-center text-inkMuted dark:text-white/75 shrink-0" aria-label="Cerrar">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto flex-1 text-sm text-ink dark:text-white/90"></div>
+      <div id="modal-actions" class="px-5 py-3.5 border-t border-black/[0.06] dark:border-white/10 bg-white/75 dark:bg-black/25 flex flex-wrap items-center justify-end gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATIONS ==================== -->
+  <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col items-center gap-2 w-full max-w-xs px-4"></div>
+</body>
+</html>
